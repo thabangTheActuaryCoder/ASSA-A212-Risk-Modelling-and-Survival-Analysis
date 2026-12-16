@@ -6,6 +6,13 @@
 
 Stochastic Processes carry **25%** of ASSA Subject A212, and Discrete-Time Markov Chains (DTMCs) appear on **almost every Paper A and Paper B sitting** — from No-Claims Discount (NCD) ladders (**CS2A Sept 2025 Q1**), multi-step transition matrices (**CS2A April 2025 Q6**), and custom state-space chains like running maxima (**CS2A Sept 2025 Q5**) to R simulation and long-run cost optimisation on Paper B [@assa2027a212; @acted2020cs2].
 
+::: {.callout-tip}
+## The Big Picture — Why $\boldsymbol{\pi} P = \boldsymbol{\pi}$ Multiplies on the LEFT (and Why One Equation Is Redundant!)
+Think of $P = (p_{ij})$ as a **flow table**: row $i$ says *"where do people currently in state $i$ go next year?"* (so every **row** adds up to $100\% = 1$).
+- **Why $\boldsymbol{\pi} P = \boldsymbol{\pi}$ (LEFT multiplication!):** The $j$-th entry of $\boldsymbol{\pi} P$ is $\sum_i \pi_i p_{ij}$ — literally adding up *"fraction in state $i$ today $\times$ chance they jump into state $j$ tomorrow"* across all origin states $i$! Equilibrium means **next year's fraction in state $j$ equals this year's fraction $\pi_j$**!
+- **Why you ALWAYS drop one equation and replace it with $\sum \pi_i = 1$:** Because total population is conserved (rows sum to 1), if states $1$ through $m-1$ are in balance, state $m$ is *automatically* in balance too — so $\boldsymbol{\pi}(P - I) = \mathbf{0}$ only pins down the *ratios* of $\pi_i$, and $\sum \pi_i = 1$ scales them into true probabilities!
+:::
+
 ---
 
 ## 4.1 Stochastic Processes, Markov Property & Chapman–Kolmogorov

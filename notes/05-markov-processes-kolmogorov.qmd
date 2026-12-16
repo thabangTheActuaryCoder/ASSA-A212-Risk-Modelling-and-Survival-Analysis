@@ -6,6 +6,14 @@
 
 Continuous-Time Markov Jump Processes (CTMCs) power multi-state life, critical illness, income protection, and long-term care insurance modelling. Expect **generator matrices $Q$**, **Kolmogorov Forward & Backward differential equations**, **exponential holding times**, and **maximum likelihood estimation of transition intensities** (**CS2A April 2025 Q8**) [@assa2027a212; @acted2020cs2].
 
+::: {.callout-tip}
+## The Big Picture — From Discrete Jumps ($P$) to Continuous Flows ($Q$)
+In Chapter 4, people could only change state once a year on 1 January. In real life, you can fall sick or die at **any instant**!
+- **Why rows of $Q$ sum to $0$ (instead of $1$):** Over a tiny instant $h$, $P(h) \approx I + h Q$. Since rows of $P(h)$ sum to $1$ and rows of $I$ already sum to $1$, the **change matrix $Q$** MUST have rows summing to $0$: total flow **out** of state $i$ ($-\lambda_i$) balances the sum of flows **into** other states ($\sum_{j \ne i} \mu_{ij}$)!
+- **Why $p_{HH}(t) > p_{H\overline{H}}(t)$ in a reversible Healthy $\leftrightarrow$ Sick model:** $p_{H\overline{H}}(t) = e^{-\sigma t}$ asks *"Did you stay Healthy **every single second** without ever getting sick?"* $p_{HH}(t)$ asks *"Are you Healthy on Day $t$?"* — which ALSO counts people who got sick on Day 10 and recovered by Day $t$!
+- **Why the MLE of transition intensity is $\hat{\mu}_{ij} = N_{ij} / V_i$:** Just like speed $=$ distance $\div$ time, the instantaneous jump rate from $i \to j$ is simply **observed jumps $N_{ij}$ divided by total time spent at risk in state $i$ ($V_i$)**!
+:::
+
 ---
 
 ## 5.1 Generator Matrix $Q$, Transition Intensities & Holding Times

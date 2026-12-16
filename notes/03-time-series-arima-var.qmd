@@ -6,6 +6,15 @@
 
 Time Series carries **20%** of ASSA Subject A212 and regularly produces **two full questions** on a single Paper A sitting (e.g. **CS2A April 2025 Q5 & Q7** and **CS2A Sept 2025 Q3 & Q6**). Mastering characteristic-equation stationarity/invertibility roots, ACF/PACF signatures, Yule–Walker moment estimation, Box–Jenkins forecasting, and cointegration turns this section into reliable marks [@assa2027a212; @acted2020cs2].
 
+::: {.callout-tip}
+## The Big Picture — Why Roots Must Lie Outside $|z| > 1$ (and How ACF/PACF Work!)
+- **Why AR roots of $\phi(z) = 1 - \alpha z = 0$ must satisfy $|z| > 1$ for Stationarity:** For an $\text{AR}(1)$, $X_t = \alpha X_{t-1} + e_t$, the root of $1 - \alpha z = 0$ is $z = 1/\alpha$. For past shocks $\alpha^k e_{t-k}$ to **die out** instead of exploding to infinity, we need $|\alpha| < 1 \iff |1/\alpha| = |z| > 1$! Same exact logic for **Invertibility** on the MA polynomial $\theta(z) = 0$: we need past errors to fade out so $e_t$ can be written as a converging sum of past $X$'s!
+- **Why PACF spots AR($p$) while ACF spots MA($q$):**
+  - In an **$\text{MA}(1)$** ($X_t = e_t + \beta e_{t-1}$), $X_t$ and $X_{t-2}$ share **zero** common noise terms — so the raw **ACF drops instantly to 0 after lag 1**!
+  - In an **$\text{AR}(1)$** ($X_t = \alpha X_{t-1} + e_t$), $X_{t-2}$ influences $X_t$ *only through* $X_{t-1}$. Once you control for $X_{t-1}$ (which is literally what the **Partial ACF** does!), $X_{t-2}$ adds zero new information — so **PACF drops instantly to 0 after lag 1**!
+- **Why Cointegration prevents "spurious regression":** Two random walks (like SA wages and SA CPI) wander upward together over time, giving $R^2 = 0.99$ even if unrelated — unless a linear combo $Z_t = X_t - \beta Y_t$ is **stationary $I(0)$** (an elastic band pulling them back to long-run equilibrium)!
+:::
+
 ---
 
 ## 3.1 Stationarity, Operators & ARMA / ARIMA Processes

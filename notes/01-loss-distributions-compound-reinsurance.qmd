@@ -6,6 +6,13 @@
 
 General insurance claims are positive, heavily right-skewed, and frequently modified by **policy excesses (deductibles)**, **proportional reinsurance**, and **excess-of-loss (XoL) reinsurance**. This chapter masters heavy-tailed loss families (Lognormal, Pareto, Burr, Weibull, Gamma), MLE under truncated/censored reinsurance data, and **Compound Poisson, Binomial, and Negative Binomial** aggregate claim models [@assa2027a212; @acted2020cs2; @klugman2019loss].
 
+::: {.callout-tip}
+## The Big Picture — Why These Reinsurance & Compound Shortcuts Work
+- **Why $\operatorname{Var}(S) = \lambda\,\mathbb{E}[X^2]$ (NOT $\lambda\operatorname{Var}(X)$!) for Compound Poisson:** By the Law of Total Variance, $\operatorname{Var}(S) = \mathbb{E}[N]\operatorname{Var}(X) + \operatorname{Var}(N)(\mathbb{E}[X])^2$. Because a Poisson random variable uniquely has $\operatorname{Var}(N) = \mathbb{E}[N] = \lambda$, both terms factor out $\lambda$: $\lambda\bigl[\operatorname{Var}(X) + (\mathbb{E}[X])^2\bigr] = \lambda\,\mathbb{E}[X^2]$! That's why *even if every claim were a fixed R1,000* ($\operatorname{Var}(X) = 0$), total claims STILL vary because the **number of claims $N$** is random!
+- **Why Censored MLE multiplies by $[S(M)]^m$:** When an insurer only records *"claim exceeded the R1,500 reinsurance limit"* for $m$ claims, we don't know their exact PDF height $f(x_i)$ — we ONLY know the event $X_i > M$, whose exact probability is the survival function $S(M)$!
+- **Why Inflation $k$ hits XoL Reinsurers harder than Insurers:** Because the retention $M$ stays fixed while claims grow to $kX$, claims that used to sit safely *below* $M$ now spill *over* $M$ (more claims hit the reinsurer!) AND existing reinsurer claims grow by more than $k\times$!
+:::
+
 ---
 
 ## 1.1 Heavy-Tailed Loss Distributions & Reinsurance Splitting

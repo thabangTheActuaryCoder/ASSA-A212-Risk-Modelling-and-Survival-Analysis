@@ -6,6 +6,14 @@
 
 Survival Analysis forms the backbone of Part IV (**25%** of ASSA A212). On Paper A and Paper B, expect **Gompertz/Makeham force-of-mortality calculations** (**CS2A April 2025 Q1**), **censoring taxonomy**, **Kaplan–Meier & Nelson–Aalen tables with Greenwood standard errors**, and **Cox Proportional Hazards partial likelihood & baseline hazard interpretation** (**CS2A April 2025 Q4**) [@assa2027a212; @acted2020cs2].
 
+::: {.callout-tip}
+## The Big Picture — Why KM, Nelson–Aalen & Cox Partial Likelihood Are Genius
+In a 5-year clinical trial or life-insurance study, people join late and drop out early (**right censoring**). You can't just compute *"fraction who died"* because someone who left healthy after 2 months wasn't observed for 5 years!
+- **Why Kaplan–Meier multiplies $(1 - d_j/n_j)$ step-by-step:** To survive past Month 12, you MUST survive Month 2 **AND** Month 4 **AND** Month 7 **AND** Month 12! At each death time $t_j$, KM only divides by $n_j$ — the people *actually still under observation* right before $t_j$ — so censored people contribute valid survival info up to the moment they leave!
+- **Why $\hat{S}_{\text{KM}}(t) \le e^{-\hat{H}_{\text{NA}}(t)}$ ALWAYS:** Because $1 - x \le e^{-x}$ for every $x \ge 0$ (check $x = 0.1$: $0.90 < e^{-0.1} = 0.9048$)!
+- **Why Cox's Partial Likelihood doesn't need $h_0(t)$:** At the exact instant $t_j$ when one person dies, *conditional on someone in risk set $R(t_j)$ dying right now*, the probability it was person $i(j)$ is $\frac{h_0(t_j)e^{\beta^\top z_{i(j)}}}{\sum_{l \in R(t_j)} h_0(t_j)e^{\beta^\top z_l}}$ — the unknown baseline $h_0(t_j)$ **cancels identically** from numerator and denominator!
+:::
+
 ---
 
 ## 6.1 Survival Functions, Hazard Rates & Censoring Mechanisms

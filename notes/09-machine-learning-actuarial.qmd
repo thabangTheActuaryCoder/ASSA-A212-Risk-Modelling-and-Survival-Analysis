@@ -6,6 +6,13 @@
 
 Machine Learning carries **10%** of ASSA Subject A212 and is a guaranteed quick-marks question on **almost every Paper A sitting** — including **CS2A Sept 2025 Q8** (Lasso $L_1$ vs. Ridge $L_2$ regularisation), decision-tree impurity splits, confusion-matrix metrics under class imbalance, bias–variance diagnostics, and actuarial governance [@assa2027a212; @acted2020cs2].
 
+::: {.callout-tip}
+## The Big Picture — Why Bias–Variance, Lasso Geometry & Random Forests Actually Work
+- **Bias vs. Variance in one sentence:** Imagine throwing darts at a bullseye. **High Bias** = tight cluster hitting the wrong corner (model too simple/stubborn); **High Variance** = darts scattered all over the board (model memorised random noise in the training data!).
+- **Why Lasso ($L_1$) sets coefficients to EXACT $0$ while Ridge ($L_2$) does not (CS2A Sep 2025 Q8!):** Visualise expanding elliptical contours of RSS until they first touch the penalty budget region. Ridge's budget ($\beta_1^2 + \beta_2^2 \le c$) is a smooth **circle** (almost never touched right on an axis); Lasso's budget ($|\beta_1| + |\beta_2| \le c$) is a pointy **diamond** whose sharp corners sit *directly on the axes* ($\beta_j = 0$) — so RSS contours naturally hit a corner first, switching irrelevant predictors completely OFF!
+- **Why Random Forests add random feature subsets ($m \approx \sqrt{p}$) on top of Bagging:** If one predictor (e.g. vehicle value) is super strong, every bagged tree splits on it at the top — making all trees nearly identical clones! Forcing each split to consider only a random subset $m \approx \sqrt{p}$ **decorrelates the trees**, slashing ensemble variance dramatically!
+:::
+
 ---
 
 ## 9.1 Learning Paradigms, Bias–Variance Trade-Off & Cross-Validation

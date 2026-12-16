@@ -6,6 +6,13 @@
 
 Estimating mortality rates accurately from real insurance portfolios and national census tables hinges on **exact exposed-to-risk accounting** and the **Principle of Correspondence**. This chapter covers Binomial vs. Poisson mortality models, rate intervals, exact $E_x^c$ vs. initial $E_x$, and census trapezium approximations for age last/nearest/next birthday [@assa2027a212; @acted2020cs2].
 
+::: {.callout-tip}
+## The Big Picture — Why $E_x \approx E_x^c + \frac{1}{2}d_x$ & Why Age Last Birthday Targets $\mu_{x+0.5}$!
+- **Why $E_x$ (Binomial) adds $+\frac{1}{2} d_x$ onto $E_x^c$ (Poisson):** Imagine 100 people start the year and 4 die halfway through (at 0.5 years). Under the **Poisson** model, each dead person stops clocking time at death, contributing $0.5$ yrs ($E^c = 96(1) + 4(0.5) = 98$). Under the **Binomial** model ($D \sim \text{Bin}(E, q)$), we ask *"out of 100 lives who STARTED the year, how many died?"* — so each death gets a **full year** ($E = 100 = 98 + \frac{1}{2}(4)$)!
+- **Why Age Last Birthday $d_{50}/E_{50}^c$ estimates $\mu_{50.5}$ (NOT $\mu_{50}$!):** Everyone calling themselves "50 years old" has an exact age spread evenly between **50.0 and 51.0** — so their **average exact age is $50.5$**! Under **Age Nearest Birthday**, "50" spans $[49.5, 50.5)$, whose midpoint is exact age **$50.0$**!
+- **Why the Census Trapezium Rule weights interior years by $1$ and endpoints by $\frac{1}{2}$:** Total life-years is the **area under the population curve $P(t)$**; splitting $[0, 2]$ into two trapezoids gives $\frac{P_0 + P_1}{2} + \frac{P_1 + P_2}{2} = \frac{1}{2}P_0 + P_1 + \frac{1}{2}P_2$!
+:::
+
 ---
 
 ## 7.1 Binomial vs. Poisson Mortality Models & Principle of Correspondence

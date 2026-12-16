@@ -6,6 +6,14 @@
 
 Raw crude mortality estimates $\hat{\mu}_x = d_x / E_x^c$ contain random sampling noise. Actuaries **graduate** (smooth) these rates and test two competing virtues: **adherence to data** (via six formal statistical tests) and **smoothness** (via third differences). We then project mortality into the future using **Lee–Carter**, **Age–Period–Cohort (APC)**, and **$p$-spline** models [@assa2027a212; @acted2020cs2].
 
+::: {.callout-tip}
+## The Big Picture — Why One Test Isn't Enough (and Why Duplicate Policies Divide $\chi^2$ by $r$!)
+Suppose your graduated curve cuts right *across* the real data: too high at ages 50–60 ($z_x < 0$) and too low at ages 61–70 ($z_x > 0$).
+- **Why $\chi^2$ alone misses bias and waves:** Squaring $z_x^2$ destroys all $+$ and $-$ signs! That's why we pair $\chi^2$ (overall size) with **Signs & Cumulative Deviations** (overall vertical bias) AND **Grouping of Signs & Serial Correlations** (detecting runs/clumps of consecutive same-sign errors!).
+- **Why Duplicate Policies require dividing $\chi^2$ by $r = \sum k^2 n_k / \sum k n_k$:** If every customer holds **2 identical policies**, one real-world death registers as **2 policy deaths** — doubling the variance of $O_x$ relative to $\text{Poisson}(E_x)$! Dividing $z_x^2$ by $r = 2$ restores the true variance of $1$ so you don't falsely reject a perfectly good table!
+- **Why Lee–Carter forecasts $k_t$ as a Random Walk with Drift:** Historical longevity improves roughly linearly on the log scale (negative drift $\mu < 0$), with growing uncertainty $\pm 1.96\sigma\sqrt{h}$ the further into the future we project!
+:::
+
 ---
 
 ## 8.1 Graduation Methods & Smoothness Test

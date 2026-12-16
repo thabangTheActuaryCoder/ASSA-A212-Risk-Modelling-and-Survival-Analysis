@@ -6,6 +6,13 @@
 
 Linear Pearson correlation fails catastrophically in financial and catastrophe crises because assets crash *together* in the tails. **Copulas** decouple marginal distributions from tail dependence structures via **Sklar's Theorem**, while **Extreme Value Theory (EVT)** provides the asymptotic laws for rare catastrophic maxima (**GEV**) and threshold exceedances (**GPD**) [@assa2027a212; @acted2020cs2].
 
+::: {.callout-tip}
+## The Big Picture — Why Copulas & EVT Exist (and When to Use Each!)
+- **Why Sklar's Theorem ($F(x,y) = C(F_X(x), F_Y(y))$) is genius:** Suppose motor claims are Lognormal and property claims are Pareto, and they crash together during a storm. Fitting a joint bivariate distribution directly is messy. Sklar lets you **split the job into two independent parts**: (1) fit the best marginal curve to each line separately, then (2) glue their percentiles $u = F_X(x), v = F_Y(y)$ together with a **Copula**!
+- **Memory hook for Tail Dependence:** **C**layton = **C**rash (**L**ower tail $\lambda_L > 0$: equities plunging together); **G**umbel = **G**iant claims (**U**pper tail $\lambda_U > 0$: catastrophe insurance losses spiking together); **Gaussian** = **zero** tail dependence ($\lambda_U = \lambda_L = 0$ even at $\rho = 0.95$!).
+- **Why GPD (Peaks-Over-Threshold) beats GEV (Block Maxima) in actuarial practice:** GEV takes only **1 maximum** per year — throwing away the 2nd, 3rd, and 4th biggest storms of a bad year! GPD uses **every single exceedance above threshold $u$**, wasting far less scarce tail data!
+:::
+
 ---
 
 ## 2.1 Copulas, Sklar's Theorem & Tail Dependence (Syllabus 1.3)
