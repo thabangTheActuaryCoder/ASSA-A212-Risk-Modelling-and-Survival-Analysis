@@ -1,0 +1,91 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A212 $\cdot$ L02: Copulas \& Extreme Value Theory}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 02 $\cdot$ PART I: RISK MODELLING DISTRIBUTIONS (20\%)}
+  {Copulas \& Extreme Value Theory (GEV / GPD)}
+  {Sklar's Theorem, Tail Dependence, Block Maxima \& Peaks-Over-Threshold VaR/TVaR}
+  {1.3 -- 1.4 (CS2 CMP Ch. 16 -- 17)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. Sklar's Theorem \& Fr\'echet--Hoeffding Bounds \sylref{Syl 1.3}}
+  \begin{block}{Sklar's Theorem (1959)}
+    For any joint CDF $F(x, y)$ with continuous marginals $F_X, F_Y$, there exists a \textbf{unique copula} $C: [0,1]^2 \to [0,1]$ such that:
+    \[
+      F(x, y) = C\bigl(F_X(x), F_Y(y)\bigr), \qquad f(x, y) = c\bigl(F_X(x), F_Y(y)\bigr) f_X(x) f_Y(y).
+    \]
+    Copulas separate \textbf{marginal severity shapes} from \textbf{dependence structure} (invariant under strictly increasing transforms!).
+  \end{block}
+  \begin{exampleblock}{Fr\'echet--Hoeffding Bounds (Valid for Every Copula $C$)}
+    \[
+      W(u, v) = \max(u + v - 1, 0) \;\le\; C(u, v) \;\le\; \min(u, v) = M(u, v).
+    \]
+    $W$: countermonotonic ($\rho_S = -1$); $\Pi(u,v) = uv$: independence; $M$: comonotonic ($\rho_S = +1$).
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{2. Copula Families \& Tail Dependence \exambadge{CS2A Sep 2025 Q4}}
+  \begin{block}{Lower ($\lambda_L$) \& Upper ($\lambda_U$) Tail Dependence Comparison}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lllll@{}}
+      \toprule
+      \textbf{Copula Family} & \textbf{Formula / Generator} & \textbf{$\lambda_L$ (Crash)} & \textbf{$\lambda_U$ (Catastrophe)} & \textbf{Actuarial Fit} \\
+      \midrule
+      \textbf{Gaussian ($\rho < 1$)} & $\Phi_\rho(\Phi^{-1}(u), \Phi^{-1}(v))$ & $\mathbf{0}$ & $\mathbf{0}$ & Underprices joint extremes! \\
+      \textbf{Student-$t_\nu$} & $t_{\nu,\rho}(t_\nu^{-1}(u), t_\nu^{-1}(v))$ & $>0$ (symmetric) & $>0$ (symmetric) & Equity \& credit stress \\
+      \textbf{Clayton ($\theta > 0$)} & $(u^{-\theta} + v^{-\theta} - 1)^{-1/\theta}$ & $\mathbf{2^{-1/\theta}}$ & $\mathbf{0}$ & Lower-tail asset crashes \\
+      \textbf{Gumbel ($\alpha \ge 1$)} & $\exp\!\bigl(-[(-\ln u)^\alpha + (-\ln v)^\alpha]^{1/\alpha}\bigr)$ & $\mathbf{0}$ & $\mathbf{2 - 2^{1/\alpha}}$ & Upper-tail GI catastrophes \\
+      \textbf{Frank ($\alpha \ne 0$)} & Archimedean ($\psi(t)=-\ln\frac{e^{-\alpha t}-1}{e^{-\alpha}-1}$) & $\mathbf{0}$ & $\mathbf{0}$ & Symmetric, no tail clustering \\
+      \bottomrule
+    \end{tabular}}
+  \end{block}
+  \begin{exampleblock}{Worked Example: Clayton($\theta = 2$)}
+    At $(0.2, 0.2)$: $C(0.2, 0.2) = (25 + 25 - 1)^{-1/2} = \mathbf{0.1429}$ (vs. $0.04$ independent!). $\tau = \frac{2}{4} = \mathbf{0.5000}$, $\lambda_L = 2^{-1/2} = \mathbf{0.7071}$, $\lambda_U = \mathbf{0}$.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{3. Extreme Value Theory: GEV vs. GPD \sylref{Syl 1.4}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Block Maxima $\to$ GEV($\alpha, \beta, \gamma$)}
+        \[
+          G(x) = \exp\!\left\{-\left[1 + \gamma\frac{x - \alpha}{\beta}\right]^{-1/\gamma}\right\}.
+        \]
+        \begin{itemize}
+          \item $\gamma > 0$: \textbf{Fr\'echet} (heavy, Pareto-like).
+          \item $\gamma = 0$: \textbf{Gumbel} (light, Exp/Normal).
+          \item $\gamma < 0$: \textbf{Weibull} (finite upper bound).
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Peaks-Over-Threshold $\to$ GPD($\gamma, \beta$)}
+        Exceedances $Y = X - u \mid X > u$:
+        \[
+          G(y) = 1 - \left(1 + \frac{\gamma y}{\beta}\right)^{-1/\gamma}.
+        \]
+        \textbf{Mean Excess Plot:} $e(u) = \frac{\beta + \gamma u}{1 - \gamma}$ is \textbf{linear in $u$}! Choose $u$ where plot turns straight (bias--variance trade-off!).
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{4pt}
+  \begin{exampleblock}{GPD 99\% VaR \& TVaR ($u = \text{R}1\,000,\; p_u = 0.10,\; \beta = 500,\; \gamma = 0.25$)}
+    $\text{VaR}_{99\%} = 1000 + \frac{500}{0.25}\bigl((0.01/0.10)^{-0.25}-1\bigr) = \mathbf{R2\,556.56}$, \quad $\text{TVaR}_{99\%} = \frac{2556.56 + 500 - 250}{0.75} = \mathbf{R3\,742.08}$.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{4. Exam Traps \& Key Takeaways \exambadge{CS2A / CS2B}}
+  \begin{alertblock}{Chief Examiner Traps (2019 -- 2025)}
+    \begin{enumerate}
+      \item \textbf{Gaussian Copula Myth:} Even if $\rho = 0.95$, Gaussian copula has $\lambda_U = \lambda_L = \mathbf{0}$ (famous 2008 financial crisis flaw!).
+      \item \textbf{Clayton vs. Gumbel Mix-Up:} \textbf{C}layton = \textbf{C}rash (\textbf{L}ower tail $\lambda_L > 0$); \textbf{G}umbel = \textbf{G}iant claims (\textbf{U}pper tail $\lambda_U > 0$).
+      \item \textbf{Why GPD Beats GEV in Practice:} Block maxima throw away all but one observation per block; POT uses \textbf{every} extreme exceedance above $u$!
+      \item \textbf{Sign Convention for $\gamma$:} Check whether the exam writes $\bigl(1 + \frac{\gamma y}{\beta}\bigr)^{-1/\gamma}$ or $\bigl(1 + \frac{y}{\gamma\beta}\bigr)^{-\gamma}$ — always check the Formulae \& Tables sheet!
+    \end{enumerate}
+  \end{alertblock}
+\end{frame}
+
+\end{document}

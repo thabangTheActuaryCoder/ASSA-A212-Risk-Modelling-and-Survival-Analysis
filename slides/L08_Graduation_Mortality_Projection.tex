@@ -1,0 +1,75 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A212 $\cdot$ L08: Graduation \& Mortality Projection}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 08 $\cdot$ PART IV: SURVIVAL MODELS (25\%)}
+  {Graduation, Statistical Tests \& Projection}
+  {The Six Adherence Tests, Duplicate Policies, Smoothness, Lee--Carter \& APC}
+  {4.5 -- 4.6 (CS2 CMP Ch. 10 -- 12)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. The Six Statistical Tests of Graduation \sylref{Syl 4.5}}
+  Standardised deviation: $z_x = (O_x - E_x^{\text{exp}})/\sqrt{E_x^{\text{exp}}}$ (Poisson). Smoothness: small, smoothly varying $\Delta^3 \mathring{\mu}_x$.
+  \begin{block}{Complete Graduation Test Suite}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llll@{}}
+      \toprule
+      \textbf{Test} & \textbf{Statistic \& Null} & \textbf{Tail} & \textbf{Defect Detected} \\
+      \midrule
+      1. Chi-Squared & $\sum z_x^2 \sim \chi^2_{m - p}$ & 1-tailed (upper) & Overall magnitude of fit \\
+      2. Std. Deviations & Bin counts of $z_x$ vs. $N(0,1)$ & 1-tailed (upper) & Outliers / over-fitting \\
+      3. Signs Test & $P = \#\{z_x > 0\} \sim \text{Bin}(m, 0.5)$ & \textbf{2-tailed} & Overall vertical bias \\
+      4. Cumulative Dev. & $Z = \sum(O_x - E_x)/\sqrt{\sum E_x} \sim N(0,1)$ & \textbf{2-tailed} & Exposure-weighted bias \\
+      5. Grouping of Signs & $G = \#$ \textbf{positive} runs (Stevens) & \textbf{1-tailed (lower!)} & Clumping / waves \\
+      6. Serial Corr. & $r_1\sqrt{m} \sim N(0,1)$ & \textbf{1-tailed (upper!)} & Positive lag-1 clumping \\
+      \bottomrule
+    \end{tabular}}
+  \end{block}
+  \begin{alertblock}{Mandatory Amendments: Parameters \& Duplicate Policies}
+    Subtract $p$ df for fitted parameters ($\chi^2_{m-p}$). For duplicates ($n_k$ lives holding $k$ policies): $r = \dfrac{\sum k^2 n_k}{\sum k n_k}$, $z_x^{\text{adj}} = z_x / \sqrt{r}$, $\chi^2_{\text{adj}} = \chi^2_{\text{raw}} / r$!
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{2. Worked Example: 6-Age-Band Graduation Audit}
+  $O = [14, 22, 31, 45, 58, 72]$, \quad $E = [12, 25, 28, 40, 52, 65]$ (external table, $p = 0$).
+  \begin{exampleblock}{Exact Calculations}
+    \begin{itemize}
+      \item $z_x = [+0.577,\; -0.600,\; +0.567,\; +0.791,\; +0.832,\; +0.868]$.
+      \item \textbf{Chi-Squared:} $\sum z_x^2 = \mathbf{3.0859} < 12.592$ (5\%, 6 df) $\implies$ \textbf{Pass}.
+      \item \textbf{Cumulative Deviations:} $Z = \frac{242 - 222}{\sqrt{222}} = \mathbf{+1.3423}$ ($|Z| < 1.96$) $\implies$ \textbf{Pass}.
+      \item \textbf{Signs Test:} $5/6$ positive ($p = 0.2188$) $\implies$ \textbf{Pass} (watch older-age positive run!).
+    \end{itemize}
+  \end{exampleblock}
+  \textbf{Methods:} Parametric (smooth, large data), Standard Table (small portfolio), Splines (flexible local fit).
+\end{frame}
+
+\begin{frame}{3. Mortality Projection: Lee--Carter, APC \& $p$-Splines \sylref{Syl 4.6}}
+  Three philosophies: \textbf{Expectation} (expert judgement), \textbf{Extrapolation} (historical trends), \textbf{Explanation} (causal/medical).
+  \begin{block}{Extrapolative Models}
+    \begin{itemize}
+      \item \textbf{Lee--Carter (1992):} $\ln m_{x,t} = a_x + b_x k_t + \varepsilon_{x,t}$ with identifiability constraints $\mathbf{\sum_x b_x = 1,\; \sum_t k_t = 0}$. Forecast $k_t$ as a \textbf{Random Walk with Drift} ($\text{ARIMA}(0,1,0)$ + drift)!
+      \item \textbf{Age--Period--Cohort (APC):} $\ln m_{x,t} = \alpha_x + \kappa_t + \gamma_{t-x} + \varepsilon_{x,t}$ (captures birth-cohort effects, e.g. golden cohort; requires 3 constraints).
+      \item \textbf{$p$-Splines:} 2D penalised B-spline smoothing over age $\times$ year balancing fit vs. roughness penalty.
+    \end{itemize}
+  \end{block}
+  \textbf{Forecast Error Sources:} Model error, parameter error, random process error, structural breaks (pandemics/medical shifts).
+\end{frame}
+
+\begin{frame}{4. Exam Traps \& CS2B R Commands \pybadge{R Lab}}
+  \begin{alertblock}{Chief Examiner Traps (2019 -- 2025)}
+    \begin{enumerate}
+      \item \textbf{Tail Direction Mix-Ups:} Grouping of Signs is \textbf{lower 1-tailed} (too few groups!); Serial Corr is \textbf{upper 1-tailed} ($r_1 > 0$); Signs \& CumDev are \textbf{2-tailed}!
+      \item \textbf{Stevens $G$ Definition:} Counts \textbf{groups of POSITIVE signs only}, NOT total runs!
+      \item \textbf{Duplicate Variance Ratio:} Divide $\chi^2$ by $r \ge 1$ (never multiply!).
+      \item \textbf{Lee--Carter Constraints:} Always state BOTH $\sum b_x = 1$ and $\sum k_t = 0$!
+    \end{enumerate}
+  \end{alertblock}
+  \begin{exampleblock}{CS2B Paper B R Pattern}
+    \texttt{z <- (O - E)/sqrt(E); pchisq(sum(z\^{}2), length(z)-p, lower.tail=FALSE); binom.test(sum(z>0), length(z)); smooth.spline(ages, log(mu), w=Ec)}
+  \end{exampleblock}
+\end{frame}
+
+\end{document}

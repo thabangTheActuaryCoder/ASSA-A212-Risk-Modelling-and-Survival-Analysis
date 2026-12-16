@@ -1,0 +1,176 @@
+# Survival Models, Kaplan–Meier, Nelson–Aalen & Cox Regression {#sec-survival-km-cox}
+
+::: {.chapter-meta}
+**2027 ASSA Syllabus:** 4.1 – 4.2 (part of 25%) · **CS2 CMP:** Ch. 4 – 7 · **Slides:** [L06 PDF](slides-pdf/L06_Survival_KM_Cox.pdf)
+:::
+
+Survival Analysis forms the backbone of Part IV (**25%** of ASSA A212). On Paper A and Paper B, expect **Gompertz/Makeham force-of-mortality calculations** (**CS2A April 2025 Q1**), **censoring taxonomy**, **Kaplan–Meier & Nelson–Aalen tables with Greenwood standard errors**, and **Cox Proportional Hazards partial likelihood & baseline hazard interpretation** (**CS2A April 2025 Q4**) [@assa2027a212; @acted2020cs2].
+
+---
+
+## 6.1 Survival Functions, Hazard Rates & Censoring Mechanisms
+
+For a future lifetime $T_x$ of a life aged $x$:
+- **Survival Function:** $S_x(t) = {}_t p_x = \mathbb{P}(T_x > t) = 1 - F_x(t) = \exp\left(-\int_0^t \mu_{x+s}\,ds\right)$.
+- **Force of Mortality (Hazard Function):** $\mu_{x+t} = h_x(t) = \dfrac{f_x(t)}{S_x(t)} = -\dfrac{d}{dt}\ln S_x(t)$.
+- **Integrated (Cumulative) Hazard:** $H_x(t) = \int_0^t \mu_{x+s}\,ds = -\ln S_x(t)$.
+- **Complete Expectation of Life:** $\mathring{e}_x = \mathbb{E}[T_x] = \int_0^\infty {}_t p_x\,dt$.
+- **Gompertz & Makeham Laws (CS2A April 2025 Q1!):**
+  $$\text{Gompertz: } \mu_x = B c^x \implies {}_t p_x = \exp\left(-\frac{B c^x(c^t - 1)}{\ln c}\right) = \exp\left(-\frac{\mu_{x+t} - \mu_x}{\ln c}\right), \qquad \text{Makeham: } \mu_x = A + B c^x.$$
+
+### Taxonomy of Censoring (Tested Almost Annually!)
+- **Right Censoring:** Lifetime known only to exceed $C$ ($T > C$; e.g. alive at end of study or withdrew).
+- **Type I vs. Type II:** **Type I** ends at a fixed calendar time $C_0$ (random number of deaths); **Type II** ends after a fixed number of deaths $r$ (random end time).
+- **Random vs. Informative Censoring:** Kaplan–Meier and Nelson–Aalen require **non-informative censoring** ($T \perp C$: withdrawal carries no hidden signal of elevated mortality!). If sicker patients withdraw early, KM **overestimates** survival $S(t)$.
+- **Left Truncation (Delayed Entry):** Lives entering observation at age $a > 0$ are only included in the risk set $n_j$ **after** their entry time $a$.
+
+---
+
+## 6.2 Non-Parametric Estimators: Kaplan–Meier & Nelson–Aalen
+
+At ordered distinct observed **death** times $0 < t_1 < t_2 < \dots < t_k$, let $n_j$ be the number of lives **at risk immediately before $t_j$** (excluding anyone who died or was censored strictly before $t_j$, *including* anyone censored *at* $t_j$), and let $d_j$ be the deaths at $t_j$.
+
+::: {.callout-note}
+## Theorem 6.1 (Kaplan–Meier, Greenwood Variance & Nelson–Aalen)
+1. **Kaplan–Meier (Product-Limit) Estimator:**
+   $$\hat{S}_{\text{KM}}(t) = \prod_{j:\, t_j \le t} \left(1 - \frac{d_j}{n_j}\right), \qquad \widehat{\operatorname{Var}}\!\bigl(\hat{S}_{\text{KM}}(t)\bigr) \approx \bigl[\hat{S}_{\text{KM}}(t)\bigr]^2 \sum_{j:\, t_j \le t} \frac{d_j}{n_j(n_j - d_j)} \quad (\text{Greenwood's Formula}).$$
+2. **Nelson–Aalen Cumulative Hazard Estimator:**
+   $$\hat{H}_{\text{NA}}(t) = \sum_{j:\, t_j \le t} \frac{d_j}{n_j}, \qquad \widehat{\operatorname{Var}}\!\bigl(\hat{H}_{\text{NA}}(t)\bigr) \approx \sum_{j:\, t_j \le t} \frac{d_j(n_j - d_j)}{n_j^3} \;\text{ (or }\sum \frac{d_j}{n_j^2}\text{)}, \qquad \hat{S}_{\text{NA}}(t) = e^{-\hat{H}_{\text{NA}}(t)}.$$
+- **Inequality Always True:** Because $1 - x \le e^{-x}$ for all $x \ge 0$, **$\hat{S}_{\text{KM}}(t) \le \hat{S}_{\text{NA}}(t)$** at every time $t$!
+:::
+
+---
+
+## 6.3 Cox Proportional Hazards Regression (CS2A April 2025 Q4)
+
+The **semi-parametric** Cox PH model links covariates $\mathbf{z}_i = (z_{i1}, \dots, z_{ip})^\top$ to the hazard rate without specifying a parametric shape for time:
+$$h(t \mid \mathbf{z}_i) = h_0(t)\exp(\boldsymbol{\beta}^\top \mathbf{z}_i).$$
+- **Baseline Hazard $h_0(t)$:** The hazard for an individual with **all covariates equal to $0$** ($\mathbf{z} = \mathbf{0}$). **CS2A April 2025 Q4** specifically tested interpreting $h_0(t)$ — never call it the "average" hazard!
+- **Proportional Hazards Property:** For two lives $A$ and $B$, the **Hazard Ratio** $\frac{h(t \mid \mathbf{z}_A)}{h(t \mid \mathbf{z}_B)} = \exp\bigl(\boldsymbol{\beta}^\top(\mathbf{z}_A - \mathbf{z}_B)\bigr)$ is **constant over all time $t$** ($h_0(t)$ cancels!).
+- **Partial Likelihood (Breslow / No-Ties Form):** With risk set $R(t_j)$ at each death time $t_j$ (and dying individual $i(j)$):
+  $$L_p(\boldsymbol{\beta}) = \prod_{j=1}^k \frac{\exp(\boldsymbol{\beta}^\top \mathbf{z}_{i(j)})}{\sum_{l \in R(t_j)} \exp(\boldsymbol{\beta}^\top \mathbf{z}_l)}.$$
+  Notice $h_0(t)$ cancels out completely, allowing exact MLE of $\boldsymbol{\beta}$ and Wald/Likelihood-Ratio tests!
+
+---
+
+## 6.4 Worked Examples & KM vs. Nelson–Aalen Plot
+
+### Example 6.1 (CS2A April 2025 Q1 — Gompertz Law)
+Under Gompertz's law $\mu_x = B c^x$, suppose $\mu_{75} = 0.043$ and $\mu_{80} = 0.062$:
+1. $c^5 = \frac{\mu_{80}}{\mu_{75}} = \frac{0.062}{0.043} = 1.441860 \implies c = (1.441860)^{1/5} = \mathbf{1.075932}$ ($\ln c = 0.073187$).
+2. $B = \mu_{75} / c^{75} = \mathbf{1.7767 \times 10^{-4}}$.
+3. 5-year survival probability:
+   $${}_5 p_{75} = \exp\!\left(-\frac{\mu_{80} - \mu_{75}}{\ln c}\right) = \exp\!\left(-\frac{0.062 - 0.043}{0.073187}\right) = \exp(-0.25961) = \mathbf{0.7714}.$$
+
+### Example 6.2 (10-Life Censored Cohort — KM, Greenwood SE & Nelson–Aalen)
+Suppose 10 lives enter at $t = 0$. Deaths occur at $t_j = (2, 4, 7, 9, 12)$ with $d_j = (1, 2, 1, 1, 1)$, and right-censorings occur at $t = 3$ (1 life), $t = 5$ (1 life), $t = 10$ (1 life), leaving risk sets $n_j = (10, 8, 5, 4, 2)$:
+
+| $t_j$ | $n_j$ | $d_j$ | $1 - d_j/n_j$ | $\hat{S}_{\text{KM}}(t_j)$ | Greenwood SE | $\hat{H}_{\text{NA}}(t_j)$ | $\hat{S}_{\text{NA}}(t_j) = e^{-\hat{H}}$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $2$ | $10$ | $1$ | $0.9000$ | $\mathbf{0.9000}$ | $0.0949$ | $0.1000$ | $0.9048$ |
+| $4$ | $8$ | $2$ | $0.7500$ | $\mathbf{0.6750}$ | $0.1551$ | $0.3500$ | $0.7047$ |
+| $7$ | $5$ | $1$ | $0.8000$ | $\mathbf{0.5400}$ | $0.1731$ | $0.5500$ | $0.5769$ |
+| $9$ | $4$ | $1$ | $0.7500$ | $\mathbf{0.4050}$ | $0.1747$ | $0.8000$ | $0.4493$ |
+| $12$ | $2$ | $1$ | $0.5000$ | $\mathbf{0.2025}$ | $0.1677$ | $1.3000$ | $0.2725$ |
+
+```{python}
+#| label: fig-km-na-survival
+#| fig-cap: "Left: Step-function Kaplan–Meier survival curve with 95% Greenwood confidence band vs. Nelson–Aalen $e^{-\\hat{H}(t)}$ (notice $\\hat{S}_{\\text{KM}} \\leq \\hat{S}_{\\text{NA}}$ everywhere!). Right: Cox PH survival curves showing how a hazard ratio $\\mathrm{HR} = e^{\\beta} = 2.0$ raises $S_0(t)$ to the power $2.0$."
+import numpy as np
+import matplotlib.pyplot as plt
+
+CRIMSON = "#C31330"
+NAVY    = "#2B3448"
+TEAL    = "#1B7A78"
+GOLD    = "#C98A2B"
+
+t_ev = np.array([0, 2, 4, 7, 9, 12, 14])
+n_j  = np.array([10, 8, 5, 4, 2])
+d_j  = np.array([1,  2, 1, 1, 1])
+
+S_km = np.concatenate([[1.0], np.cumprod(1 - d_j / n_j), [0.2025]])
+gw_sum = np.cumsum(d_j / (n_j * (n_j - d_j)))
+se_km  = np.concatenate([[0.0], S_km[1:-1] * np.sqrt(gw_sum), [0.1677]])
+H_na   = np.concatenate([[0.0], np.cumsum(d_j / n_j), [1.30]])
+S_na   = np.exp(-H_na)
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.3))
+
+ax1.step(t_ev, S_km, where="post", color=NAVY, lw=2.3, label="Kaplan–Meier $\\hat{S}_{\\mathrm{KM}}(t)$")
+ax1.fill_between(t_ev, np.clip(S_km - 1.96 * se_km, 0, 1), np.clip(S_km + 1.96 * se_km, 0, 1),
+                 step="post", color=NAVY, alpha=0.14, label="95% Greenwood CI")
+ax1.step(t_ev, S_na, where="post", color=CRIMSON, lw=2.0, ls="--", label="Nelson–Aalen $e^{-\\hat{H}(t)}$")
+ax1.scatter([3, 5, 10], [0.9000, 0.6750, 0.4050], marker="+", s=95, color=GOLD, lw=2.2, zorder=5, label="Right-censored")
+ax1.set_title("KM vs. Nelson–Aalen (10-Life Cohort)", fontweight="bold", color=NAVY)
+ax1.set_xlabel("Time $t$ (months)")
+ax1.set_ylabel("Survival Probability $\\hat{S}(t)$")
+ax1.set_ylim(-0.02, 1.05)
+ax1.grid(alpha=0.25)
+ax1.legend(frameon=False, fontsize=8.4)
+
+# --- Panel 2: Cox PH survival transformation S(t|z) = S0(t)^HR ---
+u = np.linspace(0, 15, 200)
+S0 = np.exp(-0.06 * u**1.15)
+ax2.plot(u, S0, color=NAVY, lw=2.3, label="Baseline $z=0$ ($\\mathrm{HR}=1.0$)")
+ax2.plot(u, S0**0.5, color=TEAL, lw=2.1, ls="-.", label="Protective $e^\\beta = 0.5$ ($S_0^{0.5}$)")
+ax2.plot(u, S0**2.0, color=CRIMSON, lw=2.2, ls="--", label="High Risk $e^\\beta = 2.0$ ($S_0^{2.0}$)")
+ax2.set_title("Cox PH Survival Curves: $S(t \\mid z) = S_0(t)^{\\exp(\\beta z)}$", fontweight="bold", color=NAVY)
+ax2.set_xlabel("Time $t$")
+ax2.set_ylabel("Survival Probability $S(t \\mid z)$")
+ax2.set_ylim(-0.02, 1.04)
+ax2.grid(alpha=0.25)
+ax2.legend(frameon=False, fontsize=8.6)
+
+plt.tight_layout()
+plt.show()
+```
+
+---
+
+## 6.5 Python Verification Lab & CS2B R Snippets
+
+```{python}
+import numpy as np
+
+# 1. CS2A April 2025 Q1 Gompertz verification
+mu75, mu80 = 0.043, 0.062
+c = (mu80 / mu75) ** (1 / 5)
+B = mu75 / (c ** 75)
+p5_75 = np.exp(-(mu80 - mu75) / np.log(c))
+
+# 2. 10-life KM & NA table verification
+n_j = np.array([10, 8, 5, 4, 2], dtype=float)
+d_j = np.array([1,  2, 1, 1, 1], dtype=float)
+S_km = np.cumprod(1 - d_j / n_j)
+se_km = S_km * np.sqrt(np.cumsum(d_j / (n_j * (n_j - d_j))))
+H_na = np.cumsum(d_j / n_j)
+S_na = np.exp(-H_na)
+
+print(f"Gompertz: c = {c:.6f}, B = {B:.4e}, 5p75 = {p5_75:.4f}")
+print("KM S(t) :", np.round(S_km, 4))
+print("GW SE   :", np.round(se_km, 4))
+print("NA H(t) :", np.round(H_na, 4))
+print("NA S(t) :", np.round(S_na, 4))
+```
+
+```r
+# CS2B Paper B Essential R Commands — Survival, KM, NA & Cox PH
+library(survival)
+km_fit  <- survfit(Surv(time, status) ~ 1, data = df, conf.type = "plain")
+summary(km_fit)                         # n.risk, n.event, surv, std.err (Greenwood!)
+na_fit  <- survfit(Surv(time, status) ~ 1, data = df, type = "fh")  # Nelson-Aalen
+cox_fit <- coxph(Surv(time, status) ~ age + smoker, data = df, ties = "breslow")
+summary(cox_fit)                        # beta, exp(beta) HR, Wald / LR / Score tests
+```
+
+---
+
+## 6.6 IFoA / ASSA Chief Examiner Traps & Past-Paper Patterns
+
+::: {.callout-warning}
+## High-Frequency Exam Traps (CS2A / CS2B 2019–2025)
+1. **Ties Between a Death and a Censoring at the Same Time $t_j$:** Standard actuarial convention assumes the **death happens just before the censoring** — so a life censored *at* $t_j$ IS included in $n_j$ at $t_j$, and drops out for $t_{j+1}$!
+2. **KM Only Drops at Death Times (Never at Censoring Times!):** A censoring reduces $n_j$ at the *next* death time, making subsequent drops steeper, but $\hat{S}_{\text{KM}}(t)$ stays strictly flat across a censoring time.
+3. **CS2A April 2025 Q4 Baseline Hazard Trap:** In $h(t \mid \mathbf{z}) = h_0(t)\exp(\boldsymbol{\beta}^\top \mathbf{z})$, $h_0(t)$ is the hazard when **every covariate equals zero** — even if $\text{age} = 0$ is unrealistic (which is why actuaries centre continuous covariates, e.g. $z_1 = \text{age} - 50$).
+4. **R `survfit` Default Confidence Interval Trap:** `survfit()` uses `conf.type = "log"` by default; pass `conf.type = "plain"` to match the symmetric hand-calculated $\hat{S}(t) \pm 1.96\,\text{SE}_{\text{GW}}$ formula!
+:::

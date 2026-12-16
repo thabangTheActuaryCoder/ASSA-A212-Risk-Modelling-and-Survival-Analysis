@@ -1,0 +1,86 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A212 $\cdot$ L10: Past-Paper Mastery \& Paper B R Lab}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 10 $\cdot$ PART VI: EXAM STRATEGY \& CS2B R LAB}
+  {Past-Paper Patterns, MCQ Traps \& Paper B}
+  {2019--2025 Recurring Blueprint, Eight Universal Traps \& R Exam Cheat Sheet}
+  {All Sections 1.1 -- 5.1 (CS2A + CS2B)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. 2019--2025 Recurring Question Blueprint \exambadge{Apr \& Sep 2025}}
+  \begin{block}{10 Annually Tested Question Archetypes on CS2A / A212}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lll@{}}
+      \toprule
+      \textbf{Archetype} & \textbf{2025 Proof} & \textbf{Key Formula / Trick} \\
+      \midrule
+      1. Gompertz / Survival & Apr 2025 Q1 & $c=(\mu_{x+t}/\mu_x)^{1/t}$, ${}_t p_x = \exp(-(\mu_{x+t}-\mu_x)/\ln c)$ \\
+      2. Lognormal / Pareto XoL & Apr \& Sep 25 Q2 & Distinguish $\mathbb{E}[Z]$ vs. $\mathbb{E}[Z \mid X > M]$ \\
+      3. Copula Tail Dependence & Sep 2025 Q4 & Gaussian $\lambda_U=\lambda_L=0$; Clayton $\lambda_L>0$; Gumbel $\lambda_U>0$ \\
+      4. ARMA Roots \& Yule--Walker & Apr Q5/7, Sep Q3/6 & AR $\to$ stationary, MA $\to$ invertible (both $|z|>1$!) \\
+      5. DTMC, NCD \& Custom Chains & Apr Q6, Sep Q1/5 & Left-multiply $\boldsymbol{\pi}P=\boldsymbol{\pi}$; check irred. + aperiodic \\
+      6. CTMC Kolmogorov \& MLE & Apr 2025 Q8 & $\hat{\mu}_{ij}=N_{ij}/V_i$; $p_{H\overline{H}}(t) = e^{-\sigma t} < p_{HH}(t)$ \\
+      7. Cox PH Baseline \& Partial $L$ & Apr 2025 Q4 & $h_0(t)$ is hazard at $\mathbf{z}=\mathbf{0}$; $h_0(t)$ cancels in $L_p$ \\
+      8. Census $E_x^c$ \& Graduation & 2019--2024 A\&B & ALB $\to \mu_{x+0.5}$; subtract $p$ df; divide $\chi^2$ by $r$ \\
+      9. ML Regularisation & Sep 2025 Q8 & Lasso ($L_1$) = exact zeros; Ridge ($L_2$) = continuous \\
+      \bottomrule
+    \end{tabular}}
+  \end{block}
+\end{frame}
+
+\begin{frame}{2. Eight Universal A212 Exam Traps}
+  \begin{alertblock}{Never Lose Easy Marks to These 8 Classic Mistakes!}
+    \begin{enumerate}
+      \item \textbf{Compound Poisson:} $\operatorname{Var}(S) = \lambda\,\mathbb{E}[X^2]$ (NOT $\lambda\operatorname{Var}(X)$!).
+      \item \textbf{Reinsurer Mean:} $\mathbb{E}[Z \mid X>M] = \mathbb{E}[Z]/P(X>M)$ — check conditional vs. unconditional!
+      \item \textbf{Gaussian Copula:} $\lambda_U = \lambda_L = 0$ even when $\rho = 0.95$!
+      \item \textbf{ARMA Roots:} BOTH stationarity (AR) and invertibility (MA) require $|z| > 1$!
+      \item \textbf{Row-Stochastic $P$:} Solve $\boldsymbol{\pi}P = \boldsymbol{\pi}$ on the LEFT (and \texttt{byrow = TRUE} in R!).
+      \item \textbf{Occupancy vs. Transition:} $p_{H\overline{H}}(t) = e^{-\sigma t} < p_{HH}(t)$ in reversible CTMCs!
+      \item \textbf{Age Last Birthday:} $d_x / E_x^c$ estimates $\mu_{x+0.5}$, NOT $\mu_x$!
+      \item \textbf{Duplicate Policies:} Divide $\chi^2$ by $r = \sum k^2 n_k / \sum k n_k$ (never multiply!).
+    \end{enumerate}
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{3. Complete CS2B Paper B R Command Cheat Sheet \pybadge{CS2B Lab}}
+  \begin{exampleblock}{Essential R One-Liners Across All 5 Syllabus Areas}
+    \begin{itemize}
+      \item \textbf{Censored MLE:} \texttt{nlm(neg\_ll, p = c(mu0, log(sig0)))}
+      \item \textbf{Time Series:} \texttt{fit <- arima(x, order=c(1,0,1)); Box.test(residuals(fit), 10, "Ljung-Box", fitdf=2)}
+      \item \textbf{DTMCs:} \texttt{library(markovchain); P <- matrix(..., byrow=TRUE); steadyStates(mc)}
+      \item \textbf{CTMCs:} \texttt{library(expm); P\_t <- expm(Q * t)}
+      \item \textbf{Survival / Cox:} \texttt{library(survival); survfit(Surv(t,d)\textasciitilde{}1, conf.type="plain"); coxph(Surv(t,d)\textasciitilde{}x, ties="breslow")}
+      \item \textbf{Graduation:} \texttt{pchisq(sum(z\^{}2), length(z)-p, lower.tail=FALSE); smooth.spline(x, log(mu), w=Ec)}
+      \item \textbf{Machine Learning:} \texttt{library(glmnet); cv.glmnet(X, y, alpha=1); kmeans(scale(df), 3, nstart=25)}
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{4. Quick-Fire 10-Drill Answer Key Summary}
+  \begin{block}{Chapter 10 Interactive Drill Benchmarks (Python-Verified)}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}clll@{}}
+      \toprule
+      \textbf{\#} & \textbf{Topic} & \textbf{Verified Answer} & \textbf{Key Trap Avoided} \\
+      \midrule
+      1 & Compound Poisson $\text{SD}(S)$ & \textbf{C: 2\,500} & Used $m_2 = 300^2 + 400^2$ \\
+      2 & Pareto XoL $\mathbb{E}[Z \mid X>M]$ & \textbf{C: 250} & $(\lambda + M)/(\alpha - 1)$ \\
+      3 & Upper-Tail Copula ($\lambda_U>0, \lambda_L=0$) & \textbf{D: Gumbel ($\lambda_U=0.5858$)} & Gaussian has $\lambda_U=0$ \\
+      4 & GPD 99\% VaR & \textbf{A: 224.52} & Exponent is $-\gamma = -0.25$ \\
+      5 & $X_t = 0.8 X_{t-1} + e_t - 1.25 e_{t-1}$ & \textbf{B: Stat., NOT inv.} & AR root $1.25>1$; MA $0.8<1$ \\
+      6 & 3-State NCD Average Discount & \textbf{C: 36.00\%} & $\boldsymbol{\pi}=(0.20, 0.16, 0.64)$ \\
+      7 & CTMC $p_{HH}(t)$ vs. $p_{H\overline{H}}(t)$ & \textbf{C: $p_{HH}(t) > p_{H\overline{H}}(t)$} & Recovery $S \to H$ possible \\
+      8 & Cox PH Hazard Ratio & \textbf{C: 3.00 ($e^{1.10}$)} & Must exponentiate $\Delta\eta$ \\
+      9 & Duplicate-Adjusted $\chi^2$ & \textbf{B: 12.86 ($18/1.40$)} & Divide by $r$, don't multiply \\
+      10 & Fraud $F_1$ \& Sparse Penalty & \textbf{A: 0.8718; Lasso ($L_1$)} & Diamond corners force exact 0 \\
+      \bottomrule
+    \end{tabular}}
+  \end{block}
+\end{frame}
+
+\end{document}

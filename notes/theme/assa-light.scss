@@ -1,0 +1,52 @@
+/*-- scss:defaults --*/
+$assa-crimson: #C31330;
+$assa-crimson-dark: #8F0D22;
+$assa-slate: #4E5A7A;
+$assa-slate-deep: #2B3448;
+$assa-light: #F9F2F3;
+$assa-teal: #1B7A78;
+$assa-gold: #C98A2B;
+
+$primary: $assa-crimson;
+$secondary: $assa-slate;
+$link-color: $assa-crimson;
+$code-color: $assa-crimson-dark;
+$code-bg: #FAF5F6;
+$toc-color: $assa-crimson;
+$toc-active-border: $assa-crimson;
+
+/*-- scss:rules --*/
+.sidebar-logo {
+  max-width: 145px;
+  padding: 0.55rem 0.25rem 0.35rem 0.25rem;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 2px 5px rgba(43, 52, 72, 0.16));
+}
+
+h1, h2, h3, .title {
+  color: $assa-slate-deep;
+}
+
+.quarto-title-banner,
+#title-block-header .quarto-title .subtitle {
+  color: $assa-slate;
+}
+
+.callout-note {
+  border-left-color: $assa-crimson !important;
+}
+
+.callout-tip {
+  border-left-color: $assa-teal !important;
+}
+
+.callout-important {
+  border-left-color: $assa-gold !important;
+}
+
+div.sidebar-item-container .active,
+.sidebar nav[role=doc-toc] ul > li > a.active {
+  color: $assa-crimson !important;
+  font-weight: 600;
+}

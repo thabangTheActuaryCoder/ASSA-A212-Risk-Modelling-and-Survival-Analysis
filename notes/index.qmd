@@ -1,0 +1,42 @@
+# Preface {.unnumbered}
+
+::: {.assa-banner}
+::: {.assa-banner-crest}
+![](images/khalanga-crest.png)
+:::
+::: {.assa-banner-text}
+## ASSA Subject A212 — Risk Modelling & Survival Analysis
+
+**Khalanga — The Actuary Coder** · Intermediate Technical Examination (2027 Syllabus) · Actuarial Society of South Africa (ASSA)
+:::
+:::
+
+Welcome to the complete study notes, formal proofs, visual intuition diagrams, R Paper B command reference, and executable Python verification lab for **Subject A212 — Risk Modelling and Survival Analysis** (CS2A + CS2B), structured 100% to the **2027 ASSA Syllabus** and aligned to the **ActEd CS2 Combined Materials Pack (Chapters 1–20)**, **CS2B R Refresher**, and **2019–2025 CS2A/CS2B Examiners' Reports** [@assa2027a212; @acted2020cs2; @ifoa_cs2_exams].
+
+::: {.callout-note}
+## Assessment Format & Study Architecture
+- **Examinations:** A212 Paper A (CS2A, 3h 20m online) + A212 Paper B (CS2B, 1h 50m R-based practical modelling)
+- **Curriculum Links:** Builds directly on **A111** (Actuarial Statistics); feeds into **A211**, **A213**, **A214**, **F102** (Life), **F103** (General), **F106** (ERM), and **F108** (Health & Care).
+- **How to use these notes:** Every chapter pairs **2027 ASSA A212 syllabus derivations** with **CS2 Core Reading** formulas, custom visual diagrams, exact **R Paper B (CS2B) snippets**, recurring Paper A Chief Examiner traps, and verified Python numerical checks.
+:::
+
+## ASSA A212 Syllabus Roadmap, CS2 CMP Crosswalk & Lecture Slides
+
+| Part | Chapter | 2027 ASSA A212 | CS2 CMP | Slides |
+| :--- | :--- | :--- | :--- | :---: |
+| **Part I: Risk Modelling Distributions (20%)** | 1. Loss Distributions, Deductibles, Reinsurance & Compound Models | 1.1 – 1.2 | Ch. 13 – 15 | [PDF](slides-pdf/L01_Loss_Distributions_Compound.pdf) |
+| **Part I: Risk Modelling Distributions (20%)** | 2. Copulas & Extreme Value Theory (GEV / GPD) | 1.3 – 1.4 | Ch. 16 – 17 | [PDF](slides-pdf/L02_Copulas_EVT.pdf) |
+| **Part II: Time Series (20%)** | 3. Stationary & Integrated Time Series (AR, MA, ARMA, ARIMA, VAR) | 2.1 – 2.2 | Ch. 18 – 19 | [PDF](slides-pdf/L03_Time_Series_ARIMA.pdf) |
+| **Part III: Stochastic Processes (25%)** | 4. Discrete-Time Markov Chains & Experience Rating (NCD) | 3.1 – 3.2 | Ch. 1 – 2 | [PDF](slides-pdf/L04_Markov_Chains_NCD.pdf) |
+| **Part III: Stochastic Processes (25%)** | 5. Continuous-Time Markov Processes & Kolmogorov Equations | 3.3 | Ch. 3 | [PDF](slides-pdf/L05_Markov_Processes_Kolmogorov.pdf) |
+| **Part IV: Survival Models (25%)** | 6. Survival Models, Censoring, Kaplan–Meier, Nelson–Aalen & Cox PH | 4.1 – 4.2 | Ch. 4 – 7 | [PDF](slides-pdf/L06_Survival_KM_Cox.pdf) |
+| **Part IV: Survival Models (25%)** | 7. Exposed-to-Risk, Binomial/Poisson Models & Census Approximations | 4.3 – 4.4 | Ch. 8 – 9 | [PDF](slides-pdf/L07_Exposed_to_Risk_Census.pdf) |
+| **Part IV: Survival Models (25%)** | 8. Graduation, Statistical Tests & Mortality Projection (Lee–Carter) | 4.5 – 4.6 | Ch. 10 – 12 | [PDF](slides-pdf/L08_Graduation_Mortality_Projection.pdf) |
+| **Part V: Machine Learning (10%)** | 9. Machine Learning: Bias–Variance, Regularisation, Trees & Clustering | 5.1 | Ch. 20 | [PDF](slides-pdf/L09_Machine_Learning.pdf) |
+| **Part VI: Past-Paper & Exam Mastery** | 10. Past-Paper Patterns, MCQ Traps & Paper B (CS2B R Lab) | All (CS2A + CS2B) | Ch. 1–20 + R Refresher | [PDF](slides-pdf/L10_Past_Papers_Paper_B.pdf) |
+
+> *"All models are wrong, but some are useful."* — George E. P. Box
+
+*Prepared under the Khalanga — The Actuary Coder Crest for ASSA Actuarial Candidates · Released under the [MIT License](https://github.com/thabangTheActuaryCoder/ASSA-A212-Risk-Modelling-and-Survival-Analysis/blob/main/LICENSE).*
+
+*Authored by **Thabang Bongani Junior Baloyi** ([baloyibongani1@gmail.com](mailto:baloyibongani1@gmail.com)).*

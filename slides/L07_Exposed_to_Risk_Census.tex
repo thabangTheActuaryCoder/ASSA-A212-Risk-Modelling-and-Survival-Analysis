@@ -1,0 +1,83 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A212 $\cdot$ L07: Exposed-to-Risk \& Census Approximations}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 07 $\cdot$ PART IV: SURVIVAL MODELS (25\%)}
+  {Exposed-to-Risk, Binomial/Poisson \& Census}
+  {Principle of Correspondence, Exact $E_x^c$ vs. Initial $E_x$ \& Age-Definition Shifts}
+  {4.3 -- 4.4 (CS2 CMP Ch. 8 -- 9)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. Binomial vs. Poisson Models \& Correspondence \sylref{Syl 4.3}}
+  \begin{block}{Model Comparison}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lll@{}}
+      \toprule
+      \textbf{Feature} & \textbf{Binomial Model ($E_x$)} & \textbf{Poisson Model ($E_x^c$)} \\
+      \midrule
+      Distribution & $D_x \sim \text{Binomial}(E_x, q_x)$ & $D_x \sim \text{Poisson}(E_x^c \mu_{x+0.5})$ \\
+      MLE \& Variance & $\hat{q}_x = d_x/E_x$, $\;\hat{q}_x(1-\hat{q}_x)/E_x$ & $\hat{\mu} = d_x/E_x^c$, $\;\hat{\mu}/E_x^c$ \\
+      Treatment of Deaths & Contributes \textbf{full year} to end of interval & Stops contributing \textbf{at moment of death} \\
+      Bridge Formula & $E_x \approx E_x^c + \frac{1}{2} d_x$ (uniform deaths) & $q_x = 1 - e^{-\mu} \approx \mu/(1 + \frac{1}{2}\mu)$ \\
+      \bottomrule
+    \end{tabular}}
+  \end{block}
+  \begin{alertblock}{Principle of Correspondence (Golden Rule!)}
+    A life alive at time $t$ is included in the exposed-to-risk denominator $E_x^c$ \textbf{if and only if}, were that life to die at time $t$, the death would be counted in the numerator $d_x$!
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{2. Census Trapezium Rule \& Age-Definition Alignment \sylref{Syl 4.4}}
+  Assuming population $P_{x,t}$ varies linearly between annual censuses $t = 0, 1, \dots, T$:
+  \[
+    E_x^c = \int_0^T P_{x,t}\,dt \approx \sum_{k=0}^{T-1} \frac{1}{2}\bigl(P_{x,k} + P_{x,k+1}\bigr) = \frac{1}{2}P_{x,0} + P_{x,1} + \dots + P_{x,T-1} + \frac{1}{2}P_{x,T}.
+  \]
+  \begin{block}{Exact Age Estimated Under Each Rate Interval}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llll@{}}
+      \toprule
+      \textbf{Age Label of $d_x$} & \textbf{Exact Age Range} & \textbf{Parameter Estimated} & \textbf{Convert from ALB Census} \\
+      \midrule
+      \textbf{Age Last Birthday (ALB)} & $[x,\; x+1)$ & $\mathbf{\mu_{x+0.5}}$ & $P_x^{\text{ALB}}$ directly \\
+      \textbf{Age Nearest Birthday (ANB)} & $[x-0.5,\; x+0.5)$ & $\mathbf{\mu_x}$ & $\frac{1}{2}(P_{x-1}^{\text{ALB}} + P_x^{\text{ALB}})$ \\
+      \textbf{Age Next Birthday (AxB)} & $(x-1,\; x]$ & $\mathbf{\mu_{x-0.5}}$ & $P_{x-1}^{\text{ALB}}$ \\
+      \textbf{Calendar Year ($\text{CY} - \text{BY}$)} & $[x-1,\; x+1)$ & $\mathbf{\mu_x}$ & Match $\text{CY}-\text{BY}$ census \\
+      \bottomrule
+    \end{tabular}}
+  \end{block}
+\end{frame}
+
+\begin{frame}{3. Worked Example: 2-Year Census \& Poisson MLE}
+  Annual Age-Last-Birthday censuses: $P_0 = 1\,000$, $P_1 = 1\,080$, $P_2 = 1\,140$; observed deaths $d = 26$ over 2 years.
+  \begin{exampleblock}{Step-by-Step Calculation}
+    \begin{enumerate}
+      \item \textbf{Central Exposed-to-Risk:}
+        \[
+          E_x^c \approx \frac{1\,000 + 1\,080}{2} + \frac{1\,080 + 1\,140}{2} = 1\,040 + 1\,110 = \mathbf{2\,150.0\text{ life-years}}.
+        \]
+      \item \textbf{Poisson MLE (targeting $\mu_{x+0.5}$!):}
+        \[
+          \hat{\mu}_{x+0.5} = \frac{26}{2\,150.0} = \mathbf{0.012093}, \qquad \text{SE}(\hat{\mu}) = \sqrt{\frac{0.012093}{2\,150}} = \mathbf{0.002372}.
+        \]
+      \item \textbf{Implied $\hat{q}_x$:} $1 - e^{-0.012093} = \mathbf{0.012020}$; Binomial check: $26 / (2150 + 13) = \mathbf{0.012020}$ $\checkmark$.
+    \end{enumerate}
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{4. Exam Traps \& CS2B R Commands \pybadge{R Lab}}
+  \begin{alertblock}{Chief Examiner Traps (2019 -- 2025)}
+    \begin{enumerate}
+      \item \textbf{The $+0.5$ Age-Shift Trap:} Age Last Birthday $d_x/E_x^c$ estimates $\mathbf{\mu_{x+0.5}}$, NOT $\mu_x$! Misalignment causes graduation sign tests to fail!
+      \item \textbf{Endpoint Double-Counting:} Over $T$ years ($T+1$ censuses), endpoints $P_0$ and $P_T$ get weight $\frac{1}{2}$, interior points get weight $1$!
+      \item \textbf{Withdrawals vs. Deaths:} In Binomial $E_x$, alive withdrawals stop at exit date while deaths stay until interval end; in Poisson $E_x^c$, \emph{both} stop at exit!
+    \end{enumerate}
+  \end{alertblock}
+  \begin{exampleblock}{CS2B Paper B R Pattern}
+    \texttt{P <- c(1000, 1080, 1140); Ec <- sum(0.5*(P[-length(P)] + P[-1])); mu <- 26/Ec; se <- sqrt(mu/Ec)}
+  \end{exampleblock}
+\end{frame}
+
+\end{document}

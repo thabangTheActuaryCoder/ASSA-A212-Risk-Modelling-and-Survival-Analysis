@@ -1,0 +1,93 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A212 $\cdot$ L01: Loss Distributions \& Compound Models}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 01 $\cdot$ PART I: RISK MODELLING DISTRIBUTIONS (20\%)}
+  {Loss Distributions, Reinsurance \& Compound Models}
+  {Heavy-Tailed Severities, XoL/Proportional Treaties, Censored MLE \& Aggregate Claims}
+  {1.1 -- 1.2 (CS2 CMP Ch. 13 -- 15)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. Heavy-Tailed Loss Distributions \sylref{Syl 1.1}}
+  \begin{block}{Key Parametric Severity Models (Actuarial Tables)}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llll@{}}
+      \toprule
+      \textbf{Distribution} & \textbf{Survival $S(x)$ or PDF} & \textbf{Mean $\mathbb{E}[X]$} & \textbf{Exam Hallmark} \\
+      \midrule
+      $\text{Lognormal}(\mu, \sigma^2)$ & $\ln X \sim N(\mu, \sigma^2)$ & $e^{\mu + \frac{1}{2}\sigma^2}$ & $\text{Var}/(\mathbb{E}X)^2 = e^{\sigma^2}-1$ \\
+      $\text{Pareto}(\alpha, \lambda)$ & $\left(\frac{\lambda}{\lambda+x}\right)^\alpha$ & $\frac{\lambda}{\alpha - 1}$ ($\alpha>1$) & Excess $(X-M \mid X>M) \sim \text{Pa}(\alpha, \lambda+M)$ \\
+      $\text{Weibull}(c, \gamma)$ & $\exp(-c x^\gamma)$ & $c^{-1/\gamma}\Gamma(1+1/\gamma)$ & Heavy tail if $\gamma < 1$; Exp if $\gamma = 1$ \\
+      $\text{Burr}(\alpha, \lambda, \gamma)$ & $\left(\frac{\lambda}{\lambda+x^\gamma}\right)^\alpha$ & Table formula & Generalises Pareto ($\gamma = 1$) \\
+      \bottomrule
+    \end{tabular}}
+  \end{block}
+  \begin{alertblock}{Censored MLE Under Policy Limit $M$ \exambadge{CS2A Recurring}}
+    If $n$ claims are observed ($x_1, \dots, x_n < M$) and $m$ are capped at $M$:
+    \[
+      L(\theta) = \prod_{i=1}^n f(x_i; \theta) \cdot \bigl[S(M; \theta)\bigr]^m.
+    \]
+    Forgetting $\bigl[S(M; \theta)\bigr]^m$ biases the tail severity sharply downward!
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{2. Reinsurance Layers \& CS2A April 2025 Q2 \exambadge{Apr 2025 Q2}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Excess-of-Loss (XoL) at Retention $M$}
+        \begin{itemize}
+          \item Insurer pays $Y = \min(X, M)$.
+          \item Reinsurer pays $Z = \max(X - M, 0)$.
+          \item Gross split: $X = Y + Z$.
+          \item \textbf{Per gross claim:} $\mathbb{E}[Z] = \int_M^\infty S_X(x)\,dx$.
+          \item \textbf{Per reinsurer claim:} $\mathbb{E}[Z \mid X > M] = \dfrac{\mathbb{E}[Z]}{P(X > M)}$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Worked Example (Lognormal XoL)}
+        $X \sim \text{LN}(\mu, \sigma^2)$ with $\mathbb{E}[X] = \text{R}1\,000$, $\text{Var}(X) = 900\,000$:
+        \begin{itemize}
+          \item $e^{\sigma^2}-1 = 0.90 \implies \sigma = \mathbf{0.8012},\; \mu = \mathbf{6.5868}$.
+          \item Retention $M = \text{R}1\,500$: $P(X > 1500) = \mathbf{18.23\%}$.
+          \item $\mathbb{E}[Z] = \mathbf{R184.55}$, $\mathbb{E}[Y] = \mathbf{R815.45}$.
+          \item Conditional $\mathbb{E}[Z \mid X>1500] = \mathbf{R1\,012.34}$.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{3. Collective Risk Model: Compound Distributions \sylref{Syl 1.2}}
+  For $S = \sum_{i=1}^N X_i$ with $N \perp X_i$ and $m_k = \mathbb{E}[X^k]$:
+  \[
+    \mathbb{E}[S] = \mathbb{E}[N] m_1, \qquad \operatorname{Var}(S) = \mathbb{E}[N]\operatorname{Var}(X) + \operatorname{Var}(N)m_1^2, \qquad M_S(t) = M_N\bigl(\ln M_X(t)\bigr).
+  \]
+  \begin{block}{Compound Poisson($\lambda$) Special Identities}
+    \[
+      \mathbb{E}[S] = \lambda m_1, \qquad \operatorname{Var}(S) = \lambda m_2 \;\;(\text{NOT } \lambda\operatorname{Var}(X)!), \qquad \text{Skew}(S) = \frac{\lambda m_3}{(\lambda m_2)^{3/2}}.
+    \]
+    \textbf{Example ($\lambda = 20, X \sim \text{Exp}(0.002)$):} $\mathbb{E}[S] = \mathbf{R10\,000}$, $\text{SD}(S) = \mathbf{R3\,162.28}$, $\text{Skew}(S) = \mathbf{0.4743}$.
+  \end{block}
+  \begin{alertblock}{Reinsurance Effect on Compound Poisson}
+    Under XoL retention $M$, claims hitting the reinsurer form a \textbf{thinned Compound Poisson} with rate $\lambda_R = \lambda P(X > M)$ and severity $Z \mid X > M$!
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{4. Exam Traps \& CS2B R Quick Commands \pybadge{R Lab}}
+  \begin{alertblock}{Chief Examiner Traps (2019 -- 2025)}
+    \begin{enumerate}
+      \item \textbf{Inflation $k$ on XoL:} Claims inflate to $kX$, retention stays $M \implies$ reinsurer cost rises \textbf{faster} than $k$!
+      \item \textbf{Conditional vs. Unconditional Mean:} Always check if the question says ``per claim to the insurer'' ($\mathbb{E}[Z]$) or ``per claim involving the reinsurer'' ($\mathbb{E}[Z \mid X > M]$).
+      \item \textbf{Compound Poisson $\operatorname{Var}(S)$:} Uses second raw moment $m_2 = \operatorname{Var}(X) + m_1^2$, never $\operatorname{Var}(X)$ alone!
+    \end{enumerate}
+  \end{alertblock}
+  \begin{exampleblock}{CS2B Paper B R Pattern}
+    \texttt{nlm(function(p) -(sum(dlnorm(x, p[1], exp(p[2]), log=TRUE)) + m*plnorm(M, p[1], exp(p[2]), lower.tail=FALSE, log.p=TRUE)), p=c(6.5, 0))}
+  \end{exampleblock}
+\end{frame}
+
+\end{document}

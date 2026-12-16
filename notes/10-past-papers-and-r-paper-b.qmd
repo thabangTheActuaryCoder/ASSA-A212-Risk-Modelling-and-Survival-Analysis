@@ -1,0 +1,241 @@
+# Past-Paper Analysis, CS2B R Reference & Exam Mastery {#sec-past-papers-mastery}
+
+::: {.chapter-meta}
+**2027 ASSA Syllabus:** All Sections (1.1 – 5.1) · **CS2 CMP:** Ch. 1 – 20 + R Refresher · **Slides:** [L10 PDF](slides-pdf/L10_Past_Papers_Paper_B.pdf)
+:::
+
+This capstone chapter synthesises **2019–2025 open-archive IFoA/IAI CS2A & CS2B Examiners' Reports** (specifically highlighting **CS2A April 2025** and **CS2A Sept 2025**), maps every chapter of the **ActEd CS2 CMP** directly to the **2027 ASSA A212 Syllabus**, provides a battle-tested **CS2B Paper B R Reference Sheet**, and closes with **10 interactive MCQ drills** designed to immunise you against the Chief Examiner's favourite traps [@assa2027a212; @acted2020cs2].
+
+---
+
+## 10.1 2027 ASSA A212 Syllabus $\leftrightarrow$ CS2 CMP Crosswalk
+
+| ASSA A212 Topic & Weight | 2027 Syllabus Codes | ActEd CS2 CMP Chapters | Study Notes Chapter |
+| :--- | :---: | :---: | :--- |
+| **1. Risk Modelling Distributions (20%)** | `1.1 – 1.2` | Ch. 13 – 15 (Loss Dist, Reinsurance, Compound) | [Ch. 1: Loss Distributions & Compound](01-loss-distributions-compound-reinsurance.qmd) |
+| | `1.3 – 1.4` | Ch. 16 – 17 (Copulas, EVT: GEV & GPD) | [Ch. 2: Copulas & EVT](02-copulas-extreme-value-theory.qmd) |
+| **2. Time Series (20%)** | `2.1 – 2.2` | Ch. 18 – 19 (ARMA/ARIMA, VAR, Cointegration) | [Ch. 3: Time Series](03-time-series-arima-var.qmd) |
+| **3. Stochastic Processes (25%)** | `3.1 – 3.2` | Ch. 1 – 2 (Stochastic Taxonomy, DTMCs, NCD) | [Ch. 4: Markov Chains & NCD](04-markov-chains-ncd.qmd) |
+| | `3.3` | Ch. 3 (CTMCs, Generator $Q$, Kolmogorov) | [Ch. 5: Markov Processes](05-markov-processes-kolmogorov.qmd) |
+| **4. Survival Models (25%)** | `4.1 – 4.2` | Ch. 4 – 7 (Survival, Censoring, KM/NA, Cox PH) | [Ch. 6: Survival, KM & Cox](06-survival-kaplan-meier-cox.qmd) |
+| | `4.3 – 4.4` | Ch. 8 – 9 (Binomial/Poisson, Exact & Census $E_x^c$) | [Ch. 7: Exposed-to-Risk & Census](07-exposed-to-risk-census.qmd) |
+| | `4.5 – 4.6` | Ch. 10 – 12 (Graduation, 6 Tests, Lee–Carter/APC) | [Ch. 8: Graduation & Projection](08-graduation-mortality-projection.qmd) |
+| **5. Machine Learning (10%)** | `5.1` | Ch. 20 (Bias–Variance, Lasso/Ridge, Trees, $k$-Means) | [Ch. 9: Machine Learning](09-machine-learning-actuarial.qmd) |
+
+---
+
+## 10.2 2019–2025 Past-Paper Repeated Question Tracker (CS2A & CS2B)
+
+Analysis of **CS2A April 2025**, **CS2A Sept 2025**, and 2019–2024 open-archive IFoA/IAI sittings reveals a remarkably stable blueprint of **10 annually recurring questions**:
+
+| Recurring Archetype | Recent Paper A Appearances | Core Exam Trick / Chief Examiner Comment |
+| :--- | :--- | :--- |
+| **1. Gompertz / Survival Integrals** | **Apr 2025 Q1** | Solve $c = (\mu_{x+t}/\mu_x)^{1/t}$, then use ${}_t p_x = \exp(-(\mu_{x+t}-\mu_x)/\ln c)$ cleanly! |
+| **2. Lognormal / Pareto XoL Reinsurance** | **Apr 2025 Q2**, **Sep 2025 Q2** | Never forget the conditional vs. unconditional reinsurer mean ($\mathbb{E}[Z]$ vs. $\mathbb{E}[Z \mid X > M]$)! |
+| **3. Copula Tail Dependence & Sklar** | **Sep 2025 Q4**, 2021–2024 | Gaussian has $\lambda_U = \lambda_L = 0$ even when $\rho = 0.9$; Clayton = lower tail; Gumbel = upper tail! |
+| **4. ARMA Stationarity, ACF & Yule–Walker** | **Apr 2025 Q5 & Q7**, **Sep 2025 Q3 & Q6** | AR roots govern **stationarity**; MA roots govern **invertibility** (both strictly $|z| > 1$!). |
+| **5. DTMC, NCD & Custom Chains** | **Apr 2025 Q6**, **Sep 2025 Q1 & Q5** | Check irreducibility & aperiodicity before claiming unique limit; multiply $\boldsymbol{\pi} P = \boldsymbol{\pi}$ on the LEFT! |
+| **6. CTMC Kolmogorov & Intensity MLE** | **Apr 2025 Q8**, 2020–2024 | $\hat{\mu}_{ij} = N_{ij}/V_i$ uses total waiting time in departure state $i$; distinguish $p_{ii}(t)$ vs. $p_{i\overline{i}}(t)$. |
+| **7. Cox PH Baseline & Partial Likelihood** | **Apr 2025 Q4**, 2019–2024 | $h_0(t)$ is the hazard at $\mathbf{z} = \mathbf{0}$, NOT the population mean; $h_0(t)$ cancels in the partial likelihood! |
+| **8. Census $E_x^c$ & $+0.5$ Age Shift** | 2019–2024 (Paper A & B) | Age Last Birthday $d_x / E_x^c$ estimates $\mu_{x+0.5}$; obey the Principle of Correspondence! |
+| **9. Graduation 6 Tests + Duplicates** | 2019–2024 (Paper A & B) | Subtract $p$ df for fitted params; divide $\chi^2$ by $r = \sum k^2 n_k / \sum k n_k$ for duplicate policies! |
+| **10. ML Regularisation & Governance** | **Sep 2025 Q8**, 2020–2024 | Lasso ($L_1$) diamond corners force exact zeros; Ridge ($L_2$) shrinks continuously; always scale predictors! |
+
+---
+
+## 10.3 Complete CS2B Paper B R Quick-Reference Sheet
+
+```r
+# 1. LOSS DISTRIBUTIONS & MLE (Ch. 1)
+fit <- nlm(f = function(p) -sum(dlnorm(x, p[1], exp(p[2]), log = TRUE)), p = c(5, 0))
+# Compound Poisson simulation:
+N <- rpois(10000, lambda = 12);  S <- sapply(N, function(n) sum(rgamma(n, 2, 0.01)))
+
+# 2. COPULAS & EXTREME VALUE THEORY (Ch. 2)
+# Empirical GPD tail above threshold u:
+exc <- x[x > u] - u;  phi <- mean(x > u)
+# VaR_p = u + (beta/gamma) * (((1 - p)/phi)^(-gamma) - 1)
+
+# 3. TIME SERIES (Ch. 3)
+acf(x); pacf(x)                             # identify p (PACF) and q (ACF)
+fit_ts <- arima(x, order = c(1, 0, 1))      # ARMA(1,1) MLE; check fit_ts$aic
+Box.test(residuals(fit_ts), lag = 10, type = "Ljung-Box", fitdf = 2)
+predict(fit_ts, n.ahead = 5)                # h-step forecasts & SEs
+
+# 4. MARKOV CHAINS & PROCESSES (Ch. 4 & 5)
+library(markovchain); library(expm)
+P <- matrix(c(...), nrow = 3, byrow = TRUE) # ALWAYS byrow = TRUE!
+steadyStates(new("markovchain", transitionMatrix = P))
+P_t <- expm(Q * t)                          # exact CTMC transition matrix e^{Qt}
+
+# 5. SURVIVAL, KM, NA & COX PH (Ch. 6)
+library(survival)
+km  <- survfit(Surv(time, status) ~ 1, conf.type = "plain")   # Greenwood SE
+na  <- survfit(Surv(time, status) ~ 1, type = "fh")           # Nelson-Aalen
+cox <- coxph(Surv(time, status) ~ x1 + x2, ties = "breslow")  # Partial likelihood
+
+# 6. GRADUATION & MACHINE LEARNING (Ch. 8 & 9)
+z <- (O - E) / sqrt(E);  chi2 <- sum(z^2);  pchisq(chi2, df = length(z) - p, lower.tail = FALSE)
+smooth.spline(ages, log(mu_hat), w = Ec)
+library(glmnet); cv.glmnet(X, y, alpha = 1) # alpha=1 Lasso, alpha=0 Ridge
+```
+
+---
+
+## 10.4 Eight Universal A212 MCQ & Short-Answer Traps
+
+::: {.callout-warning}
+## Avoid These 8 Classic Point-Losers!
+1. **Compound Poisson Variance:** $\operatorname{Var}(S) = \lambda \mathbb{E}[X^2]$, **NOT** $\lambda \operatorname{Var}(X)$!
+2. **Reinsurer Conditional vs. Unconditional Mean:** $\mathbb{E}[Z \mid X > M] = \mathbb{E}[Z] / \mathbb{P}(X > M)$ — read whether *"per claim to the insurer"* or *"per claim involving the reinsurer"*!
+3. **Gaussian Copula Tail Dependence:** Even at $\rho = 0.95$, $\lambda_U = \lambda_L = \mathbf{0}$ (unlike the $t_\nu$ copula!).
+4. **Stationarity vs. Invertibility:** AR roots control stationarity; MA roots control invertibility; **both** require $|z| > 1$!
+5. **Left-Multiply $\boldsymbol{\pi} P = \boldsymbol{\pi}$:** Transition matrices are row-stochastic; right-multiplying $P\mathbf{x} = \mathbf{x}$ gives $(1, 1, \dots, 1)^\top$!
+6. **Occupancy vs. Transition Probability:** $p_{H\overline{H}}(t) = e^{-\sigma t} < p_{HH}(t)$ whenever recovery ($S \to H$) is allowed!
+7. **ALB Age Shift:** Age Last Birthday $d_x / E_x^c$ estimates **$\mu_{x+0.5}$**, NOT $\mu_x$!
+8. **Duplicate Policies & Fitted df:** Divide $\chi^2$ by $r = \sum k^2 n_k / \sum k n_k$, and subtract $p$ df for fitted parameters!
+:::
+
+---
+
+## 10.5 Ten Interactive A212 Exam Drills (With Distractor Autopsies)
+
+### Drill 1 — Compound Poisson Variance (Ch. 1)
+A portfolio has $N \sim \text{Poisson}(25)$ annual claims, with individual claim severity $X$ having mean $\mathbb{E}[X] = 400$ and standard deviation $\text{SD}(X) = 300$. What is $\text{SD}(S)$ of aggregate claims $S = \sum_{i=1}^N X_i$?
+- **A.** $1\,500$ · **B.** $2\,000$ · **C.** $2\,500$ · **D.** $3\,500$
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: C ($2\,500$)**
+- $\mathbb{E}[X^2] = \operatorname{Var}(X) + (\mathbb{E}[X])^2 = 300^2 + 400^2 = 90\,000 + 160\,000 = 250\,000$.
+- $\operatorname{Var}(S) = \lambda\,\mathbb{E}[X^2] = 25 \times 250\,000 = 6\,250\,000 \implies \text{SD}(S) = \sqrt{6\,250\,000} = \mathbf{2\,500}$.
+- *Distractor A ($1\,500$)* wrongly uses $\sqrt{\lambda\,\operatorname{Var}(X)} = 5 \times 300$ (forgetting $\lambda(\mathbb{E}[X])^2$!).
+</details>
+
+### Drill 2 — Pareto Excess-of-Loss Reinsurance (Ch. 1)
+Claims follow $\text{Pareto}(\alpha = 3, \lambda = 200)$. Under an XoL treaty with retention $M = 300$, what is the **expected payment per claim that involves the reinsurer**, $\mathbb{E}[X - M \mid X > M]$?
+- **A.** $100$ · **B.** $150$ · **C.** $250$ · **D.** $500$
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: C ($250$)**
+- By the Pareto excess theorem, $(X - M \mid X > M) \sim \text{Pareto}(\alpha = 3, \lambda + M = 500)$, so mean $= \frac{\lambda + M}{\alpha - 1} = \frac{200 + 300}{3 - 1} = \mathbf{250}$!
+- *Distractor A ($100$)* is the unconditional mean of $X$ ($\frac{200}{2}$); *Distractor D ($500$)* forgot to divide by $\alpha - 1 = 2$.
+</details>
+
+### Drill 3 — Copula Tail Dependence (Ch. 2)
+Which bivariate copula exhibits **strictly positive upper-tail dependence** ($\lambda_U > 0$) and **zero lower-tail dependence** ($\lambda_L = 0$)?
+- **A.** Gaussian ($\rho = 0.85$) · **B.** Student-$t_4$ ($\rho = 0.5$) · **C.** Clayton ($\alpha = 2$) · **D.** Gumbel ($\alpha = 2$)
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: D (Gumbel $\alpha = 2$)**
+- Gumbel has $\lambda_U = 2 - 2^{1/\alpha} = 2 - \sqrt{2} = \mathbf{0.5858} > 0$ and $\lambda_L = 0$ — ideal for catastrophe insurance claims!
+- *Distractor A (Gaussian)* has $\lambda_U = \lambda_L = 0$; *B ($t_4$)* is symmetric ($\lambda_U = \lambda_L > 0$); *C (Clayton)* has $\lambda_L = 2^{-1/2} = 0.7071 > 0, \lambda_U = 0$!
+</details>
+
+### Drill 4 — GPD Tail VaR (Ch. 2)
+Exceedances above $u = 100$ follow $\text{GPD}(\gamma = 0.25, \beta = 40)$ with tail probability $\mathbb{P}(X > 100) = 0.10$. What is the **99% VaR** of $X$?
+- **A.** $224.52$ · **B.** $240.00$ · **C.** $260.00$ · **D.** $349.06$
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: A ($224.52$)**
+- $\text{VaR}_{0.99} = 100 + \frac{40}{0.25}\bigl((0.01/0.10)^{-0.25} - 1\bigr) = 100 + 160(10^{0.25} - 1) = 100 + 160(0.77828) = \mathbf{224.52}$.
+- *Distractor C ($260$)* wrongly used $(0.01/0.10)^{-1}$ without the $\gamma$ exponent.
+</details>
+
+### Drill 5 — ARMA(1,1) Stationarity & Invertibility (Ch. 3 — CS2A Apr 2025 Q5)
+Consider $X_t = 0.8 X_{t-1} + e_t - 1.25 e_{t-1}$. Which statement is **TRUE**?
+- **A.** Stationary and invertible · **B.** Stationary, NOT invertible · **C.** Invertible, NOT stationary · **D.** Neither stationary nor invertible
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: B (Stationary, NOT invertible)**
+- AR root: $1 - 0.8z = 0 \implies z = 1.25$ ($|z| > 1$ $\implies$ **Stationary**!).
+- MA root: $1 - 1.25z = 0 \implies z = 0.80$ ($|z| < 1$ $\implies$ **NOT invertible**!).
+</details>
+
+### Drill 6 — DTMC Stationary Distribution & NCD (Ch. 4)
+In the 3-state NCD chain $P = \begin{pmatrix}0.2 & 0.8 & 0\\ 0.2 & 0 & 0.8\\ 0.2 & 0 & 0.8\end{pmatrix}$ with discounts $(0\%, 25\%, 50\%)$, what is the long-run average discount?
+- **A.** $25.00\%$ · **B.** $32.00\%$ · **C.** $36.00\%$ · **D.** $40.00\%$
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: C ($36.00\%$)**
+- $\boldsymbol{\pi} = (0.20, 0.16, 0.64) \implies 0.20(0) + 0.16(25) + 0.64(50) = 4 + 32 = \mathbf{36.00\%}$.
+</details>
+
+### Drill 7 — CTMC Transition vs. Occupancy Probability (Ch. 5)
+In a reversible 2-state CTMC with $\sigma = 0.05$ ($H \to S$) and $\rho = 0.20$ ($S \to H$), which relationship holds for every $t > 0$?
+- **A.** $p_{HH}(t) < p_{H\overline{H}}(t)$ · **B.** $p_{HH}(t) = p_{H\overline{H}}(t)$ · **C.** $p_{HH}(t) > p_{H\overline{H}}(t)$ · **D.** $p_{HH}(t) = 1 - e^{-\sigma t}$
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: C ($p_{HH}(t) > p_{H\overline{H}}(t)$)**
+- Because recovery ($S \to H$) is possible, being in $H$ at time $t$ includes both never leaving $H$ ($p_{H\overline{H}}(t) = e^{-\sigma t}$) AND leaving and returning before $t$! At $t=2$: $0.9213 > 0.9048$.
+</details>
+
+### Drill 8 — Kaplan–Meier & Cox Baseline Hazard (Ch. 6 — CS2A Apr 2025 Q4)
+In a Cox PH model $h(t \mid \text{age}, \text{smoker}) = h_0(t)\exp(0.04\,\text{age} + 0.70\,\text{smoker})$, what is the Hazard Ratio of a 60-year-old smoker ($\text{smoker}=1$) relative to a 50-year-old non-smoker ($\text{smoker}=0$)?
+- **A.** $1.10$ · **B.** $2.01$ · **C.** $3.00$ · **D.** $3.32$
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: C ($3.00$)**
+- $\text{HR} = \exp\bigl(0.04(60 - 50) + 0.70(1 - 0)\bigr) = \exp(0.40 + 0.70) = e^{1.10} = \mathbf{3.0042} \approx 3.00$.
+- *Distractor A ($1.10$)* forgot to exponentiate; *B ($2.01$)* ignored the 10-year age difference ($e^{0.70}$).
+</details>
+
+### Drill 9 — Graduation Duplicate Policies Amendment (Ch. 8)
+A mortality study of $1\,000$ policies gives raw $\chi^2 = 18.0$. Investigation reveals $600$ lives hold $1$ policy and $200$ lives hold $2$ policies (zero lives hold $\ge 3$). What is the **duplicate-adjusted $\chi^2$ statistic**?
+- **A.** $12.00$ · **B.** $12.86$ · **C.** $15.00$ · **D.** $25.20$
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: B ($12.86$)**
+- Variance ratio $r = \frac{1^2(600) + 2^2(200)}{1(600) + 2(200)} = \frac{600 + 800}{1\,000} = \mathbf{1.40}$.
+- Adjusted $\chi^2_{\text{adj}} = \frac{18.0}{1.40} = \mathbf{12.857} \approx 12.86$!
+- *Distractor D ($25.20$)* multiplied by $r$ instead of dividing!
+</details>
+
+### Drill 10 — Machine Learning Regularisation & Class Imbalance (Ch. 9 — CS2A Sep 2025 Q8)
+A claims-fraud model has $TP = 85, FP = 15, FN = 10, TN = 890$. What is its **$F_1$ score**, and which regulariser automatically sets irrelevant features to **exact zero**?
+- **A.** $0.8718$; Lasso ($L_1$) · **B.** $0.8718$; Ridge ($L_2$) · **C.** $0.9750$; Lasso ($L_1$) · **D.** $0.8947$; Ridge ($L_2$)
+
+<details>
+<summary>Reveal Answer & Distractor Autopsy</summary>
+**Correct Answer: A ($0.8718$; Lasso $L_1$)**
+- $F_1 = \frac{2(85)}{2(85) + 15 + 10} = \frac{170}{195} = \mathbf{0.8718}$; **Lasso ($L_1$)** produces exact zeros due to its diamond-shaped constraint corners!
+</details>
+
+---
+
+## 10.6 Python Verification of All 10 MCQ Drills
+
+```{python}
+import numpy as np
+
+d1 = np.sqrt(25 * (300**2 + 400**2))
+d2 = (200 + 300) / (3 - 1)
+d3_gumbel_lamU = 2 - 2**(1 / 2)
+d4_var99 = 100 + (40 / 0.25) * ((0.01 / 0.10)**(-0.25) - 1)
+d5_ar_root, d5_ma_root = 1 / 0.8, 1 / 1.25
+d6_disc = 0.20 * 0 + 0.16 * 25 + 0.64 * 50
+d7_diff = (0.8 + 0.2 * np.exp(-0.5)) - np.exp(-0.1)
+d8_hr = np.exp(0.04 * 10 + 0.70 * 1)
+d9_r = (600 + 4 * 200) / (600 + 2 * 200)
+d9_chi2_adj = 18.0 / d9_r
+d10_f1 = 2 * 85 / (2 * 85 + 15 + 10)
+
+print(f"Drill 1 SD(S)      = {d1:,.2f}")
+print(f"Drill 2 E[Z|X>M]   = {d2:.2f}")
+print(f"Drill 3 Gumbel lU  = {d3_gumbel_lamU:.4f}")
+print(f"Drill 4 GPD VaR99  = {d4_var99:.2f}")
+print(f"Drill 5 AR/MA root = {d5_ar_root:.2f} (>1), {d5_ma_root:.2f} (<1)")
+print(f"Drill 6 NCD avg    = {d6_disc:.2f}%")
+print(f"Drill 7 pHH-pHbar  = +{d7_diff:.4f} (>0)")
+print(f"Drill 8 Cox HR     = {d8_hr:.4f}")
+print(f"Drill 9 r, chi2adj = {d9_r:.2f}, {d9_chi2_adj:.2f}")
+print(f"Drill 10 F1 score  = {d10_f1:.4f}")
+```

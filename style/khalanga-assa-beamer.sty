@@ -1,0 +1,196 @@
+% Khalanga × ASSA Subject A212 (Risk Modelling & Survival Analysis) — Shared Beamer Style
+% Pairs the Khalanga Heraldic Crest with the official ASSA Crimson & Slate palette
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{khalanga-assa-beamer}[2026/12/16 Khalanga ASSA A212 Beamer Theme]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{amsmath,amssymb,bm}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{colortbl}
+\RequirePackage{graphicx}
+\RequirePackage{listings}
+\RequirePackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,decorations.pathreplacing,shapes.geometric,fit,backgrounds}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+% --- ASSA Corporate Palette + Khalanga Gold Accent ---
+\definecolor{assacrimson}{HTML}{C31330}
+\definecolor{assacrimsondark}{HTML}{8F0D22}
+\definecolor{assaslate}{HTML}{4E5A7A}
+\definecolor{assaslatedeep}{HTML}{2B3448}
+\definecolor{assalight}{HTML}{F9F2F3}
+\definecolor{assaslatelight}{HTML}{F2F4F8}
+\definecolor{assagold}{HTML}{C98A2B}
+\definecolor{assateal}{HTML}{1B7A78}
+\definecolor{codebg}{HTML}{FAF5F6}
+\definecolor{codeborder}{HTML}{E5C7CD}
+\definecolor{codekw}{HTML}{8F0D22}
+\definecolor{codestr}{HTML}{1B7A78}
+\definecolor{codecmt}{HTML}{5C6880}
+
+% --- Beamer Theme Settings ---
+\setbeamercolor{structure}{fg=assacrimson}
+\setbeamercolor{normal text}{fg=black!86}
+\setbeamercolor{alerted text}{fg=assacrimson}
+\setbeamercolor{block title}{bg=assacrimson,fg=white}
+\setbeamercolor{block body}{bg=assalight,fg=black!86}
+\setbeamercolor{block title example}{bg=assaslate,fg=white}
+\setbeamercolor{block body example}{bg=assaslatelight,fg=black!86}
+\setbeamercolor{block title alerted}{bg=assagold,fg=white}
+\setbeamercolor{block body alerted}{bg=assagold!11,fg=black!86}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize items}{\color{assacrimson}$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{assaslate}\textbullet}
+\setbeamertemplate{enumerate items}[circle]
+\setbeamercolor{item projected}{bg=assacrimson,fg=white}
+\setbeamertemplate{navigation symbols}{}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{footline}{size=\tiny}
+
+% --- Python Code Listings Styling ---
+\lstdefinestyle{pythonassa}{
+  language=Python,
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeborder},
+  frameround=tttt,
+  framesep=4pt,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  keywordstyle=\color{codekw}\bfseries,
+  stringstyle=\color{codestr},
+  commentstyle=\color{codecmt}\itshape,
+  showstringspaces=false,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  aboveskip=4pt,
+  belowskip=4pt,
+  morekeywords={as,with,True,False,None,yield,lambda}
+}
+\lstnewenvironment{pythoncode}[1][]{\lstset{style=pythonassa,#1}}{}
+
+% --- Metadata Macros ---
+\newcommand{\lecturefooter}{ASSA A212 — Risk Modelling \& Survival Analysis}
+\newcommand{\setlecturefooter}[1]{\renewcommand{\lecturefooter}{#1}}
+
+% --- International Actuarial Notation Macros ---
+\newcommand{\angl}[1]{\overline{#1}\kern-0.06em\vert}
+\newcommand{\ann}[1]{a_{\angl{#1}}}
+\newcommand{\anndue}[1]{\ddot{a}_{\angl{#1}}}
+\newcommand{\annp}[2]{a_{\angl{#1}}^{(#2)}}
+\newcommand{\annduep}[2]{\ddot{a}_{\angl{#1}}^{(#2)}}
+\newcommand{\annbar}[1]{\bar{a}_{\angl{#1}}}
+\newcommand{\snn}[1]{s_{\angl{#1}}}
+\newcommand{\snndue}[1]{\ddot{s}_{\angl{#1}}}
+\newcommand{\snnp}[2]{s_{\angl{#1}}^{(#2)}}
+\newcommand{\snnduep}[2]{\ddot{s}_{\angl{#1}}^{(#2)}}
+\newcommand{\snnbar}[1]{\bar{s}_{\angl{#1}}}
+\newcommand{\Iann}[1]{(Ia)_{\angl{#1}}}
+\newcommand{\Ianndue}[1]{(I\ddot{a})_{\angl{#1}}}
+\newcommand{\Iannbar}[1]{(I\bar{a})_{\angl{#1}}}
+\newcommand{\Ibarannbar}[1]{(\bar{I}\bar{a})_{\angl{#1}}}
+\newcommand{\ip}[1][p]{i^{(#1)}}
+\newcommand{\dpnom}[1][p]{d^{(#1)}}
+
+% --- Pill Badges ---
+\newcommand{\sylref}[1]{%
+  \tikz[baseline=(char.base)]{%
+    \node[shape=rectangle,rounded corners=2pt,fill=assalight,draw=assacrimson!55,
+          inner xsep=4pt,inner ysep=1.5pt,font=\tiny\bfseries,text=assacrimson] (char) {#1};}}
+
+\newcommand{\exambadge}[1]{%
+  \tikz[baseline=(char.base)]{%
+    \node[shape=rectangle,rounded corners=2pt,fill=assagold!15,draw=assagold!70,
+          inner xsep=4pt,inner ysep=1.5pt,font=\tiny\bfseries,text=assagold!90!black] (char) {#1};}}
+
+\newcommand{\pybadge}[1]{%
+  \tikz[baseline=(char.base)]{%
+    \node[shape=rectangle,rounded corners=2pt,fill=assateal!12,draw=assateal!60,
+          inner xsep=4pt,inner ysep=1.5pt,font=\tiny\bfseries,text=assateal] (char) {#1};}}
+
+% --- Header Banner with Khalanga Crest & ASSA Crimson-Slate Bar ---
+\setbeamertemplate{frametitle}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[assaslatedeep] (current page.north west) rectangle ([yshift=-1.14cm]current page.north east);
+    \fill[assacrimson] ([yshift=-1.06cm]current page.north west) rectangle ([yshift=-1.14cm]current page.north east);
+    \node[anchor=west,text=white,font=\large\bfseries] at ([xshift=0.55cm,yshift=-0.54cm]current page.north west) {\insertframetitle};
+    \node[anchor=east] at ([xshift=-0.35cm,yshift=-0.54cm]current page.north east)
+      {\includegraphics[height=0.84cm]{../style/logos/khalanga-crest.png}};
+  \end{tikzpicture}%
+  \vspace*{0.80cm}}
+
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}%
+}
+
+% --- Clean ASSA × Khalanga Footline ---
+\setbeamertemplate{footline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[assacrimson,line width=0.45pt] ([xshift=0.6cm,yshift=0.52cm]current page.south west) -- ([xshift=-0.6cm,yshift=0.52cm]current page.south east);
+    \node[anchor=west,text=assaslate,font=\tiny] at ([xshift=0.6cm,yshift=0.28cm]current page.south west)
+      {\lecturefooter \quad|\quad Thabang Bongani Junior Baloyi $\cdot$ \texttt{baloyibongani1@gmail.com}};
+    \node[anchor=east,text=assaslate,font=\tiny] at ([xshift=-0.6cm,yshift=0.28cm]current page.south east)
+      {\insertframenumber\,/\,\inserttotalframenumber};
+  \end{tikzpicture}}
+
+% --- Standard Khalanga × ASSA Title Slide ---
+% Usage: \assatitleframe{Tag}{Main Title}{Subtitle}{Syllabus Reference}{Bottom Bar Text}
+\newcommand{\assatitleframe}[5]{%
+  {\setbeamertemplate{footline}{}
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      % Deep slate footer bar + crimson & gold accent stripes
+      \fill[assaslatedeep] ([yshift=1.05cm]current page.south west) rectangle (current page.south east);
+      \fill[assacrimson] ([yshift=1.05cm]current page.south west) rectangle ([yshift=1.15cm]current page.south east);
+      \fill[assagold] ([yshift=1.15cm]current page.south west) rectangle ([yshift=1.20cm]current page.south east);
+      % Left vertical crimson stripe
+      \fill[assacrimson] (current page.south west) rectangle ([xshift=0.22cm]current page.north west);
+      % Prominent Khalanga Heraldic Crest on the right
+      \node[anchor=east] at ([xshift=-0.85cm,yshift=0.40cm]current page.east)
+        {\includegraphics[height=5.2cm]{../style/logos/khalanga-crest.png}};
+      % Top header tags
+      \node[anchor=north west,align=left,text=assaslate,font=\footnotesize] at ([xshift=0.85cm,yshift=-0.65cm]current page.north west)
+        {\textbf{KHALANGA ACTUARIAL SERIES}\\Actuarial Society of South Africa (ASSA) $\cdot$ Subject A212};
+      \node[anchor=north west,align=left,text=assacrimson,font=\scriptsize\bfseries] at ([xshift=0.85cm,yshift=-1.65cm]current page.north west)
+        {#1};
+      % Title & subtitle
+      \node[anchor=west,align=left,text=assaslatedeep,font=\LARGE\bfseries,text width=9.8cm] at ([xshift=0.85cm,yshift=0.85cm]current page.west)
+        {#2};
+      \node[anchor=west,align=left,text=black!75,font=\normalsize,text width=9.6cm] at ([xshift=0.85cm,yshift=-0.65cm]current page.west)
+        {#3};
+      \node[anchor=west,align=left,text=assaslate,font=\footnotesize,text width=9.6cm] at ([xshift=0.85cm,yshift=-1.55cm]current page.west)
+        {\textbf{2027 Syllabus:} #4};
+      \node[anchor=west,align=left,text=black!85,font=\small] at ([xshift=0.85cm,yshift=-2.35cm]current page.west)
+        {\textbf{Thabang Bongani Junior Baloyi} \quad|\quad \textcolor{assaslate}{\texttt{baloyibongani1@gmail.com}}};
+      % Bottom bar text
+      \node[anchor=west,text=white,font=\footnotesize] at ([xshift=0.85cm,yshift=0.52cm]current page.south west)
+        {#5};
+    \end{tikzpicture}
+  \end{frame}
+  }}
+
+% --- Clean Section Divider Slide ---
+\newcommand{\sectiondivider}[2]{%
+  {\setbeamertemplate{footline}{}
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[assaslatedeep] (current page.south west) rectangle (current page.north east);
+      \fill[assacrimson] (current page.south west) rectangle ([xshift=0.45cm]current page.north west);
+      \fill[assagold] ([xshift=0.45cm]current page.south west) rectangle ([xshift=0.58cm]current page.north west);
+      \node[anchor=east] at ([xshift=-0.85cm,yshift=0.0cm]current page.east)
+        {\includegraphics[height=3.4cm]{../style/logos/khalanga-crest.png}};
+      \node[anchor=west,align=left,text=white,font=\huge\bfseries,text width=10.5cm] at ([xshift=1.25cm,yshift=0.45cm]current page.west)
+        {\raggedright #1};
+      \node[anchor=west,align=left,text=assalight,font=\normalsize,text width=10.2cm] at ([xshift=1.25cm,yshift=-1.05cm]current page.west)
+        {\raggedright #2};
+    \end{tikzpicture}
+  \end{frame}
+  }}

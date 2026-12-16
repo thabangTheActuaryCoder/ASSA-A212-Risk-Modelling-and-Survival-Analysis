@@ -1,0 +1,143 @@
+# Copulas & Extreme Value Theory (GEV / GPD) {#sec-copulas-evt}
+
+::: {.chapter-meta}
+**2027 ASSA Syllabus:** 1.3 – 1.4 (Part of Risk Modelling Distributions, 20%) · **CS2 CMP:** Ch. 16 (Copulas) & Ch. 17 (EVT) · **Slides:** [L02 PDF](slides-pdf/L02_Copulas_EVT.pdf)
+:::
+
+Linear Pearson correlation fails catastrophically in financial and catastrophe crises because assets crash *together* in the tails. **Copulas** decouple marginal distributions from tail dependence structures via **Sklar's Theorem**, while **Extreme Value Theory (EVT)** provides the asymptotic laws for rare catastrophic maxima (**GEV**) and threshold exceedances (**GPD**) [@assa2027a212; @acted2020cs2].
+
+---
+
+## 2.1 Copulas, Sklar's Theorem & Tail Dependence (Syllabus 1.3)
+
+A bivariate **copula** $C(u, v) : [0, 1]^2 \to [0, 1]$ is a joint CDF with **$\text{Uniform}(0, 1)$ marginals**, satisfying:
+1. **Grounded:** $C(u, 0) = C(0, v) = 0$;
+2. **Uniform marginals:** $C(u, 1) = u$ and $C(1, v) = v$;
+3. **2-increasing:** $C(u_2, v_2) - C(u_2, v_1) - C(u_1, v_2) + C(u_1, v_1) \ge 0$ for $u_1 \le u_2, v_1 \le v_2$.
+
+::: {.callout-note}
+## Theorem 2.1 (Sklar's Theorem & Fréchet–Hoeffding Bounds)
+For any joint CDF $F(x, y)$ with continuous marginals $F_X(x)$ and $F_Y(y)$, there exists a **unique copula** $C$ such that:
+$$F(x, y) = C\big(F_X(x),\, F_Y(y)\big), \qquad \text{and } \max(u + v - 1,\, 0) \le C(u, v) \le \min(u, v).$$
+- **Lower bound** $W(u,v) = \max(u+v-1, 0)$ = counter-monotonicity (perfect negative dependence);
+- **Upper bound** $M(u,v) = \min(u, v)$ = co-monotonicity (perfect positive dependence);
+- **Independence copula:** $\Pi(u, v) = u v$.
+:::
+
+### Fundamental, Elliptical & Archimedean Copulas (EXAMINER FAVOURITE!)
+
+An **Archimedean copula** with generator $\psi$ is $C(u, v) = \psi^{-1}\big(\psi(u) + \psi(v)\big)$. **Tail dependence coefficients** measure joint crash/spike probability:
+$$\lambda_L = \lim_{u \to 0^+} \frac{C(u, u)}{u} \quad (\text{lower tail}), \qquad \lambda_U = \lim_{u \to 1^-} \frac{1 - 2u + C(u, u)}{1 - u} \quad (\text{upper tail}).$$
+
+| Copula Family | Formula $C(u, v)$ / Generator | Lower Tail $\lambda_L$ | Upper Tail $\lambda_U$ | Actuarial Use Case |
+| :--- | :--- | :---: | :---: | :--- |
+| **Gaussian** ($\rho < 1$) | $\Phi_\rho(\Phi^{-1}(u), \Phi^{-1}(v))$ | **$0$** | **$0$** | **TRAP!** Zero tail dependence — understates joint crashes! |
+| **Student's $t_\nu$** | $t_{\nu, \rho}(t_\nu^{-1}(u), t_\nu^{-1}(v))$ | $> 0$ (symmetric) | $> 0$ (symmetric) | Captures *both* joint crashes and joint spikes |
+| **Clayton** ($\theta > 0$) | $(u^{-\theta} + v^{-\theta} - 1)^{-1/\theta}$ | **$2^{-1/\theta} > 0$** | **$0$** | **Joint lower-tail crashes** (equity / credit defaults); $\tau = \frac{\theta}{\theta+2}$ |
+| **Gumbel** ($\alpha \ge 1$) | $\exp\!\big(-[(-\ln u)^\alpha + (-\ln v)^\alpha]^{1/\alpha}\big)$ | **$0$** | **$2 - 2^{1/\alpha} > 0$** | **Joint upper-tail catastrophes** (reinsurance / wind+flood!); $\tau = 1 - \frac{1}{\alpha}$ |
+| **Frank** ($\theta \neq 0$) | $-\frac{1}{\theta}\ln\!\left(1 + \frac{(e^{-\theta u}-1)(e^{-\theta v}-1)}{e^{-\theta}-1}\right)$ | **$0$** | **$0$** | Symmetric moderate dependence, allows negative correlation |
+
+---
+
+## 2.2 Extreme Value Theory: Block Maxima (GEV) & Threshold Exceedances (GPD)
+
+### 1. Block Maxima — Generalised Extreme Value (GEV) Distribution
+For block maxima $M_n = \max(X_1, \dots, X_n)$ (e.g. annual maximum flood), the **Fisher–Tippett–Gnedenko Theorem** proves the limiting distribution is **GEV$(\alpha, \beta, \gamma)$**:
+$$G(x) = \exp\!\left\{-\left[1 + \gamma\left(\frac{x - \alpha}{\beta}\right)\right]^{-1/\gamma}\right\} \qquad (\gamma \neq 0),$$
+unifying three tail regimes:
+- **$\gamma = 0$ (Gumbel):** Light exponential tail (Normal, Exponential, Gamma, Lognormal maxima);
+- **$\gamma > 0$ (Fréchet):** Heavy power-law tail (Pareto, Burr, Student-$t$ maxima);
+- **$\gamma < 0$ (Weibull):** Short bounded upper tail (Uniform, Beta maxima).
+
+### 2. Peaks Over Threshold (POT) — Generalised Pareto Distribution (GPD)
+Because block maxima waste data (throwing away the 2nd and 3rd worst storms of a bad year!), actuaries prefer modelling **exceedances $Y = X - u \mid X > u$** above a high threshold $u$. By the **Pickands–Balkema–de Haan Theorem**, for sufficiently high $u$:
+$$G_{\gamma, \beta}(y) = 1 - \left(1 + \frac{\gamma y}{\beta}\right)^{-1/\gamma} \quad (\gamma \neq 0), \qquad G_{0, \beta}(y) = 1 - e^{-y/\beta} \quad (\gamma = 0).$$
+
+- **Choosing Threshold $u$ (Mean Residual Life Plot):** For GPD, the mean excess function $e(u) = \mathbb{E}[X - u \mid X > u] = \dfrac{\beta + \gamma u}{1 - \gamma}$ ($\gamma < 1$) is **linear in $u$**! Choose $u$ where the empirical mean excess plot becomes approximately straight (bias–variance trade-off: too low = GPD approximation bias; too high = too few exceedances $\implies$ high variance!).
+- **EVT Extreme Quantiles (VaR & TVaR at level $q$, e.g. $99\%$ or $99.5\%$):** Letting $p_u = P(X > u) \approx N_u / n$:
+  $$\text{VaR}_q = u + \frac{\beta}{\gamma}\left[\left(\frac{1 - q}{p_u}\right)^{-\gamma} - 1\right], \qquad \text{TVaR}_q = \frac{\text{VaR}_q + \beta - \gamma u}{1 - \gamma} \quad (\gamma < 1).$$
+
+---
+
+## 2.3 Worked Examples & Visualising Copula Tail Dependence vs. GPD Tail
+
+### Example 2.1 (Clayton Copula & GPD 99% VaR / TVaR)
+1. **Clayton Copula ($\theta = 2$):** At $(u, v) = (0.2, 0.2)$, $C(0.2, 0.2) = (0.2^{-2} + 0.2^{-2} - 1)^{-1/2} = (49)^{-1/2} = \mathbf{0.1429}$ (far above independence $0.2\times 0.2 = 0.04$!). Kendall's $\tau = \frac{2}{2+2} = \mathbf{0.5000}$ and lower tail dependence $\lambda_L = 2^{-1/2} = \mathbf{0.7071}$ ($\lambda_U = 0$).
+2. **GPD Threshold Exceedances:** Suppose $p_u = P(X > 1000) = 10\%$ with fitted GPD $\beta = 500, \gamma = 0.25$:
+   $$\text{VaR}_{99\%} = 1000 + \frac{500}{0.25}\big[(0.01/0.10)^{-0.25} - 1\big] = \mathbf{R2\,556.56}, \qquad \text{TVaR}_{99\%} = \frac{2556.56 + 500 - 250}{0.75} = \mathbf{R3\,742.08}.$$
+
+```{python}
+#| label: fig-copulas-evt
+#| fig-cap: "Left: Simulated bivariate uniform samples ($n=800$, Kendall's $\\tau = 0.50$) comparing Clayton (sharp lower-tail crash cluster, $\\lambda_L = 0.71$) vs. Gumbel-rotated / upper-tail clustering. Right: GPD tail survival curve above threshold $u = \\mathrm{R}1,000$ illustrating 99% VaR (R2,557) vs. 99% TVaR (R3,742)."
+import numpy as np
+import matplotlib.pyplot as plt
+
+CRIMSON = "#C31330"
+NAVY    = "#2B3448"
+SLATE   = "#4E5A7A"
+TEAL    = "#1B7A78"
+GOLD    = "#C98A2B"
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.3))
+
+# --- Panel 1: Clayton(2) vs Survival Clayton (Upper Tail!) ---
+rng = np.random.default_rng(2027)
+n = 700
+# Marshall-Olkin algorithm for Clayton(theta=2): Gamma(1/theta, 1) frailty
+V = rng.gamma(shape=0.5, scale=1.0, size=n)
+E1, E2 = rng.exponential(1.0, size=n), rng.exponential(1.0, size=n)
+u_cl = (1 + E1 / V)**(-0.5)
+v_cl = (1 + E2 / V)**(-0.5)
+
+ax1.scatter(u_cl, v_cl, color=CRIMSON, alpha=0.45, s=16, label=r"Clayton ($\theta=2$, $\lambda_L=0.71, \lambda_U=0$)")
+ax1.scatter(1 - u_cl, 1 - v_cl, color=TEAL, alpha=0.25, s=14, label=r"Survival Clayton ($\lambda_U=0.71$, Gumbel-like)")
+ax1.set_title("Copula Tail Clustering (Lower vs. Upper Tail)", fontsize=10.2, fontweight="bold", color=NAVY)
+ax1.set_xlabel("$u = F_X(x)$")
+ax1.set_ylabel("$v = F_Y(y)$")
+ax1.grid(alpha=0.25)
+ax1.legend(loc="upper left", fontsize=7.6, frameon=True)
+
+# --- Panel 2: GPD Tail Survival Function ---
+u_th, b_g, g_g, p_u = 1000.0, 500.0, 0.25, 0.10
+var99 = u_th + (b_g/g_g)*((0.01/p_u)**(-g_g) - 1)
+tvar99 = (var99 + b_g - g_g*u_th)/(1 - g_g)
+xg = np.linspace(1000, 5000, 300)
+S_gpd = p_u * (1 + g_g*(xg - u_th)/b_g)**(-1/g_g)
+S_exp = p_u * np.exp(-(xg - u_th)/b_g)
+
+ax2.plot(xg, S_gpd * 100, color=CRIMSON, lw=2.5, label=r"Heavy GPD ($\gamma=0.25$, Fr\'echet tail)")
+ax2.plot(xg, S_exp * 100, color=NAVY, lw=2.0, ls="--", label=r"Light GPD ($\gamma=0$, Exponential tail)")
+ax2.axvline(var99, color=TEAL, ls=":", lw=2.0, label=rf"99% VaR = R{var99:,.0f}")
+ax2.axvline(tvar99, color=GOLD, ls="-.", lw=2.0, label=rf"99% TVaR = R{tvar99:,.0f}")
+ax2.axhline(1.0, color=SLATE, ls=":", lw=1.2)
+ax2.set_title("EVT Peaks-Over-Threshold: GPD Tail Probabilities", fontsize=10.2, fontweight="bold", color=NAVY)
+ax2.set_xlabel("Loss Size $x$ (R)")
+ax2.set_ylabel(r"Tail Survival Probability $P(X > x)$ (%)")
+ax2.grid(alpha=0.25)
+ax2.legend(loc="upper right", fontsize=7.6, frameon=True)
+
+plt.tight_layout()
+plt.show()
+```
+
+### Python Verification Lab & R Paper B Equivalents
+
+```r
+# R Paper B (CS2B) Equivalent Commands
+library(copula); fitCopula(claytonCopula(dim = 2), pobs(cbind(x, y)), method = "ml")
+library(evd); fgev(block_maxima); fpot(losses, threshold = 1000); mrlplot(losses)
+```
+
+```{python}
+import numpy as np
+
+# Clayton(2) verification
+th, u, v = 2.0, 0.2, 0.2
+print(f"Clayton(2) -> C(0.2,0.2) = {(u**(-th)+v**(-th)-1)**(-1/th):.4f} | tau = {th/(th+2):.4f} | lam_L = {2**(-1/th):.4f}")
+
+# GPD 99% VaR & TVaR verification
+u_th, beta, gam, p_u = 1000.0, 500.0, 0.25, 0.10
+var99  = u_th + (beta / gam) * ((0.01 / p_u)**(-gam) - 1)
+tvar99 = (var99 + beta - gam * u_th) / (1 - gam)
+print(f"GPD POT    -> VaR_99% = R{var99:,.2f} | TVaR_99% = R{tvar99:,.2f}")
+```

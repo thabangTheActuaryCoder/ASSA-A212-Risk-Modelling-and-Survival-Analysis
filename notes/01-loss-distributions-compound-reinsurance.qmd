@@ -1,0 +1,135 @@
+# Loss Distributions, Deductibles, Reinsurance & Compound Models {#sec-loss-compound}
+
+::: {.chapter-meta}
+**2027 ASSA Syllabus:** 1.1 – 1.2 (Part of Risk Modelling Distributions, 20%) · **CS2 CMP:** Ch. 13 – 15 · **Slides:** [L01 PDF](slides-pdf/L01_Loss_Distributions_Compound.pdf)
+:::
+
+General insurance claims are positive, heavily right-skewed, and frequently modified by **policy excesses (deductibles)**, **proportional reinsurance**, and **excess-of-loss (XoL) reinsurance**. This chapter masters heavy-tailed loss families (Lognormal, Pareto, Burr, Weibull, Gamma), MLE under truncated/censored reinsurance data, and **Compound Poisson, Binomial, and Negative Binomial** aggregate claim models [@assa2027a212; @acted2020cs2; @klugman2019loss].
+
+---
+
+## 1.1 Heavy-Tailed Loss Distributions & Reinsurance Splitting
+
+### Key Loss Families (Orange Book Parameterisations)
+
+| Distribution | Support & Tail Survival $S(x) = P(X > x)$ | Key Features & Exam Applications |
+| :--- | :--- | :--- |
+| **Lognormal$(\mu, \sigma^2)$** | $S(x) = 1 - \Phi\!\left(\frac{\ln x - \mu}{\sigma}\right)$ | $\mathbb{E}[X]=e^{\mu+\frac{1}{2}\sigma^2}$, $\operatorname{Var}(X)=e^{2\mu+\sigma^2}(e^{\sigma^2}-1)$ (**CS2A Apr 2025 Q2!**) |
+| **Pareto$(\alpha, \lambda)$** *(2-param)* | $S(x) = \left(\dfrac{\lambda}{\lambda + x}\right)^\alpha$ ($x > 0$) | Very heavy tail; $\mathbb{E}[X^k]$ exists iff $k < \alpha$; **conditional excess $X - M \mid X > M \sim \text{Pareto}(\alpha, \lambda + M)$!** |
+| **Burr$(\alpha, \lambda, \gamma)$** | $S(x) = \left(\dfrac{\lambda}{\lambda + x^\gamma}\right)^\alpha$ ($x > 0$) | 3-parameter generalisation of Pareto ($\gamma=1$); flexible mode + heavy tail (**CS2A Apr 2025 Q3!**) |
+| **Weibull$(c, \gamma)$** | $S(x) = \exp(-c x^\gamma)$ ($x > 0$) | Increasing hazard ($\gamma>1$), decreasing ($\gamma<1$), Exponential ($\gamma=1$) |
+
+### Excess-of-Loss (XoL) Reinsurance & Policy Excesses
+
+For a gross claim $X > 0$ with retention limit $M > 0$:
+- **Insurer pays** $Y = \min(X, M)$; **Reinsurer pays** $Z = \max(X - M, 0) = (X - M)_+$, so $X = Y + Z$.
+- **Conditional Reinsurer Claim (given a claim hits the layer, $X > M$):** $W = X - M \mid X > M$ has PDF $f_W(w) = \dfrac{f_X(w + M)}{P(X > M)}$ for $w > 0$!
+- **Exact Lognormal Reinsurance Formula (Exam Workhorse!):** For $X \sim \text{LogNormal}(\mu, \sigma^2)$:
+  $$\mathbb{E}\big[\max(X - M, 0)\big] = \mathbb{E}[X]\,\Phi\!\left(\frac{\mu + \sigma^2 - \ln M}{\sigma}\right) - M\,\Phi\!\left(\frac{\mu - \ln M}{\sigma}\right).$$
+- **MLE With Incomplete / Censored Data (Syllabus 1.1.5):** If $k$ claims fall below retention $M$ (exact values $x_1, \dots, x_k$ observed) and $m$ claims exceed $M$ (right-censored at $M$, only count $m$ known), the likelihood is:
+  $$L(\theta) = \left[\prod_{i=1}^k f_X(x_i; \theta)\right] \cdot \big[P(X > M; \theta)\big]^m.$$
+  *(If claims below an excess $d$ are **unreported** — left-truncated — divide each observed density by $P(X > d; \theta)$!)*
+
+---
+
+## 1.2 Compound Aggregate Claim Distributions (Syllabus 1.2)
+
+Total aggregate claims $S = \sum_{i=1}^N X_i$ (where $N$ is claim count independent of i.i.d. claim severities $X_i$ with raw moments $m_k = \mathbb{E}[X^k]$):
+
+| Aggregate Model | $\mathbb{E}[S]$ | $\operatorname{Var}(S)$ | Skewness / 3rd Central Moment $\mu_3(S)$ | MGF $M_S(t)$ |
+| :--- | :---: | :---: | :---: | :--- |
+| **Compound Poisson$(\lambda)$** | $\lambda m_1$ | $\lambda m_2$ | $\mu_3(S) = \lambda m_3 \implies \text{Skew} = \dfrac{\lambda m_3}{(\lambda m_2)^{3/2}}$ | $\exp\!\Big(\lambda\big[M_X(t) - 1\big]\Big)$ |
+| **Compound Binomial$(n, p)$** | $np m_1$ | $np m_2 - np^2 m_1^2$ | $\text{from } M_S(t) = \big(1 - p + p M_X(t)\big)^n$ | $\big(1 - p + p M_X(t)\big)^n$ |
+| **Compound NegBin$(k, p)$** | $\dfrac{kq}{p}m_1$ | $\dfrac{kq}{p}m_2 + \dfrac{kq^2}{p^2}m_1^2$ | Overdispersed ($\operatorname{Var}(N) > \mathbb{E}[N]$) | $\left(\dfrac{p}{1 - q M_X(t)}\right)^k$ |
+
+::: {.callout-note}
+## Theorem 1.1 (Additivity & Thinning of Compound Poisson Distributions — Syllabus 1.2.3 & 1.2.5)
+1. **Additivity:** If $S_1 \sim \text{CP}(\lambda_1, F_1)$ and $S_2 \sim \text{CP}(\lambda_2, F_2)$ are independent, then $S_1 + S_2 \sim \text{CP}(\lambda_1 + \lambda_2,\, F)$ where $F(x) = \dfrac{\lambda_1}{\lambda_1+\lambda_2}F_1(x) + \dfrac{\lambda_2}{\lambda_1+\lambda_2}F_2(x)$ (proved immediately by multiplying MGFs: $M_{S_1}(t)M_{S_2}(t) = \exp[(\lambda_1+\lambda_2)(\frac{\lambda_1 M_1 + \lambda_2 M_2}{\lambda_1+\lambda_2} - 1)]$).
+2. **Poisson Thinning Under XoL Retention $M$:** If gross aggregate claims are $\text{CP}(\lambda, F_X)$, then the reinsurer's aggregate claims $S_R$ are **also Compound Poisson** with thinned arrival rate $\lambda_R = \lambda P(X > M)$ and conditional claim distribution $W = X - M \mid X > M$!
+:::
+
+---
+
+## 1.3 Worked Example & Visualising Tail Reinsurance Split
+
+### Example 1.1 (CS2A April 2025 Q2 Structure — Lognormal Reinsurance & Compound Poisson)
+
+Individual motor claims $X \sim \text{LogNormal}(\mu, \sigma^2)$ have $\mathbb{E}[X] = \text{R}1\,000$ and $\operatorname{Var}(X) = 900\,000$.
+1. **Solve $(\mu, \sigma^2)$:** Dividing $\operatorname{Var}(X)$ by $(\mathbb{E}[X])^2$ gives $e^{\sigma^2} - 1 = \dfrac{900\,000}{1\,000^2} = 0.90 \implies \sigma^2 = \ln(1.9) = 0.641854 \implies \sigma = \mathbf{0.8012}$, and $\mu = \ln(1000) - \frac{1}{2}(0.641854) = \mathbf{6.5868}$.
+2. **XoL Reinsurance at $M = \text{R}1\,500$:**
+   - Probability claim involves reinsurer: $P(X > 1500) = \Phi\!\left(\frac{6.5868 - \ln 1500}{0.8012}\right) = \mathbf{18.23\%}$.
+   - Expected reinsurer cost per gross claim: $\mathbb{E}[\max(X-1500, 0)] = \mathbf{R184.55}$; expected insurer retained cost $= 1000 - 184.55 = \mathbf{R815.45}$.
+3. **Compound Poisson Aggregate Claims ($\lambda = 20$, $X \sim \text{Exp}(0.002)$):** $m_1 = 500, m_2 = 500\,000, m_3 = 7.5\times 10^8 \implies \mathbb{E}[S] = \mathbf{R10\,000}$, $\text{SD}(S) = \mathbf{R3\,162.28}$, Skewness $= \mathbf{0.4743}$.
+
+```{python}
+#| label: fig-loss-reinsurance
+#| fig-cap: "Left: Lognormal claim severity PDF ($\\mathbb{E}[X]=\\mathrm{R}1,000$, $\\mathrm{Var}=900,000$) split at XoL retention $M = \\mathrm{R}1,500$, showing the 18.23% reinsurer tail layer. Right: Simulated Compound Poisson($\\lambda=20$, $\\mathrm{Exp}(0.002)$) aggregate loss density vs. Normal approximation."
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import lognorm, norm
+
+CRIMSON = "#C31330"
+NAVY    = "#2B3448"
+SLATE   = "#4E5A7A"
+TEAL    = "#1B7A78"
+GOLD    = "#C98A2B"
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.3))
+
+# --- Panel 1: Lognormal PDF & XoL split ---
+sig2 = np.log(1.9); sig = np.sqrt(sig2); mu = np.log(1000) - 0.5*sig2
+x = np.linspace(1, 4000, 400)
+pdf = lognorm.pdf(x, s=sig, scale=np.exp(mu))
+ax1.plot(x, pdf, color=NAVY, lw=2.4, label=r"Lognormal($\mu=6.59, \sigma=0.80$)")
+ax1.fill_between(x[x <= 1500], pdf[x <= 1500], color=TEAL, alpha=0.22, label=r"Insurer retained ($\mathbb{E}[Y]=\mathrm{R}815.45$)")
+ax1.fill_between(x[x >= 1500], pdf[x >= 1500], color=CRIMSON, alpha=0.35, label=r"Reinsurer layer ($18.23\%$, $\mathbb{E}[Z]=\mathrm{R}184.55$)")
+ax1.axvline(1500, color=CRIMSON, ls="--", lw=1.8)
+ax1.set_title("CS2A Apr 2025 Q2: Lognormal XoL Reinsurance Split", fontsize=10.1, fontweight="bold", color=NAVY)
+ax1.set_xlabel("Gross Claim Size $X$ (R)")
+ax1.set_ylabel("Density $f_X(x)$")
+ax1.grid(alpha=0.25)
+ax1.legend(loc="upper right", fontsize=7.6, frameon=True)
+
+# --- Panel 2: Compound Poisson Aggregate Claims ---
+rng = np.random.default_rng(2027)
+N_sim = rng.poisson(20, size=40_000)
+S_sim = np.array([rng.exponential(500, size=n).sum() if n > 0 else 0.0 for n in N_sim])
+sg = np.linspace(0, 25_000, 300)
+ax2.hist(S_sim, bins=42, density=True, color=SLATE, alpha=0.55, edgecolor="white", label="Simulated Compound Poisson")
+ax2.plot(sg, norm.pdf(sg, 10_000, np.sqrt(20*500_000)), color=CRIMSON, lw=2.3, ls="--", label="Normal approx (misses right skew!)")
+ax2.set_title(r"Compound Poisson($\lambda=20$, Exp(0.002)): Skew $= +0.474$", fontsize=10.1, fontweight="bold", color=NAVY)
+ax2.set_xlabel("Aggregate Claims $S$ (R)")
+ax2.set_ylabel("Density")
+ax2.grid(alpha=0.25)
+ax2.legend(loc="upper right", fontsize=7.8, frameon=True)
+
+plt.tight_layout()
+plt.show()
+```
+
+### Python Verification Lab & R Paper B Equivalents
+
+```r
+# R Paper B (CS2B) Equivalent Commands — Censored MLE via nlm()
+neg_ll <- function(par) {
+  mu <- par[1]; sig <- exp(par[2])
+  -(sum(dlnorm(x_obs, mu, sig, log = TRUE)) + m_cens * plnorm(M, mu, sig, lower.tail = FALSE, log.p = TRUE))
+}
+nlm(neg_ll, p = c(6.5, log(0.8)))
+```
+
+```{python}
+import numpy as np
+from scipy.stats import norm
+
+sig2 = np.log(1.9); sig = np.sqrt(sig2); mu = np.log(1000) - 0.5 * sig2
+M = 1500.0
+z1, z2 = (mu + sig2 - np.log(M)) / sig, (mu - np.log(M)) / sig
+E_reins = 1000 * norm.cdf(z1) - M * norm.cdf(z2)
+print(f"Lognormal -> mu={mu:.4f}, sig={sig:.4f} | P(X>1500)={norm.cdf(z2):.4%} | E[Z]=R{E_reins:.2f} | E[Y]=R{1000-E_reins:.2f}")
+
+lam, beta = 20.0, 0.002
+ES, VarS = lam / beta, lam * (2 / beta**2)
+SkewS = (lam * (6 / beta**3)) / (VarS**1.5)
+print(f"CompPois  -> E[S]=R{ES:,.1f} | SD[S]=R{np.sqrt(VarS):,.2f} | Skew={SkewS:.4f}")
+```

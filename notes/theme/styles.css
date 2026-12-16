@@ -1,0 +1,174 @@
+/* Khalanga × ASSA Subject A211 Custom Book Styles */
+.assa-banner {
+  background: linear-gradient(135deg, #2B3448 0%, #4E5A7A 48%, #8F0D22 82%, #C31330 100%);
+  color: #ffffff;
+  padding: 1.75rem 2rem;
+  border-radius: 10px;
+  border-bottom: 4px solid #C98A2B;
+  margin-bottom: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.assa-banner-crest {
+  flex: 0 0 auto;
+}
+
+.assa-banner-crest img {
+  height: 112px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.35));
+}
+
+.assa-banner-text h2 {
+  color: #ffffff !important;
+  margin-top: 0;
+  margin-bottom: 0.35rem;
+  border: none;
+  font-size: 1.55rem;
+}
+
+.assa-banner-text p {
+  color: #F4F6FA;
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 640px) {
+  .assa-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.chapter-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.assa-pill {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: #F9F2F3;
+  color: #C31330;
+  border: 1px solid #E8C5CB;
+}
+
+.assa-pill a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.assa-pill-slate {
+  background-color: rgba(78, 90, 122, 0.12);
+  color: #2B3448;
+  border: 1px solid rgba(78, 90, 122, 0.35);
+}
+
+.assa-pill-teal {
+  background-color: rgba(27, 122, 120, 0.12);
+  color: #1B7A78;
+  border: 1px solid rgba(27, 122, 120, 0.35);
+}
+
+body.quarto-dark .assa-pill {
+  background-color: rgba(234, 76, 102, 0.16);
+  color: #F8C4CD;
+  border-color: rgba(234, 76, 102, 0.42);
+}
+
+body.quarto-dark .assa-pill-slate {
+  background-color: rgba(155, 168, 199, 0.16);
+  color: #D9E1F2;
+  border-color: rgba(155, 168, 199, 0.42);
+}
+
+body.quarto-dark .assa-pill-teal {
+  background-color: rgba(56, 178, 172, 0.18);
+  color: #81E6D9;
+  border-color: rgba(56, 178, 172, 0.45);
+}
+
+body {
+  text-align: justify;
+}
+
+pre.sourceCode {
+  border-left: 3px solid #C31330;
+}
+
+.theorem {
+  background-color: #FCF6F7;
+  border-left: 4px solid #C31330;
+  padding: 0.9rem 1.15rem;
+  border-radius: 0 6px 6px 0;
+  margin: 1.15rem 0;
+}
+
+.proof {
+  border-left: 3px solid #4E5A7A;
+  padding: 0.75rem 1.1rem;
+  margin: 0.6rem 0 1.25rem 0;
+  background-color: rgba(78, 90, 122, 0.05);
+  border-radius: 0 6px 6px 0;
+}
+
+body.quarto-dark .theorem {
+  background-color: rgba(195, 19, 48, 0.12);
+  border-left-color: #EA4C66;
+}
+
+body.quarto-dark .proof {
+  background-color: rgba(155, 168, 199, 0.08);
+  border-left-color: #9BA8C7;
+}
+
+.assa-formula-box {
+  background-color: #F7F8FB;
+  border: 1px solid #D3DAE8;
+  border-top: 3px solid #2B3448;
+  border-radius: 6px;
+  padding: 0.9rem 1.15rem;
+  margin: 1.1rem 0;
+}
+
+.assa-formula-title {
+  font-weight: 700;
+  color: #2B3448;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid #DDE3EE;
+  padding-bottom: 0.3rem;
+}
+
+body.quarto-dark .assa-formula-box {
+  background-color: rgba(43, 52, 72, 0.35);
+  border-color: rgba(155, 168, 199, 0.35);
+  border-top-color: #EA4C66;
+}
+
+body.quarto-dark .assa-formula-title {
+  color: #F3E8EA;
+  border-bottom-color: rgba(155, 168, 199, 0.25);
+}
+
+.exam-box {
+  background-color: #FFFBF4;
+  border: 1px solid #EBD7B7;
+  border-left: 4px solid #C98A2B;
+  border-radius: 0 6px 6px 0;
+  padding: 0.95rem 1.15rem;
+  margin: 1.15rem 0;
+}
+
+body.quarto-dark .exam-box {
+  background-color: rgba(201, 138, 43, 0.10);
+  border-color: rgba(230, 169, 74, 0.35);
+  border-left-color: #E6A94A;
+}

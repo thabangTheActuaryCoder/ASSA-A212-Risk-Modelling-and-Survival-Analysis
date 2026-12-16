@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+.quarto/
+notes/_book/
+slides/*.aux
+slides/*.log
+slides/*.nav
+slides/*.out
+slides/*.snm
+slides/*.toc
+slides/*.vrb

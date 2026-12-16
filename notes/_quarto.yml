@@ -1,0 +1,76 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+    - "slides-pdf/*.pdf"
+
+book:
+  title: "ASSA Subject A212: Risk Modelling & Survival Analysis"
+  subtitle: "Intermediate Technical Study Notes & R/Python Lab · Khalanga — The Actuary Coder"
+  author: "Thabang Bongani Junior Baloyi"
+  date: "2027"
+  page-navigation: true
+  search: true
+  repo-url: https://github.com/thabangTheActuaryCoder/ASSA-A212-Risk-Modelling-and-Survival-Analysis
+  repo-subdir: "notes"
+  repo-branch: main
+  repo-actions: [edit, source, issue]
+  sidebar:
+    logo: images/khalanga-crest.png
+    style: docked
+    search: true
+    collapse-level: 2
+    border: true
+  page-footer:
+    left: "Thabang Bongani Junior Baloyi · baloyibongani1@gmail.com"
+    right: "All models are wrong, but some are useful. · MIT License · 2027"
+  chapters:
+    - index.qmd
+    - part: "Part I: Risk Modelling Distributions (20%)"
+      chapters:
+        - 01-loss-distributions-compound-reinsurance.qmd
+        - 02-copulas-extreme-value-theory.qmd
+    - part: "Part II: Time Series (20%)"
+      chapters:
+        - 03-time-series-arima-var.qmd
+    - part: "Part III: Stochastic Processes (25%)"
+      chapters:
+        - 04-markov-chains-ncd.qmd
+        - 05-markov-processes-kolmogorov.qmd
+    - part: "Part IV: Survival Models (25%)"
+      chapters:
+        - 06-survival-kaplan-meier-cox.qmd
+        - 07-exposed-to-risk-census.qmd
+        - 08-graduation-mortality-projection.qmd
+    - part: "Part V: Machine Learning (10%)"
+      chapters:
+        - 09-machine-learning-actuarial.qmd
+    - part: "Part VI: Past-Paper & Exam Mastery"
+      chapters:
+        - 10-past-papers-and-r-paper-b.qmd
+    - references.qmd
+
+bibliography: references.bib
+
+jupyter: python3
+
+execute:
+  freeze: auto
+  warning: false
+  message: false
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme/assa-light.scss]
+      dark: [darkly, theme/assa-dark.scss]
+    css: theme/styles.css
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-copy: true
+    code-overflow: wrap
+    highlight-style: github
+    html-math-method: mathjax
+    smooth-scroll: true
+    link-external-newwindow: true

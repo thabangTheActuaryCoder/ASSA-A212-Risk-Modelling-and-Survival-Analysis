@@ -1,0 +1,170 @@
+# Continuous-Time Markov Jump Processes & Kolmogorov Equations {#sec-markov-processes}
+
+::: {.chapter-meta}
+**2027 ASSA Syllabus:** 3.3 (part of 25%) · **CS2 CMP:** Ch. 3 · **Slides:** [L05 PDF](slides-pdf/L05_Markov_Processes_Kolmogorov.pdf)
+:::
+
+Continuous-Time Markov Jump Processes (CTMCs) power multi-state life, critical illness, income protection, and long-term care insurance modelling. Expect **generator matrices $Q$**, **Kolmogorov Forward & Backward differential equations**, **exponential holding times**, and **maximum likelihood estimation of transition intensities** (**CS2A April 2025 Q8**) [@assa2027a212; @acted2020cs2].
+
+---
+
+## 5.1 Generator Matrix $Q$, Transition Intensities & Holding Times
+
+A time-homogeneous CTMC $\{X_t : t \ge 0\}$ on discrete state space $\mathcal{S}$ is governed by its **transition intensities** (forces of transition) $\mu_{ij}$ ($i \ne j$):
+$$p_{ij}(h) = \mathbb{P}(X_{t+h} = j \mid X_t = i) = \mu_{ij} h + o(h) \quad (i \ne j),$$
+$$p_{ii}(h) = 1 - \lambda_i h + o(h), \qquad \lambda_i = \sum_{j \ne i} \mu_{ij}.$$
+The **generator matrix** $Q = (q_{ij})$ has off-diagonal entries $q_{ij} = \mu_{ij} \ge 0$ and diagonal entries $q_{ii} = -\lambda_i = -\sum_{j \ne i} \mu_{ij} \le 0$. **Every row of $Q$ sums to $0$!**
+
+::: {.callout-note}
+## Theorem 5.1 (Exponential Holding Times & Embedded Jump Chain)
+While the process is in state $i$ (with $\lambda_i > 0$):
+1. The **holding (sojourn) time** $T_i$ before leaving state $i$ is **$\text{Exponential}(\lambda_i)$** with mean $1/\lambda_i$ (memoryless property!).
+2. The probability of remaining continuously in state $i$ for duration $t$ is the **occupancy probability**:
+   $$p_{i\overline{i}}(t) = \mathbb{P}(X_u = i \;\forall u \in [0, t] \mid X_0 = i) = e^{-\lambda_i t}.$$
+   *(Crucial distinction: $p_{ii}(t) \ge p_{i\overline{i}}(t)$ whenever return to state $i$ is possible!)*
+3. When a jump occurs out of state $i$, the next state is $j \ne i$ with **jump-chain probability** $J_{ij} = \mu_{ij} / \lambda_i$.
+:::
+
+---
+
+## 5.2 Kolmogorov Forward & Backward Equations
+
+Let $P(t) = (p_{ij}(t))$ be the transition probability matrix over interval $t$, with $P(0) = I$.
+
+| Equation | Matrix Form | Component Form | Exam Usage |
+| :--- | :--- | :--- | :--- |
+| **Kolmogorov Forward (KFE)** | $P'(t) = P(t)\,Q$ | $\dfrac{d}{dt} p_{ij}(t) = \sum_{k \ne j} p_{ik}(t)\mu_{kj} - p_{ij}(t)\lambda_j$ | Differentiate at the **end** of $(0, t+h)$; preferred for solving $p_{ij}(t)$ given start state $i$! |
+| **Kolmogorov Backward (KBE)** | $P'(t) = Q\,P(t)$ | $\dfrac{d}{dt} p_{ij}(t) = \sum_{k \ne i} \mu_{ik} p_{kj}(t) - \lambda_i p_{ij}(t)$ | Differentiate at the **start** of $(0, h)$ + $(h, t+h)$; useful for absorption probabilities! |
+| **Matrix Exponential Solution** | $P(t) = e^{Qt}$ | $I + Qt + \frac{(Qt)^2}{2!} + \dots$ | Instant numerical solution in R (`expm::expm(Q*t)`) and Python (`scipy.linalg.expm`). |
+| **Stationary Distribution** | $\boldsymbol{\pi} Q = \mathbf{0}$ | $\sum_{i \ne j} \pi_i \mu_{ij} = \pi_j \lambda_j$, $\sum_i \pi_i = 1$ | Flow **into** state $j$ equals flow **out of** state $j$! |
+
+### Classic 3-State Healthy–Sick–Dead (HSD) Actuarial Model
+With states $H$ (Healthy), $S$ (Sick), $D$ (Dead), recovery rate $\rho$, sickness rate $\sigma$, and mortalities $\mu$ (from $H$) and $\nu$ (from $S$):
+$$Q_{\text{HSD}} = \begin{pmatrix} -(\sigma + \mu) & \sigma & \mu \\ \rho & -(\rho + \nu) & \nu \\ 0 & 0 & 0 \end{pmatrix}.$$
+- **Time-Inhomogeneous Extension (Age-Dependent $\mu_x, \sigma_x, \rho_x, \nu_x$):** The KFE generalizes immediately to $\frac{\partial}{\partial t} {}_t p_x^{ij} = \sum_{k \ne j} {}_t p_x^{ik} \mu_{x+t}^{kj} - {}_t p_x^{ij} \sum_{k \ne j} \mu_{x+t}^{jk}$, solved numerically via Euler/Runge–Kutta or Thiele's equation in life insurance.
+- **MLE of Constant Transition Intensities (CS2A April 2025 Q8!):** Observing $N_{ij}$ transitions from $i$ to $j$ and total waiting time (central exposed-to-risk) $V_i$ in state $i$:
+  $$L \propto \prod_{i} \left( e^{-\lambda_i V_i} \prod_{j \ne i} \mu_{ij}^{N_{ij}} \right) \implies \hat{\mu}_{ij} = \frac{N_{ij}}{V_i}, \qquad \widehat{\operatorname{Var}}(\hat{\mu}_{ij}) \approx \frac{\hat{\mu}_{ij}}{V_i}.$$
+
+---
+
+## 5.3 Worked Example: 2-State Healthy $\leftrightarrow$ Sick CTMC
+
+### Example 5.1 (Exact KFE Solution & Stationary Limit)
+Consider a reversible 2-state income-protection model with sickness intensity $\sigma = 0.05\text{ yr}^{-1}$ ($H \to S$) and recovery intensity $\rho = 0.20\text{ yr}^{-1}$ ($S \to H$):
+$$Q = \begin{pmatrix} -0.05 & 0.05 \\ 0.20 & -0.20 \end{pmatrix}.$$
+1. **KFE for $p_{HH}(t)$:**
+   $$\frac{d}{dt} p_{HH}(t) = -\sigma p_{HH}(t) + \rho p_{HS}(t) = -\sigma p_{HH}(t) + \rho\bigl(1 - p_{HH}(t)\bigr) = \rho - (\sigma + \rho)p_{HH}(t).$$
+   Using integrating factor $e^{(\sigma + \rho)t}$ with $p_{HH}(0) = 1$:
+   $$p_{HH}(t) = \frac{\rho}{\sigma + \rho} + \frac{\sigma}{\sigma + \rho} e^{-(\sigma + \rho)t} = 0.80 + 0.20 e^{-0.25 t}.$$
+   Similarly, $p_{HS}(t) = 0.20(1 - e^{-0.25t})$ and $p_{SS}(t) = 0.20 + 0.80 e^{-0.25t}$.
+2. **At $t = 2$ years** ($e^{-0.50} = 0.606531$):
+   - $p_{HH}(2) = 0.80 + 0.20(0.606531) = \mathbf{0.9213}$,
+   - $p_{HS}(2) = 1 - 0.9213 = \mathbf{0.0787}$,
+   - $p_{SS}(2) = 0.20 + 0.80(0.606531) = \mathbf{0.6852}$.
+3. **Compare with occupancy probability** (staying Healthy *continuously* for 2 years): $p_{H\overline{H}}(2) = e^{-0.05 \times 2} = e^{-0.10} = \mathbf{0.9048} < 0.9213$! The difference $0.0165$ is the probability of falling sick and recovering before $t = 2$.
+4. **Stationary Distribution ($\boldsymbol{\pi} Q = \mathbf{0}$):** $\pi_H = \frac{\rho}{\sigma + \rho} = \frac{0.20}{0.25} = \mathbf{0.8000}$, $\pi_S = \frac{\sigma}{\sigma + \rho} = \mathbf{0.2000}$.
+
+```{python}
+#| label: fig-ctmc-kolmogorov
+#| fig-cap: "Left: Exact Kolmogorov transition probabilities $p_{HH}(t)$, $p_{SS}(t)$, $p_{HS}(t)$ vs. continuous occupancy $p_{H\\overline{H}}(t) = e^{-\\sigma t}$ for $\\sigma=0.05, \\rho=0.20$. Right: 3-state Healthy–Sick–Dead (HSD) transition curves ($\\sigma=0.05, \\rho=0.20, \\mu=0.01, \\nu=0.06$) via matrix exponential $P(t)=e^{Qt}$."
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.linalg import expm
+
+CRIMSON = "#C31330"
+NAVY    = "#2B3448"
+TEAL    = "#1B7A78"
+GOLD    = "#C98A2B"
+
+t = np.linspace(0, 20, 200)
+sigma, rho = 0.05, 0.20
+
+p_HH = (rho + sigma * np.exp(-(sigma + rho) * t)) / (sigma + rho)
+p_SS = (sigma + rho * np.exp(-(sigma + rho) * t)) / (sigma + rho)
+p_HS = 1.0 - p_HH
+p_Hbar = np.exp(-sigma * t)
+
+# 3-state HSD via matrix exponential
+Q_hsd = np.array([
+    [-(0.05 + 0.01),  0.05,          0.01],
+    [  0.20,         -(0.20 + 0.06), 0.06],
+    [  0.00,          0.00,          0.00],
+])
+hsd_probs = np.array([expm(Q_hsd * ti)[0] for ti in t])
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.3))
+
+ax1.plot(t, p_HH, color=NAVY, lw=2.3, label="$p_{HH}(t)$ (in $H$ at $t$)")
+ax1.plot(t, p_Hbar, color=GOLD, lw=2.0, ls="--", label="$p_{H\\overline{H}}(t) = e^{-\\sigma t}$ (never sick)")
+ax1.plot(t, p_SS, color=TEAL, lw=2.1, label="$p_{SS}(t)$")
+ax1.plot(t, p_HS, color=CRIMSON, lw=2.0, label="$p_{HS}(t)$")
+ax1.axhline(0.80, color=NAVY, ls=":", lw=1, alpha=0.6)
+ax1.axvline(2.0, color="#666666", ls=":", lw=1)
+ax1.scatter([2.0], [0.9213], color=NAVY, zorder=5)
+ax1.set_title("2-State Reversible CTMC ($\\sigma=0.05, \\rho=0.20$)", fontweight="bold", color=NAVY)
+ax1.set_xlabel("Time $t$ (years)")
+ax1.set_ylabel("Probability")
+ax1.set_ylim(-0.02, 1.04)
+ax1.grid(alpha=0.25)
+ax1.legend(frameon=False, fontsize=8.5, loc="center right")
+
+ax2.plot(t, hsd_probs[:, 0], color=NAVY, lw=2.3, label="Healthy $p_{HH}(t)$")
+ax2.plot(t, hsd_probs[:, 1], color=GOLD, lw=2.2, label="Sick $p_{HS}(t)$")
+ax2.plot(t, hsd_probs[:, 2], color=CRIMSON, lw=2.2, label="Dead $p_{HD}(t)$")
+ax2.set_title("3-State HSD Model via $P(t) = e^{Qt}$", fontweight="bold", color=NAVY)
+ax2.set_xlabel("Time $t$ (years, starting Healthy)")
+ax2.set_ylabel("Probability")
+ax2.set_ylim(-0.02, 1.04)
+ax2.grid(alpha=0.25)
+ax2.legend(frameon=False, fontsize=8.8)
+
+plt.tight_layout()
+plt.show()
+```
+
+---
+
+## 5.4 Python Verification Lab & CS2B R Snippets
+
+```{python}
+import numpy as np
+from scipy.linalg import expm
+
+Q = np.array([[-0.05,  0.05],
+              [ 0.20, -0.20]])
+P2 = expm(Q * 2.0)
+
+# Stationary distribution pi Q = 0, sum(pi) = 1
+A = np.vstack([Q.T, np.ones(2)])
+b = np.array([0.0, 0.0, 1.0])
+pi_ctmc, *_ = np.linalg.lstsq(A, b, rcond=None)
+
+print(f"p_HH(2) = {P2[0,0]:.4f},  p_HS(2) = {P2[0,1]:.4f}")
+print(f"p_SH(2) = {P2[1,0]:.4f},  p_SS(2) = {P2[1,1]:.4f}")
+print(f"p_HbarH(2) = exp(-0.10) = {np.exp(-0.10):.4f}")
+print(f"Stationary pi = ({pi_ctmc[0]:.4f}, {pi_ctmc[1]:.4f})")
+```
+
+```r
+# CS2B Paper B Essential R Commands — Continuous-Time Markov Processes
+library(expm)
+Q <- matrix(c(-0.05,  0.05,
+               0.20, -0.20), nrow = 2, byrow = TRUE)
+P_t2 <- expm(Q * 2)                # exact P(2) = exp(2Q)
+# Stationary distribution: solve t(Q) %*% pi = 0 with sum(pi) = 1
+A <- rbind(t(Q)[-nrow(Q), ], rep(1, ncol(Q)))
+b <- c(rep(0, nrow(Q) - 1), 1)
+solve(A, b)                        # c(0.8, 0.2)
+```
+
+---
+
+## 5.5 IFoA / ASSA Chief Examiner Traps & Past-Paper Patterns
+
+::: {.callout-warning}
+## High-Frequency Exam Traps (CS2A 2019–2025)
+1. **Confusing Transition Intensity $\mu_{ij}$ with Probability $p_{ij}(1)$:** An intensity $\mu_{ij}$ is an instantaneous **rate** ($\ge 0$, can exceed $1$!); a probability $p_{ij}(1)$ is bounded in $[0, 1]$. For an absorbing exit with rate $\mu$, $p_{12}(1) = 1 - e^{-\mu} \ne \mu$ (only approximately equal when $\mu$ is tiny!).
+2. **Occupancy $p_{i\overline{i}}(t)$ vs. Transition $p_{ii}(t)$:** In reversible chains (like Healthy $\leftrightarrow$ Sick), $p_{H\overline{H}}(t) = e^{-\sigma t}$ is strictly **smaller** than $p_{HH}(t)$ because $p_{HH}(t)$ includes paths that go $H \to S \to H$ before time $t$. Examiners test this distinction almost every year!
+3. **Forgetting the Diagonal Row-Sum-Zero Rule of $Q$:** Rows of $P$ sum to **$1$**; rows of $Q$ sum to **$0$**! And stationary equations are $\boldsymbol{\pi} P = \boldsymbol{\pi}$ for DTMCs vs. $\boldsymbol{\pi} Q = \mathbf{0}$ for CTMCs.
+4. **CS2A April 2025 Q8 Likelihood Denominator:** In CTMC MLE $\hat{\mu}_{ij} = N_{ij} / V_i$, the denominator $V_i$ is the **total waiting time in the departure state $i$** across *all* individuals (including those who never transition or are right-censored), NOT the number of lives who started in state $i$!
+:::

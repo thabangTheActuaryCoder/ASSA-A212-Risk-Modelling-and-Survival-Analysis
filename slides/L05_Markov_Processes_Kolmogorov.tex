@@ -1,0 +1,92 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A212 $\cdot$ L05: Continuous-Time Markov Processes}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 05 $\cdot$ PART III: STOCHASTIC PROCESSES (25\%)}
+  {Continuous-Time Markov Processes \& Kolmogorov}
+  {Generator Matrix $Q$, Exponential Holding Times, KFE/KBE, HSD Model \& Intensity MLE}
+  {3.3 (CS2 CMP Ch. 3)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. Generator Matrix $Q$ \& Holding Times \sylref{Syl 3.3}}
+  For a time-homogeneous CTMC $\{X_t : t \ge 0\}$ with transition intensities $\mu_{ij}$ ($i \ne j$):
+  \[
+    p_{ij}(h) = \mu_{ij} h + o(h), \qquad p_{ii}(h) = 1 - \lambda_i h + o(h), \qquad \lambda_i = \sum_{j \ne i} \mu_{ij}.
+  \]
+  \begin{block}{Key Properties of Generator Matrix $Q = (q_{ij})$}
+    \begin{itemize}
+      \item Off-diagonal $q_{ij} = \mu_{ij} \ge 0$; diagonal $q_{ii} = -\lambda_i \le 0$ $\implies$ \textbf{every row of $Q$ sums to $0$!}
+      \item \textbf{Holding time} in state $i$ is $\text{Exponential}(\lambda_i)$ (mean $1/\lambda_i$, memoryless!).
+      \item \textbf{Continuous occupancy:} $p_{i\overline{i}}(t) = e^{-\lambda_i t}$ (staying in $i$ \emph{without leaving}!).
+      \item \textbf{Embedded jump chain:} On exit from $i$, next state is $j$ with prob $J_{ij} = \mu_{ij}/\lambda_i$.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{2. Kolmogorov Equations \& 3-State HSD Model \exambadge{CS2A Apr 2025 Q8}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Kolmogorov Differential Equations}
+        \begin{itemize}
+          \item \textbf{Forward (KFE):} $P'(t) = P(t)\,Q$
+          \item \textbf{Backward (KBE):} $P'(t) = Q\,P(t)$
+          \item \textbf{Matrix Solution:} $P(t) = e^{Qt}$
+          \item \textbf{Stationary:} $\boldsymbol{\pi} Q = \mathbf{0},\; \sum_i \pi_i = 1$
+        \end{itemize}
+      \end{block}
+      \begin{alertblock}{MLE of Intensities (Apr 2025 Q8!)}
+        Observing $N_{ij}$ jumps and total waiting time $V_i$ in state $i$:
+        \[
+          \hat{\mu}_{ij} = \frac{N_{ij}}{V_i}, \qquad \widehat{\operatorname{Var}}(\hat{\mu}_{ij}) \approx \frac{\hat{\mu}_{ij}}{V_i}.
+        \]
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{3-State Healthy--Sick--Dead (HSD)}
+        \[
+          Q_{\text{HSD}} = \begin{pmatrix} -(\sigma + \mu) & \sigma & \mu \\ \rho & -(\rho + \nu) & \nu \\ 0 & 0 & 0 \end{pmatrix}.
+        \]
+        \begin{itemize}
+          \item Dead row is all zeros (absorbing!).
+          \item Age-dependent intensities $\mu_{x+t}^{ij}$ yield time-inhomogeneous KFE, solved numerically (Euler / RK4).
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{3. Worked Example: 2-State Healthy $\leftrightarrow$ Sick CTMC}
+  Let $\sigma = 0.05\text{ yr}^{-1}$ ($H \to S$) and $\rho = 0.20\text{ yr}^{-1}$ ($S \to H$), so $Q = \begin{pmatrix}-0.05 & 0.05 \\ 0.20 & -0.20\end{pmatrix}$.
+  \begin{block}{Exact KFE Integration}
+    $\frac{d}{dt} p_{HH}(t) = -0.05 p_{HH}(t) + 0.20(1 - p_{HH}(t)) = 0.20 - 0.25 p_{HH}(t)$, with $p_{HH}(0) = 1$:
+    \[
+      p_{HH}(t) = 0.80 + 0.20 e^{-0.25t}, \qquad p_{HS}(t) = 0.20(1 - e^{-0.25t}), \qquad p_{SS}(t) = 0.20 + 0.80 e^{-0.25t}.
+    \]
+  \end{block}
+  \begin{exampleblock}{Exact Values at $t = 2$ Years \& Stationary Limit}
+    \begin{itemize}
+      \item $p_{HH}(2) = \mathbf{0.9213}$, \quad $p_{HS}(2) = \mathbf{0.0787}$, \quad $p_{SS}(2) = \mathbf{0.6852}$.
+      \item Compare occupancy: $p_{H\overline{H}}(2) = e^{-0.10} = \mathbf{0.9048} < 0.9213$ (gap $= 0.0165$ = sick-then-recovered!).
+      \item Stationary distribution ($\boldsymbol{\pi} Q = \mathbf{0}$): $\pi_H = \mathbf{0.8000}$, $\pi_S = \mathbf{0.2000}$.
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{4. Exam Traps \& CS2B R Commands \pybadge{R Lab}}
+  \begin{alertblock}{Chief Examiner Traps (2019 -- 2025)}
+    \begin{enumerate}
+      \item \textbf{Intensity $\ne$ Probability:} $\mu_{ij} \ge 0$ is a rate (can exceed $1$!); for absorbing exit, $p_{12}(1) = 1 - e^{-\mu} \ne \mu$.
+      \item \textbf{Occupancy vs. Transition:} Always distinguish $p_{H\overline{H}}(t) = e^{-\sigma t}$ (never left $H$) from $p_{HH}(t)$ (in $H$ at time $t$).
+      \item \textbf{Row Sums of $P$ vs. $Q$:} Rows of $P$ sum to $\mathbf{1}$ ($\boldsymbol{\pi}P=\boldsymbol{\pi}$); rows of $Q$ sum to $\mathbf{0}$ ($\boldsymbol{\pi}Q=\mathbf{0}$)!
+      \item \textbf{Intensity MLE Denominator $V_i$:} Total waiting time in state $i$ across \textbf{all} lives (including censored/non-jumpers), NOT initial headcount!
+    \end{enumerate}
+  \end{alertblock}
+  \begin{exampleblock}{CS2B Paper B R Pattern}
+    \texttt{library(expm); Q <- matrix(c(-0.05, 0.05, 0.20, -0.20), 2, byrow=TRUE); expm(Q * 2)}
+  \end{exampleblock}
+\end{frame}
+
+\end{document}

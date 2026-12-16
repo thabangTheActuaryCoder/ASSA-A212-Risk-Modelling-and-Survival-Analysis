@@ -1,0 +1,37 @@
+/*-- scss:defaults --*/
+$assa-crimson-bright: #EA4C66;
+$assa-crimson: #C31330;
+$assa-slate-light: #9BA8C7;
+$assa-teal: #38B2AC;
+$assa-gold: #E6A94A;
+
+$primary: $assa-crimson-bright;
+$secondary: $assa-slate-light;
+$link-color: $assa-crimson-bright;
+$toc-color: $assa-crimson-bright;
+$toc-active-border: $assa-crimson-bright;
+
+/*-- scss:rules --*/
+.sidebar-logo {
+  max-width: 145px;
+  padding: 0.55rem 0.25rem 0.35rem 0.25rem;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+}
+
+h1, h2, h3, .title {
+  color: #F3E8EA;
+}
+
+.callout-note {
+  border-left-color: $assa-crimson-bright !important;
+}
+
+.callout-tip {
+  border-left-color: $assa-teal !important;
+}
+
+.callout-important {
+  border-left-color: $assa-gold !important;
+}

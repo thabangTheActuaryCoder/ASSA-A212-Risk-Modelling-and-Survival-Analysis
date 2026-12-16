@@ -1,0 +1,136 @@
+# Stationary & Integrated Time Series (AR, MA, ARMA, ARIMA, VAR) {#sec-time-series}
+
+::: {.chapter-meta}
+**2027 ASSA Syllabus:** 2.1 – 2.2 (20%) · **CS2 CMP:** Ch. 18 – 19 · **Slides:** [L03 PDF](slides-pdf/L03_Time_Series_ARIMA.pdf)
+:::
+
+Time Series carries **20%** of ASSA Subject A212 and regularly produces **two full questions** on a single Paper A sitting (e.g. **CS2A April 2025 Q5 & Q7** and **CS2A Sept 2025 Q3 & Q6**). Mastering characteristic-equation stationarity/invertibility roots, ACF/PACF signatures, Yule–Walker moment estimation, Box–Jenkins forecasting, and cointegration turns this section into reliable marks [@assa2027a212; @acted2020cs2].
+
+---
+
+## 3.1 Stationarity, Operators & ARMA / ARIMA Processes
+
+A time series $\{X_t\}$ is **weakly (covariance) stationary** — denoted $I(0)$ — if:
+1. Constant mean $\mathbb{E}[X_t] = \mu$ for all $t$;
+2. Constant finite variance $\operatorname{Var}(X_t) = \gamma_0 < \infty$;
+3. Autocovariance depends *only* on lag $k$: $\operatorname{Cov}(X_t, X_{t+k}) = \gamma_k$ (and $\text{ACF } \rho_k = \gamma_k / \gamma_0$).
+
+- **Backward Shift & Difference Operators:** $B X_t = X_{t-1}$, $B^k X_t = X_{t-k}$, $\nabla X_t = (1 - B)X_t = X_t - X_{t-1}$.
+- **Integrated $I(d)$ / $\text{ARIMA}(p, d, q)$:** Non-stationary series requiring $d$ differences $Y_t = \nabla^d X_t$ to become a stationary $\text{ARMA}(p, q)$:
+  $$\phi(B)\nabla^d X_t = \theta(B) e_t, \qquad e_t \sim \text{WN}(0, \sigma^2).$$
+
+::: {.callout-note}
+## Theorem 3.1 (Stationarity & Invertibility Conditions — CS2A April 2025 Q5!)
+For $\text{ARMA}(p, q)$: $\phi(B)X_t = \theta(B)e_t$ where $\phi(z) = 1 - \alpha_1 z - \dots - \alpha_p z^p$ and $\theta(z) = 1 + \beta_1 z + \dots + \beta_q z^q$:
+1. **Stationarity** depends **ONLY on the AR polynomial $\phi(z)$:** all roots of $\phi(z) = 0$ must lie strictly **outside the unit circle** ($|z| > 1$). Every finite $\text{MA}(q)$ is automatically stationary!
+2. **Invertibility** depends **ONLY on the MA polynomial $\theta(z)$:** all roots of $\theta(z) = 0$ must lie strictly **outside the unit circle** ($|z| > 1$). Every finite $\text{AR}(p)$ is automatically invertible!
+- **Special Case ARMA(1,1)** ($X_t = \alpha X_{t-1} + e_t + \beta e_{t-1}$): Stationary $\iff |\alpha| < 1$ (no condition on $\beta$!); Invertible $\iff |\beta| < 1$ (no condition on $\alpha$!).
+:::
+
+---
+
+## 3.2 ACF/PACF Identification, Yule–Walker Estimation & Diagnostics
+
+| Model | ACF ($\rho_k$) Signature | PACF ($\phi_{kk}$) Signature | Exam Quick Check |
+| :--- | :--- | :--- | :--- |
+| **$\text{AR}(p)$** | Decays exponentially / damped sine wave | **Cuts off sharply to $0$ after lag $p$!** | Use PACF to spot $p$ |
+| **$\text{MA}(q)$** | **Cuts off sharply to $0$ after lag $q$!** | Decays exponentially / damped sine wave | Use ACF to spot $q$ |
+| **$\text{ARMA}(p, q)$** | Tails off after lag $q - p$ | Tails off after lag $p - q$ | Compare AIC / BIC across candidate orders |
+| **Random Walk ($I(1)$)** | Stays close to $+1$ (very slow linear decay!) | Single spike $\approx 1$ at lag $1$ | Difference once ($\nabla X_t$) first! |
+
+### Exact Equations for $\text{AR}(1)$ & $\text{ARMA}(1,1)$ (CS2A Apr & Sep 2025!)
+
+- **$\text{AR}(1)$** ($X_t = \mu + \alpha(X_{t-1} - \mu) + e_t$, $|\alpha| < 1$):
+  $$\gamma_0 = \frac{\sigma^2}{1 - \alpha^2}, \qquad \rho_k = \alpha^k \quad (k \ge 0).$$
+  - **Method of Moments (Yule–Walker — CS2A Apr 2025 Q7!):** $\hat{\alpha} = \hat{\rho}_1$, $\hat{a}_0 = \bar{x}(1 - \hat{\alpha})$, $\hat{\sigma}^2 = \hat{\gamma}_0 - \hat{\alpha}\hat{\gamma}_1 = \hat{\gamma}_0(1 - \hat{\rho}_1^2)$.
+  - **$h$-step Box–Jenkins Forecast:** $\hat{X}_{n+h} = \mu + \alpha^h(X_n - \mu) \to \mu$ as $h \to \infty$ (mean-reverts to $\mu$!).
+- **$\text{ARMA}(1,1)$** ($X_t = \alpha X_{t-1} + e_t + \beta e_{t-1}$):
+  $$\gamma_0 = \frac{1 + \beta^2 + 2\alpha\beta}{1 - \alpha^2}\sigma^2, \qquad \gamma_1 = \alpha\gamma_0 + \beta\sigma^2, \qquad \rho_k = \alpha^{k-1}\rho_1 \quad (k \ge 1).$$
+
+### Diagnostic Checking, VAR & Cointegration (Syllabus 2.1.7–2.2.1)
+
+1. **White-Noise Residual Tests:** Sample residual autocorrelations should lie inside $\pm 1.96/\sqrt{n}$; **Ljung–Box Portmanteau Test** on $m$ lags:
+   $$Q_{\text{LB}} = n(n + 2)\sum_{k=1}^m \frac{\hat{r}_k^2}{n - k} \;\sim\; \chi^2_{\,m - p - q} \quad (\text{subtract } p + q \text{ fitted ARMA params!}).$$
+2. **Vector Autoregression ($\text{VAR}(1)$) & Markov Form:** Any univariate $\text{AR}(p)$ rewrites as a 1-step Markov $\text{VAR}(1)$ by stacking $(X_t, X_{t-1}, \dots, X_{t-p+1})^\top$.
+3. **Cointegration:** Two non-stationary $I(1)$ series $X_t, Y_t$ are **cointegrated** if there exists a non-zero linear combination $Z_t = X_t - \beta Y_t$ that is **stationary $I(0)$** (e.g. long-run equilibrium between wages and price inflation — prevents spurious regression!).
+
+---
+
+## 3.3 Worked Examples & Visualising AR(1) vs. MA(1) Signatures
+
+### Example 3.1 (CS2A Sept 2025 Q3 & April 2025 Q5)
+1. **AR(1): $X_t = 0.9 X_{t-1} + e_t$ ($\sigma^2 = 1$):** Stationary ($|0.9|<1$); $\gamma_0 = \frac{1}{1 - 0.81} = \mathbf{5.2632}$, $\rho_1 = 0.9$, $\rho_5 = 0.9^5 = \mathbf{0.5905}$, PACF cuts off after lag $1$ ($\phi_{11} = 0.9$, $\phi_{kk} = 0$ for $k \ge 2$).
+2. **ARMA(1,1): $X_t = 0.6 X_{t-1} + e_t + 0.4 e_{t-1}$ ($\sigma^2 = 1$):** $\gamma_0 = \frac{1 + 0.16 + 0.48}{1 - 0.36} = \mathbf{2.5625}$, $\gamma_1 = 0.6(2.5625) + 0.4 = \mathbf{1.9375} \implies \rho_1 = \mathbf{0.7561},\; \rho_2 = 0.6(0.7561) = \mathbf{0.4537}$.
+
+```{python}
+#| label: fig-time-series-acf
+#| fig-cap: "Left: Theoretical ACF of $\\mathrm{AR}(1)$ ($\\alpha = 0.9$), $\\mathrm{ARMA}(1,1)$ ($\\alpha=0.6, \\beta=0.4$), and $\\mathrm{MA}(1)$ ($\\beta = 0.7$, cutting off sharply after lag 1). Right: Simulated $\\mathrm{AR}(1)$ path vs. non-stationary Random Walk $I(1)$ (illustrating why differencing is essential)."
+import numpy as np
+import matplotlib.pyplot as plt
+
+CRIMSON = "#C31330"
+NAVY    = "#2B3448"
+SLATE   = "#4E5A7A"
+TEAL    = "#1B7A78"
+GOLD    = "#C98A2B"
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.3))
+
+# --- Panel 1: Theoretical ACF comparison ---
+lags = np.arange(0, 11)
+acf_ar1 = 0.9**lags
+r1_arma = 1.9375 / 2.5625
+acf_arma = np.array([1.0] + [r1_arma * (0.6**(k-1)) for k in range(1, 11)])
+acf_ma1  = np.array([1.0, 0.7/(1 + 0.49)] + [0.0]*9)
+
+w = 0.26
+ax1.bar(lags - w, acf_ar1, w, color=CRIMSON, alpha=0.85, label=r"AR(1) ($\alpha=0.9$): geometric decay")
+ax1.bar(lags, acf_arma, w, color=NAVY, alpha=0.85, label=r"ARMA(1,1) ($\alpha=0.6, \beta=0.4$)")
+ax1.bar(lags + w, acf_ma1, w, color=TEAL, alpha=0.85, label=r"MA(1) ($\beta=0.7$): cuts off after lag 1!")
+ax1.set_title("Theoretical ACF Signatures for Identification", fontsize=10.2, fontweight="bold", color=NAVY)
+ax1.set_xlabel("Lag $k$")
+ax1.set_ylabel(r"Autocorrelation $\rho_k$")
+ax1.set_xticks(lags)
+ax1.grid(axis="y", alpha=0.25)
+ax1.legend(loc="upper right", fontsize=7.6, frameon=True)
+
+# --- Panel 2: Stationary AR(1) vs Random Walk I(1) ---
+rng = np.random.default_rng(212)
+T = 120
+e = rng.normal(0, 1, size=T)
+x_ar, x_rw = np.zeros(T), np.zeros(T)
+for t in range(1, T):
+    x_ar[t] = 0.9 * x_ar[t-1] + e[t]
+    x_rw[t] = x_rw[t-1] + e[t]
+
+ax2.plot(x_ar, color=TEAL, lw=2.0, label=r"Stationary AR(1) ($\alpha=0.9$, mean-reverting)")
+ax2.plot(x_rw, color=CRIMSON, lw=2.0, ls="--", label=r"Random Walk $I(1)$ ($\alpha=1$, wanders!)")
+ax2.axhline(0, color=NAVY, lw=1.0, ls=":")
+ax2.set_title("Stationary $I(0)$ vs. Integrated Random Walk $I(1)$", fontsize=10.2, fontweight="bold", color=NAVY)
+ax2.set_xlabel("Time $t$")
+ax2.set_ylabel("$X_t$")
+ax2.grid(alpha=0.25)
+ax2.legend(loc="best", fontsize=7.8, frameon=True)
+
+plt.tight_layout()
+plt.show()
+```
+
+### Python Verification Lab & R Paper B Equivalents
+
+```r
+# R Paper B (CS2B) Equivalent Commands
+acf(x); pacf(x); diff(x, differences = 1)
+fit <- arima(x, order = c(1, 0, 1))
+Box.test(fit$residuals, lag = 10, type = "Ljung-Box", fitdf = 2)
+predict(fit, n.ahead = 5)
+```
+
+```{python}
+import numpy as np
+
+print(f"AR(1) 0.9     -> gamma0 = {1/(1-0.81):.4f} | rho_5 = {0.9**5:.4f}")
+g0 = (1 + 0.4**2 + 2*0.6*0.4) / (1 - 0.6**2)
+g1 = 0.6 * g0 + 0.4
+print(f"ARMA(1,1)     -> gamma0 = {g0:.4f} | gamma1 = {g1:.4f} | rho1 = {g1/g0:.4f} | rho2 = {0.6*g1/g0:.4f}")
+```

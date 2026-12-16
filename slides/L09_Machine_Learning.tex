@@ -1,0 +1,76 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A212 $\cdot$ L09: Machine Learning for Actuarial Risk}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 09 $\cdot$ PART V: MACHINE LEARNING (10\%)}
+  {Machine Learning for Actuarial Risk Modelling}
+  {Bias--Variance, Cross-Validation, Lasso vs. Ridge, Trees, Metrics \& Governance}
+  {5.1 (CS2 CMP Ch. 20)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. Paradigms, Bias--Variance \& Cross-Validation \sylref{Syl 5.1}}
+  \begin{block}{Bias--Variance Decomposition}
+    \[
+      \mathbb{E}\bigl[(Y_0 - \hat{f}(x_0))^2\bigr] = \underbrace{\bigl(\mathbb{E}[\hat{f}(x_0)] - f(x_0)\bigr)^2}_{\text{Bias}^2 \text{ (underfitting)}} + \underbrace{\operatorname{Var}(\hat{f}(x_0))}_{\text{Variance (overfitting)}} + \underbrace{\sigma^2}_{\text{Irreducible}}.
+    \]
+    \begin{itemize}
+      \item \textbf{Supervised:} Labelled $(\mathbf{x}_i, y_i)$ (pricing, fraud, lapse). \textbf{Unsupervised:} Unlabelled $\mathbf{x}_i$ ($k$-means, hierarchical clustering, PCA).
+      \item \textbf{$k$-Fold CV:} Partition training data into $k$ folds (5 or 10) to tune hyperparameters ($\lambda$, depth) \emph{without touching the final test set}!
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{2. Ridge vs. Lasso, Trees \& Ensembles \exambadge{CS2A Sep 2025 Q8}}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Penalised Regression (Scale $x$ First!)}
+        \begin{itemize}
+          \item \textbf{Ridge ($L_2$):} $+\lambda \sum \beta_j^2$. Circular constraint $\implies$ shrinks continuously, \textbf{never exact 0}.
+          \item \textbf{Lasso ($L_1$):} $+\lambda \sum |\beta_j|$. Diamond corners on axes $\implies$ \textbf{exact zeros (feature selection!)}.
+          \item \textbf{Elastic Net:} Blends $L_1 + L_2$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Decision Trees \& Ensembles}
+        \begin{itemize}
+          \item \textbf{Splits:} RSS (regression); Gini $1-\sum p_k^2$ or Entropy $-\sum p_k \log_2 p_k$ (classification).
+          \item \textbf{Bagging / Random Forest:} Bootstrap average + random $m \approx \sqrt{p}$ features per split $\implies$ slashes \textbf{variance}!
+          \item \textbf{Boosting:} Sequential shallow trees on residuals $\implies$ slashes \textbf{bias}!
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{3. Confusion Matrix Metrics \& Worked Fraud Audit}
+  Fraud classifier on $N = 1\,000$ claims: $TP = 85,\; FP = 15,\; FN = 10,\; TN = 890$.
+  \begin{exampleblock}{Exact Performance Metrics}
+    \begin{itemize}
+      \item \textbf{Accuracy} $= (85 + 890)/1\,000 = \mathbf{97.50\%}$ \emph{(misleading under severe class imbalance!)}.
+      \item \textbf{Precision (PPV)} $= 85 / (85 + 15) = \mathbf{85.00\%}$.
+      \item \textbf{Recall / Sensitivity (TPR)} $= 85 / (85 + 10) = \mathbf{89.47\%}$.
+      \item \textbf{Specificity (TNR)} $= 890 / (890 + 15) = \mathbf{98.34\%}$.
+      \item \textbf{$F_1$ Score} $= \dfrac{2 \cdot 85}{2(85) + 15 + 10} = \dfrac{170}{195} = \mathbf{0.8718}$. \quad (ROC plots TPR vs. FPR; AUC $= 0.5$ random, $1.0$ perfect).
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{4. Exam Traps, Governance \& CS2B R Commands \pybadge{R Lab}}
+  \begin{alertblock}{Chief Examiner Traps (CS2A Sep 2025 Q8)}
+    \begin{enumerate}
+      \item \textbf{Lasso Geometry:} Explain \emph{why} Lasso gives exact zeros (diamond corners on axes touch RSS contours first!).
+      \item \textbf{Standardise Before Penalising / Clustering:} Scale features to mean 0, SD 1 before Ridge/Lasso or $k$-means!
+      \item \textbf{Data Leakage:} Always fit scalers/imputers \emph{inside} each training fold, never on the full dataset!
+      \item \textbf{Actuarial Governance:} Balance accuracy vs. explainability (FSCA / TCF); guard against proxy discrimination!
+    \end{enumerate}
+  \end{alertblock}
+  \begin{exampleblock}{CS2B Paper B R Pattern}
+    \texttt{library(glmnet); cv.glmnet(X, y, alpha = 1) \# Lasso (alpha=0 Ridge); kmeans(scale(df), 3, nstart=25)}
+  \end{exampleblock}
+\end{frame}
+
+\end{document}

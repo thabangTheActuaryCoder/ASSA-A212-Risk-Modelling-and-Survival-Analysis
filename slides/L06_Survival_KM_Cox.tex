@@ -1,0 +1,79 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A212 $\cdot$ L06: Survival Models, KM, NA \& Cox PH}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 06 $\cdot$ PART IV: SURVIVAL MODELS (25\%)}
+  {Survival Analysis, Kaplan--Meier \& Cox PH}
+  {Gompertz Law, Censoring Taxonomy, Greenwood SE, Nelson--Aalen \& Partial Likelihood}
+  {4.1 -- 4.2 (CS2 CMP Ch. 4 -- 7)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. Survival Functions, Gompertz \& Censoring \exambadge{CS2A Apr 2025 Q1}}
+  \begin{block}{Core Identities \& Gompertz Law}
+    $S_x(t) = {}_t p_x = \exp\bigl(-\int_0^t \mu_{x+s}\,ds\bigr)$, \quad $\mu_{x+t} = -\frac{d}{dt}\ln S_x(t)$, \quad $H_x(t) = -\ln S_x(t)$.
+    \[
+      \text{Gompertz } (\mu_x = B c^x): \quad {}_t p_x = \exp\!\left(-\frac{\mu_{x+t} - \mu_x}{\ln c}\right).
+    \]
+    \textbf{CS2A Apr 2025 Q1 ($\mu_{75}=0.043, \mu_{80}=0.062$):} $c = (62/43)^{1/5} = \mathbf{1.075932}$, $B = \mathbf{1.7767 \times 10^{-4}}$, ${}_5 p_{75} = \mathbf{0.7714}$.
+  \end{block}
+  \begin{exampleblock}{Censoring Taxonomy (Non-Informative Assumption Required!)}
+    \begin{itemize}
+      \item \textbf{Type I:} Fixed calendar end date (random $d$); \textbf{Type II:} Fixed death count $r$ (random end time).
+      \item \textbf{Informative Censoring:} If sicker patients withdraw early, KM \textbf{overestimates} survival $S(t)$!
+      \item \textbf{Left Truncation:} Delayed entrants join risk set $n_j$ only \emph{after} their entry time.
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{2. Kaplan--Meier, Greenwood SE \& Nelson--Aalen \sylref{Syl 4.2}}
+  \[
+    \hat{S}_{\text{KM}}(t) = \prod_{t_j \le t}\!\left(1 - \frac{d_j}{n_j}\right), \quad \widehat{\operatorname{Var}}_{\text{GW}} = \hat{S}_{\text{KM}}^2 \sum_{t_j \le t}\frac{d_j}{n_j(n_j - d_j)}, \quad \hat{H}_{\text{NA}}(t) = \sum_{t_j \le t}\frac{d_j}{n_j}.
+  \]
+  \begin{exampleblock}{10-Life Censored Cohort ($t_j = 2,4,7,9,12$; censorings at $t=3,5,10$)}
+    \centering\footnotesize
+    \begin{tabular}{@{}cccccccc@{}}
+      \toprule
+      $t_j$ & $n_j$ & $d_j$ & $1 - d_j/n_j$ & $\hat{S}_{\text{KM}}(t_j)$ & Greenwood SE & $\hat{H}_{\text{NA}}(t_j)$ & $e^{-\hat{H}_{\text{NA}}(t_j)}$ \\
+      \midrule
+      2 & 10 & 1 & 0.9000 & \textbf{0.9000} & 0.0949 & 0.1000 & 0.9048 \\
+      4 & 8  & 2 & 0.7500 & \textbf{0.6750} & 0.1551 & 0.3500 & 0.7047 \\
+      7 & 5  & 1 & 0.8000 & \textbf{0.5400} & 0.1731 & 0.5500 & 0.5769 \\
+      9 & 4  & 1 & 0.7500 & \textbf{0.4050} & 0.1747 & 0.8000 & 0.4493 \\
+      12 & 2 & 1 & 0.5000 & \textbf{0.2025} & 0.1677 & 1.3000 & 0.2725 \\
+      \bottomrule
+    \end{tabular}
+  \end{exampleblock}
+  \footnotesize Always holds: $\hat{S}_{\text{KM}}(t) \le e^{-\hat{H}_{\text{NA}}(t)}$ because $1 - x \le e^{-x}$ for all $x \ge 0$!
+\end{frame}
+
+\begin{frame}{3. Cox Proportional Hazards Regression \exambadge{CS2A Apr 2025 Q4}}
+  \begin{block}{Semi-Parametric Model \& Partial Likelihood}
+    \[
+      h(t \mid \mathbf{z}_i) = h_0(t)\exp(\boldsymbol{\beta}^\top \mathbf{z}_i), \qquad L_p(\boldsymbol{\beta}) = \prod_{j=1}^k \frac{\exp(\boldsymbol{\beta}^\top \mathbf{z}_{i(j)})}{\sum_{l \in R(t_j)} \exp(\boldsymbol{\beta}^\top \mathbf{z}_l)}.
+    \]
+    \begin{itemize}
+      \item \textbf{Baseline Hazard $h_0(t)$:} Hazard for a life with \textbf{all covariates equal to $0$} ($\mathbf{z} = \mathbf{0}$) — NOT the population average!
+      \item \textbf{Constant Hazard Ratio:} $\text{HR}_{A/B} = \exp\bigl(\boldsymbol{\beta}^\top(\mathbf{z}_A - \mathbf{z}_B)\bigr)$ independent of time $t$ ($h_0(t)$ cancels!).
+      \item \textbf{Survival Curve Transform:} $S(t \mid \mathbf{z}) = \bigl[S_0(t)\bigr]^{\exp(\boldsymbol{\beta}^\top \mathbf{z})}$.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{4. Exam Traps \& CS2B R Commands \pybadge{R Lab}}
+  \begin{alertblock}{Chief Examiner Traps (CS2A / CS2B 2019 -- 2025)}
+    \begin{enumerate}
+      \item \textbf{Death--Censoring Tie at $t_j$:} Death occurs \emph{just before} censoring $\implies$ censored life stays IN $n_j$ at $t_j$ and leaves before $t_{j+1}$!
+      \item \textbf{KM Step-Function Rule:} $\hat{S}_{\text{KM}}(t)$ ONLY drops at observed death times (flat across censorings!).
+      \item \textbf{Cox Baseline Hazard (Apr 2025 Q4):} State explicitly ``when all covariates equal zero'' ($\mathbf{z} = \mathbf{0}$).
+      \item \textbf{R \texttt{survfit} CI Default:} Pass \texttt{conf.type = "plain"} to match symmetric $\hat{S} \pm 1.96\,\text{SE}_{\text{GW}}$!
+    \end{enumerate}
+  \end{alertblock}
+  \begin{exampleblock}{CS2B Paper B R Pattern}
+    \texttt{library(survival); survfit(Surv(t, d) \textasciitilde{} 1, conf.type="plain"); coxph(Surv(t, d) \textasciitilde{} age + smoker, ties="breslow")}
+  \end{exampleblock}
+\end{frame}
+
+\end{document}

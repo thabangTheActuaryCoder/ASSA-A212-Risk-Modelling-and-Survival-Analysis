@@ -1,0 +1,74 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A212 $\cdot$ L04: Discrete-Time Markov Chains \& NCD}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 04 $\cdot$ PART III: STOCHASTIC PROCESSES (25\%)}
+  {Discrete-Time Markov Chains \& NCD Systems}
+  {Transition Matrices, Chapman--Kolmogorov, State Classification \& Experience Rating}
+  {3.1 -- 3.2 (CS2 CMP Ch. 1 -- 2)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. Markov Property \& Chapman--Kolmogorov \sylref{Syl 3.1 -- 3.2}}
+  \begin{block}{Discrete-Time Markov Chain (DTMC)}
+    Discrete state space $\mathcal{S}$, discrete time $\mathcal{T} = \{0, 1, 2, \dots\}$ satisfying:
+    \[
+      \mathbb{P}(X_{n+1} = j \mid X_n = i, \dots, X_0 = i_0) = \mathbb{P}(X_{n+1} = j \mid X_n = i) = p_{ij}.
+    \]
+    \begin{itemize}
+      \item \textbf{Row-stochastic $P = (p_{ij})$:} $p_{ij} \ge 0$ and $\sum_j p_{ij} = 1$ for every row $i$.
+      \item \textbf{Chapman--Kolmogorov:} $P^{(m+n)} = P^{(m)} P^{(n)} \implies P^{(n)} = P^n$, and $\boldsymbol{\pi}_n = \boldsymbol{\pi}_0 P^n$.
+    \end{itemize}
+  \end{block}
+  \begin{exampleblock}{State Classification \& Unique Limiting Distribution}
+    A \textbf{finite, irreducible} (every state reachable from every other) and \textbf{aperiodic} ($\gcd\{n: p_{ii}^{(n)}>0\} = 1$) chain has a \textbf{unique stationary \& limiting distribution} solving $\boldsymbol{\pi} P = \boldsymbol{\pi}$, $\sum_i \pi_i = 1$.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{2. Worked Example 1: 3-State NCD Ladder \exambadge{CS2A Sep 2025 Q1}}
+  Discounts $(0\%, 25\%, 50\%)$; no claim ($0.80$) moves up 1 tier, claim ($0.20$) resets to $0\%$:
+  \[
+    P = \begin{pmatrix} 0.20 & 0.80 & 0.00 \\ 0.20 & 0.00 & 0.80 \\ 0.20 & 0.00 & 0.80 \end{pmatrix}.
+  \]
+  \begin{block}{Exact Solution of $\boldsymbol{\pi} P = \boldsymbol{\pi}$ with $\pi_1 + \pi_2 + \pi_3 = 1$}
+    \begin{itemize}
+      \item Col 1: $\pi_1 = 0.20(\pi_1 + \pi_2 + \pi_3) = \mathbf{0.20}$.
+      \item Col 2: $\pi_2 = 0.80\pi_1 = \mathbf{0.16}$.
+      \item Normalise: $\pi_3 = 1 - 0.20 - 0.16 = \mathbf{0.64}$ (check Col 3: $0.80(0.16+0.64) = 0.64$ $\checkmark$).
+      \item \textbf{Long-Run Average Discount:} $0.20(0\%) + 0.16(25\%) + 0.64(50\%) = \mathbf{36.00\%}$.
+    \end{itemize}
+  \end{block}
+  \textbf{Hunger for Bonus:} Policyholders self-insure small losses smaller than the PV of lost future NCD $\implies$ claim under-reporting!
+\end{frame}
+
+\begin{frame}{3. Worked Example 2: CS2A April 2025 Q6 ($P^2$ \& Absorption) \exambadge{Apr 2025 Q6}}
+  \[
+    P = \begin{pmatrix} 0.968 & 0.030 & 0.002 \\ 0.350 & 0.640 & 0.010 \\ 0.000 & 0.000 & 1.000 \end{pmatrix} \quad (\text{Active, Disabled, Dead}).
+  \]
+  \begin{exampleblock}{Exact 2-Step Probabilities Starting from State 1 (Active)}
+    \begin{itemize}
+      \item $p_{11}^{(2)} = 0.968^2 + 0.030(0.350) + 0 = \mathbf{0.947524}$.
+      \item $p_{12}^{(2)} = 0.968(0.030) + 0.030(0.640) + 0 = \mathbf{0.048240}$.
+      \item $p_{13}^{(2)} = 0.968(0.002) + 0.030(0.010) + 0.002(1) = \mathbf{0.004236}$.
+      \item \textbf{Sanity Check:} $0.947524 + 0.048240 + 0.004236 = \mathbf{1.000000}$ $\checkmark$. State 3 is \textbf{absorbing} $\implies$ chain is \textbf{reducible}!
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{4. Exam Traps \& CS2B R Commands \pybadge{R Lab}}
+  \begin{alertblock}{Chief Examiner Traps (CS2A Apr \& Sep 2025)}
+    \begin{enumerate}
+      \item \textbf{Left vs. Right Multiplication:} Solve $\boldsymbol{\pi} P = \boldsymbol{\pi}$ (row vector on LEFT!), NEVER $P\mathbf{x} = \mathbf{x}$!
+      \item \textbf{Stationary $\ne$ Limiting for Periodic Chains:} Check \textbf{irreducibility \& aperiodicity} before claiming $\lim_{n\to\infty} P^n = \mathbf{1}\boldsymbol{\pi}$!
+      \item \textbf{Custom Markov Chains (CS2A Sep 2025 Q5):} For $X_n = \max(Y_n, X_{n-1})$, prove transitions depend only on current $X_n$, not earlier history!
+      \item \textbf{R \texttt{byrow = TRUE} Trap:} R fills matrices by column by default — always specify \texttt{byrow = TRUE}!
+    \end{enumerate}
+  \end{alertblock}
+  \begin{exampleblock}{CS2B Paper B R Pattern}
+    \texttt{library(markovchain); mc <- new("markovchain", transitionMatrix = P); steadyStates(mc); mc\^{}2}
+  \end{exampleblock}
+\end{frame}
+
+\end{document}

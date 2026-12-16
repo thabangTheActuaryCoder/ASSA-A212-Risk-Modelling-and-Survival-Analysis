@@ -1,0 +1,83 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{khalanga-assa-beamer}
+\setlecturefooter{ASSA A212 $\cdot$ L03: Stationary \& Integrated Time Series}
+
+\begin{document}
+
+\assatitleframe
+  {LECTURE 03 $\cdot$ PART II: TIME SERIES (20\%)}
+  {Time Series: AR, MA, ARMA, ARIMA \& VAR}
+  {Stationarity, Invertibility, ACF/PACF, Yule--Walker, Box--Jenkins \& Cointegration}
+  {2.1 -- 2.2 (CS2 CMP Ch. 18 -- 19)}
+  {All models are wrong, but some are useful. $\cdot$ MIT License}
+
+\begin{frame}{1. Stationarity \& Invertibility Conditions \exambadge{CS2A Apr 2025 Q5}}
+  A process $\{X_t\}$ is \textbf{weakly stationary ($I(0)$)} if $\mathbb{E}[X_t] = \mu$, $\operatorname{Var}(X_t) = \gamma_0 < \infty$, and $\operatorname{Cov}(X_t, X_{t+k}) = \gamma_k$ depends only on lag $k$.
+  \begin{block}{Characteristic Polynomial Theorem for $\phi(B)\nabla^d X_t = \theta(B)e_t$}
+    \begin{itemize}
+      \item \textbf{Stationarity} depends \textbf{ONLY on AR polynomial $\phi(z) = 0$}: all roots strictly \textbf{outside unit circle} ($|z| > 1$). Every finite $\text{MA}(q)$ is automatically stationary!
+      \item \textbf{Invertibility} depends \textbf{ONLY on MA polynomial $\theta(z) = 0$}: all roots strictly \textbf{outside unit circle} ($|z| > 1$). Every finite $\text{AR}(p)$ is automatically invertible!
+      \item \textbf{Special Case ARMA(1,1)} ($X_t = \alpha X_{t-1} + e_t + \beta e_{t-1}$): Stationary $\iff |\alpha| < 1$; Invertible $\iff |\beta| < 1$.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{2. ACF/PACF Identification \& Exact AR(1)/ARMA(1,1) \exambadge{Sep 2025 Q3}}
+  \begin{block}{Box--Jenkins Identification Table}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llll@{}}
+      \toprule
+      \textbf{Model} & \textbf{ACF ($\rho_k$)} & \textbf{PACF ($\phi_{kk}$)} & \textbf{Exam Shortcut} \\
+      \midrule
+      $\text{AR}(p)$ & Decays exponentially / damped sine & \textbf{Cuts off after lag $p$} & Count non-zero PACF spikes \\
+      $\text{MA}(q)$ & \textbf{Cuts off after lag $q$} & Decays exponentially / damped sine & Count non-zero ACF spikes \\
+      $\text{ARMA}(p,q)$ & Tails off after $q - p$ & Tails off after $p - q$ & Compare AIC / BIC \\
+      Random Walk $I(1)$ & Very slow linear decay near $+1$ & Single spike $\approx 1$ at lag 1 & Difference once ($\nabla X_t$) \\
+      \bottomrule
+    \end{tabular}}
+  \end{block}
+  \begin{exampleblock}{Exact Worked Examples ($\sigma^2 = 1$)}
+    \begin{itemize}
+      \item \textbf{AR(1) $X_t = 0.9 X_{t-1} + e_t$:} $\gamma_0 = \frac{1}{1-0.81} = \mathbf{5.2632}$, $\rho_1 = 0.9$, $\rho_5 = 0.9^5 = \mathbf{0.5905}$, $\phi_{kk} = 0$ ($k \ge 2$).
+      \item \textbf{ARMA(1,1) $X_t = 0.6 X_{t-1} + e_t + 0.4 e_{t-1}$:} $\gamma_0 = \frac{1+0.16+0.48}{1-0.36} = \mathbf{2.5625}$, $\gamma_1 = \mathbf{1.9375} \implies \rho_1 = \mathbf{0.7561}, \rho_2 = \mathbf{0.4537}$.
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{3. Yule--Walker, Diagnostics, VAR \& Cointegration \exambadge{Apr 2025 Q7}}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Yule--Walker \& Diagnostics}
+        \begin{itemize}
+          \item \textbf{AR(1) Yule--Walker:} $\hat{\alpha} = \hat{\rho}_1$, $\hat{a}_0 = \bar{x}(1 - \hat{\alpha})$, $\hat{\sigma}^2 = \hat{\gamma}_0(1 - \hat{\rho}_1^2)$.
+          \item \textbf{Box--Jenkins Forecast:} $\hat{X}_{n+h} = \mu + \alpha^h(X_n - \mu) \to \mu$.
+          \item \textbf{Ljung--Box Test:} $Q_{\text{LB}} = n(n+2)\sum_{k=1}^m \frac{\hat{r}_k^2}{n-k} \sim \chi^2_{m - p - q}$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Multivariate VAR \& Cointegration}
+        \begin{itemize}
+          \item Any $\text{AR}(p)$ converts to a 1-step Markov $\text{VAR}(1)$ via state vector $(X_t, \dots, X_{t-p+1})^\top$.
+          \item \textbf{Cointegration:} Two $I(1)$ series $X_t, Y_t$ are cointegrated if $Z_t = X_t - \beta Y_t$ is \textbf{stationary $I(0)$} (long-run equilibrium; prevents spurious regression!).
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{4. Exam Traps \& CS2B R Commands \pybadge{R Lab}}
+  \begin{alertblock}{Chief Examiner Traps (CS2A Apr \& Sep 2025)}
+    \begin{enumerate}
+      \item \textbf{Unit-Circle Direction Trap:} Roots must satisfy $|z| > 1$ (OUTSIDE unit circle!), NOT $|z| < 1$!
+      \item \textbf{Ljung--Box Degrees of Freedom:} Always subtract $p + q$ fitted ARMA parameters ($\chi^2_{m - p - q}$); in R pass \texttt{fitdf = p + q}!
+      \item \textbf{R \texttt{arima()} Intercept Trap:} R reports the \textbf{mean $\mu$}, NOT the constant $a_0 = \mu(1 - \sum \alpha_i)$!
+      \item \textbf{Over-Differencing:} Differencing a stationary series introduces a non-invertible unit-root MA(1) factor $(1-B)e_t$ and inflates variance!
+    \end{enumerate}
+  \end{alertblock}
+  \begin{exampleblock}{CS2B Paper B R Pattern}
+    \texttt{fit <- arima(x, order = c(1, 0, 1)); Box.test(residuals(fit), lag = 10, type = "Ljung-Box", fitdf = 2); predict(fit, n.ahead = 5)}
+  \end{exampleblock}
+\end{frame}
+
+\end{document}
