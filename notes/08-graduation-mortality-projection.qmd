@@ -146,7 +146,46 @@ plt.show()
 
 ---
 
-## 8.5 Python Verification Lab & CS2B R Snippets
+## 8.5 R (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### R (Exam Paper B)
+
+```r
+# Graduation Goodness-of-Fit Tests (Chi-squared, CumDev, Signs & Duplicates)
+O <- c(14, 22, 31, 45, 58, 72)
+E <- c(12, 25, 28, 40, 52, 65)
+z <- (O - E) / sqrt(E)
+
+chi2_stat <- sum(z^2)
+chi2_crit <- qchisq(0.95, df = length(O))
+cumdev_z  <- sum(O - E) / sqrt(sum(E))
+pos_cnt   <- sum(z > 0)
+signs_p   <- binom.test(pos_cnt, length(O), p = 0.5)$p.value
+
+# Duplicate policies variance inflation ratio r
+k <- c(1, 2, 3); nk <- c(800, 150, 50)
+var_ratio <- sum(k^2 * nk) / sum(k * nk)
+
+cat("z_x           :", round(z, 3), "\n")
+cat(sprintf("Chi-squared   : %.4f (crit 5%%, 6 df = %.3f)\n", chi2_stat, chi2_crit))
+cat(sprintf("CumDev Z      : %.4f\n", cumdev_z))
+cat(sprintf("Signs positive: %d/%d (2-sided p = %.4f)\n", pos_cnt, length(O), signs_p))
+cat(sprintf("Duplicate var ratio r = %.4f (adjusted chi2 = %.4f)\n",
+            var_ratio, chi2_stat / var_ratio))
+```
+
+```text
+# Verified R 4.6.0 Console Output:
+z_x           : 0.577 -0.6 0.567 0.791 0.832 0.868 
+Chi-squared   : 3.0859 (crit 5%, 6 df = 12.592)
+CumDev Z      : 1.3423
+Signs positive: 5/6 (2-sided p = 0.2188)
+Duplicate var ratio r = 1.4800 (adjusted chi2 = 2.0851)
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -174,16 +213,7 @@ print(f"Signs positive: {pos_cnt}/{len(O)} (2-sided p = {signs_p:.4f})")
 print(f"Duplicate var ratio r = {var_ratio:.4f} (adjusted chi2 = {chi2_stat / var_ratio:.4f})")
 ```
 
-```r
-# CS2B Paper B Essential R Commands — Graduation Tests & Splines
-z <- (O - E) / sqrt(E)
-chi2_stat <- sum(z^2);  pchisq(chi2_stat, df = length(z) - p, lower.tail = FALSE)
-cumdev_z  <- sum(O - E) / sqrt(sum(E))
-binom.test(sum(z > 0), length(z), p = 0.5)           # Signs test
-acf(z, lag.max = 1, plot = FALSE)                    # Lag-1 serial correlation
-# Smooth cubic spline graduation
-fit_sp <- smooth.spline(x = ages, y = log(mu_crude), w = Ec)
-```
+:::
 
 ---
 

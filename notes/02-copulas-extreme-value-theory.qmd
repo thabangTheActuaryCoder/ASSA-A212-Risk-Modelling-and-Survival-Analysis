@@ -134,13 +134,36 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Python Verification Lab & R Paper B Equivalents
+### R (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### R (Exam Paper B)
 
 ```r
-# R Paper B (CS2B) Equivalent Commands
-library(copula); fitCopula(claytonCopula(dim = 2), pobs(cbind(x, y)), method = "ml")
-library(evd); fgev(block_maxima); fpot(losses, threshold = 1000); mrlplot(losses)
+# 1. Clayton(theta = 2) Copula — C(0.2, 0.2), Kendall tau & lower tail dependence
+th <- 2; u <- 0.2; v <- 0.2
+C_uv <- (u^(-th) + v^(-th) - 1)^(-1 / th)
+cat(sprintf("Clayton(2) -> C(0.2, 0.2) = %.4f | tau = %.4f | lambda_L = %.4f\n",
+            C_uv, th / (th + 2), 2^(-1 / th)))
+
+# 2. GPD Peaks-Over-Threshold 99% VaR & TVaR
+u_th <- 1000; beta <- 500; gam <- 0.25; p_u <- 0.10
+var99  <- u_th + (beta / gam) * ((0.01 / p_u)^(-gam) - 1)
+tvar99 <- (var99 + beta - gam * u_th) / (1 - gam)
+cat(sprintf("GPD POT    -> VaR_99%% = R%.2f | TVaR_99%% = R%.2f\n", var99, tvar99))
+
+# CS2B packages: library(copula); fitCopula(claytonCopula(2), pobs(cbind(x, y)), method = "ml")
+#                library(evd); fgev(block_maxima); fpot(losses, threshold = 1000)
 ```
+
+```text
+# Verified R 4.6.0 Console Output:
+Clayton(2) -> C(0.2, 0.2) = 0.1429 | tau = 0.5000 | lambda_L = 0.7071
+GPD POT    -> VaR_99% = R2556.56 | TVaR_99% = R3742.08
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -155,3 +178,5 @@ var99  = u_th + (beta / gam) * ((0.01 / p_u)**(-gam) - 1)
 tvar99 = (var99 + beta - gam * u_th) / (1 - gam)
 print(f"GPD POT    -> VaR_99% = R{var99:,.2f} | TVaR_99% = R{tvar99:,.2f}")
 ```
+
+:::

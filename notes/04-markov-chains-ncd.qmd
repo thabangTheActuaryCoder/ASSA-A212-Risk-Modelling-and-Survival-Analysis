@@ -147,7 +147,42 @@ plt.show()
 
 ---
 
-## 4.4 Python Verification Lab & CS2B R Snippets
+## 4.4 R (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### R (Exam Paper B)
+
+```r
+# 1. Exact 3-State NCD Stationary Distribution (base R — no extra package needed!)
+P_ncd <- matrix(c(0.20, 0.80, 0.00,
+                  0.20, 0.00, 0.80,
+                  0.20, 0.00, 0.80), nrow = 3, byrow = TRUE)
+eig <- eigen(t(P_ncd))
+pi_ncd <- Re(eig$vectors[, which.min(abs(eig$values - 1))])
+pi_ncd <- pi_ncd / sum(pi_ncd)
+avg_disc <- sum(pi_ncd * c(0, 25, 50))
+
+# 2. CS2A April 2025 Q6: 2-step matrix P^2 using %*%
+P_q6 <- matrix(c(0.968, 0.030, 0.002,
+                 0.350, 0.640, 0.010,
+                 0.000, 0.000, 1.000), nrow = 3, byrow = TRUE)
+P2_q6 <- P_q6 %*% P_q6
+
+cat(sprintf("NCD Stationary pi      = (%.4f, %.4f, %.4f)\n", pi_ncd[1], pi_ncd[2], pi_ncd[3]))
+cat(sprintf("Long-run avg discount  = %.2f%%\n", avg_disc))
+cat(sprintf("CS2A Apr25 Q6 P^2 row1 = (%.5f, %.5f, %.5f) | sum = %.6f\n",
+            P2_q6[1, 1], P2_q6[1, 2], P2_q6[1, 3], sum(P2_q6[1, ])))
+```
+
+```text
+# Verified R 4.6.0 Console Output:
+NCD Stationary pi      = (0.2000, 0.1600, 0.6400)
+Long-run avg discount  = 36.00%
+CS2A Apr25 Q6 P^2 row1 = (0.94752, 0.04824, 0.00424) | sum = 1.000000
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -173,17 +208,7 @@ print(f"CS2A Apr25 Q6 P^2 row1 = ({P2_q6[0,0]:.5f}, {P2_q6[0,1]:.5f}, {P2_q6[0,2
 print(f"Row 1 sum check        = {P2_q6[0].sum():.6f}")
 ```
 
-```r
-# CS2B Paper B Essential R Commands — Discrete-Time Markov Chains
-library(markovchain)
-P <- matrix(c(0.2, 0.8, 0.0,
-              0.2, 0.0, 0.8,
-              0.2, 0.0, 0.8), nrow = 3, byrow = TRUE)
-mc <- new("markovchain", states = c("0%", "25%", "50%"), transitionMatrix = P)
-steadyStates(mc)               # exact stationary distribution (0.20, 0.16, 0.64)
-mc^2                           # 2-step transition matrix P^2
-rmarkovchain(n = 1000, object = mc, t0 = "0%")  # simulate trajectory
-```
+:::
 
 ---
 

@@ -142,7 +142,44 @@ plt.show()
 
 ---
 
-## 6.5 Python Verification Lab & CS2B R Snippets
+## 6.5 R (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### R (Exam Paper B)
+
+```r
+# 1. CS2A April 2025 Q1 Gompertz verification
+mu75 <- 0.043; mu80 <- 0.062
+c_par <- (mu80 / mu75)^(1 / 5)
+B_par <- mu75 / (c_par^75)
+p5_75 <- exp(-(mu80 - mu75) / log(c_par))
+
+# 2. 10-life Kaplan-Meier, Greenwood SE & Nelson-Aalen verification
+n_j <- c(10, 8, 5, 4, 2)
+d_j <- c( 1, 2, 1, 1, 1)
+S_km  <- cumprod(1 - d_j / n_j)
+se_km <- S_km * sqrt(cumsum(d_j / (n_j * (n_j - d_j))))
+H_na  <- cumsum(d_j / n_j)
+S_na  <- exp(-H_na)
+
+cat(sprintf("Gompertz: c = %.6f, B = %.4e, 5p75 = %.4f\n", c_par, B_par, p5_75))
+cat("KM S(t) :", round(S_km, 4), "\n")
+cat("GW SE   :", round(se_km, 4), "\n")
+cat("NA H(t) :", round(H_na, 4), "\n")
+cat("NA S(t) :", round(S_na, 4), "\n")
+```
+
+```text
+# Verified R 4.6.0 Console Output:
+Gompertz: c = 1.075932, B = 1.7767e-04, 5p75 = 0.7714
+KM S(t) : 0.9 0.675 0.54 0.405 0.2025 
+GW SE   : 0.0949 0.1551 0.1731 0.1747 0.1677 
+NA H(t) : 0.1 0.35 0.55 0.8 1.3 
+NA S(t) : 0.9048 0.7047 0.5769 0.4493 0.2725
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -168,15 +205,7 @@ print("NA H(t) :", np.round(H_na, 4))
 print("NA S(t) :", np.round(S_na, 4))
 ```
 
-```r
-# CS2B Paper B Essential R Commands — Survival, KM, NA & Cox PH
-library(survival)
-km_fit  <- survfit(Surv(time, status) ~ 1, data = df, conf.type = "plain")
-summary(km_fit)                         # n.risk, n.event, surv, std.err (Greenwood!)
-na_fit  <- survfit(Surv(time, status) ~ 1, data = df, type = "fh")  # Nelson-Aalen
-cox_fit <- coxph(Surv(time, status) ~ age + smoker, data = df, ties = "breslow")
-summary(cox_fit)                        # beta, exp(beta) HR, Wald / LR / Score tests
-```
+:::
 
 ---
 

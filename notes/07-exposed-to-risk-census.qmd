@@ -140,7 +140,39 @@ plt.show()
 
 ---
 
-## 7.4 Python Verification Lab & CS2B R Snippets
+## 7.4 R (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### R (Exam Paper B)
+
+```r
+# Census Trapezium Rule, Poisson MLE & Binomial q_x check
+P <- c(1000, 1080, 1140)
+d <- 26
+Ec <- sum(0.5 * (P[-length(P)] + P[-1]))   # Trapezium rule = 2150
+mu_hat  <- d / Ec
+se_mu   <- sqrt(mu_hat / Ec)
+q_exact <- 1 - exp(-mu_hat)
+q_binom <- d / (Ec + 0.5 * d)
+
+cat(sprintf("Central Exposed-to-Risk Ec = %.1f\n", Ec))
+cat(sprintf("Poisson MLE mu_hat         = %.5f (SE = %.5f)\n", mu_hat, se_mu))
+cat(sprintf("95%% CI for mu              = (%.5f, %.5f)\n",
+            mu_hat - 1.96 * se_mu, mu_hat + 1.96 * se_mu))
+cat(sprintf("Implied q_x (1 - e^-mu)    = %.6f  vs. Binomial d/(Ec+0.5d) = %.6f\n",
+            q_exact, q_binom))
+```
+
+```text
+# Verified R 4.6.0 Console Output:
+Central Exposed-to-Risk Ec = 2150.0
+Poisson MLE mu_hat         = 0.01209 (SE = 0.00237)
+95% CI for mu              = (0.00744, 0.01674)
+Implied q_x (1 - e^-mu)    = 0.012020  vs. Binomial d/(Ec+0.5d) = 0.012020
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -159,16 +191,7 @@ print(f"95% CI for mu              = ({mu_hat - 1.96*se_mu:.5f}, {mu_hat + 1.96*
 print(f"Implied q_x (1 - e^-mu)    = {q_exact:.6f}  vs. Binomial d/(Ec+0.5d) = {q_binom:.6f}")
 ```
 
-```r
-# CS2B Paper B Essential R Commands — Exact Exposed-to-Risk & Census
-# 1. Exact life-years from entry/exit dates (Date objects)
-Ec_exact <- sum(as.numeric(exit_date - entry_date) / 365.25)
-# 2. Census trapezium rule for annual snapshots P = c(P0, P1, ..., PT)
-P  <- c(1000, 1080, 1140)
-Ec <- sum(0.5 * (P[-length(P)] + P[-1]))   # 2150
-mu_hat <- 26 / Ec                          # 0.012093
-se_mu  <- sqrt(mu_hat / Ec)                # 0.002372
-```
+:::
 
 ---
 

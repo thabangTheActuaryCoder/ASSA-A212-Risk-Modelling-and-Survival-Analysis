@@ -121,16 +121,42 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Python Verification Lab & R Paper B Equivalents
+### R (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### R (Exam Paper B)
 
 ```r
-# R Paper B (CS2B) Equivalent Commands — Censored MLE via nlm()
-neg_ll <- function(par) {
-  mu <- par[1]; sig <- exp(par[2])
-  -(sum(dlnorm(x_obs, mu, sig, log = TRUE)) + m_cens * plnorm(M, mu, sig, lower.tail = FALSE, log.p = TRUE))
-}
-nlm(neg_ll, p = c(6.5, log(0.8)))
+# 1. Lognormal XoL Reinsurance (E[X] = 1000, M = 1500)
+sig2 <- log(1.9); sig <- sqrt(sig2); mu <- log(1000) - 0.5 * sig2
+M <- 1500
+z1 <- (mu + sig2 - log(M)) / sig
+z2 <- (mu - log(M)) / sig
+E_reins <- 1000 * pnorm(z1) - M * pnorm(z2)
+cat(sprintf("Lognormal -> mu = %.4f, sig = %.4f | P(X > 1500) = %.2f%% | E[Z] = R%.2f | E[Y] = R%.2f\n",
+            mu, sig, 100 * pnorm(z2), E_reins, 1000 - E_reins))
+
+# 2. Compound Poisson-Exponential (lambda = 20, beta = 0.002)
+lam <- 20; beta <- 0.002
+ES <- lam / beta; VarS <- lam * (2 / beta^2)
+SkewS <- (lam * (6 / beta^3)) / (VarS^1.5)
+cat(sprintf("CompPois  -> E[S] = R%.1f | SD[S] = R%.2f | Skew = %.4f\n",
+            ES, sqrt(VarS), SkewS))
+
+# Censored Lognormal MLE template (CS2B):
+# neg_ll <- function(par) -(sum(dlnorm(x_obs, par[1], exp(par[2]), log=TRUE)) +
+#           m_cens * plnorm(M, par[1], exp(par[2]), lower.tail=FALSE, log.p=TRUE))
+# nlm(neg_ll, p = c(6.5, log(0.8)))
 ```
+
+```text
+# Verified R 4.6.0 Console Output:
+Lognormal -> mu = 6.5868, sig = 0.8012 | P(X > 1500) = 18.23% | E[Z] = R184.55 | E[Y] = R815.45
+CompPois  -> E[S] = R10000.0 | SD[S] = R3162.28 | Skew = 0.4743
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -147,3 +173,5 @@ ES, VarS = lam / beta, lam * (2 / beta**2)
 SkewS = (lam * (6 / beta**3)) / (VarS**1.5)
 print(f"CompPois  -> E[S]=R{ES:,.1f} | SD[S]=R{np.sqrt(VarS):,.2f} | Skew={SkewS:.4f}")
 ```
+
+:::

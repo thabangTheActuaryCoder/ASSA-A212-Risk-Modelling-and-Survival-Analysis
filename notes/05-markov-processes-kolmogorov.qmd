@@ -139,7 +139,41 @@ plt.show()
 
 ---
 
-## 5.4 Python Verification Lab & CS2B R Snippets
+## 5.4 R (Exam Paper B) & Python Verification Lab
+
+::: {.panel-tabset}
+
+#### R (Exam Paper B)
+
+```r
+# 2-State Continuous-Time Markov Process (Healthy <-> Sick)
+Q <- matrix(c(-0.05,  0.05,
+               0.20, -0.20), nrow = 2, byrow = TRUE)
+
+# Exact P(2) = exp(2*Q) via eigen-decomposition (matches expm::expm(Q * 2)!)
+eg <- eigen(Q)
+P2 <- Re(eg$vectors %*% diag(exp(eg$values * 2)) %*% solve(eg$vectors))
+
+# Stationary distribution pi*Q = 0, sum(pi) = 1
+A <- rbind(t(Q)[-nrow(Q), ], rep(1, ncol(Q)))
+b <- c(rep(0, nrow(Q) - 1), 1)
+pi_ctmc <- solve(A, b)
+
+cat(sprintf("p_HH(2) = %.4f,  p_HS(2) = %.4f\n", P2[1, 1], P2[1, 2]))
+cat(sprintf("p_SH(2) = %.4f,  p_SS(2) = %.4f\n", P2[2, 1], P2[2, 2]))
+cat(sprintf("p_HbarH(2) = exp(-0.10) = %.4f\n", exp(-0.10)))
+cat(sprintf("Stationary pi = (%.4f, %.4f)\n", pi_ctmc[1], pi_ctmc[2]))
+```
+
+```text
+# Verified R 4.6.0 Console Output:
+p_HH(2) = 0.9213,  p_HS(2) = 0.0787
+p_SH(2) = 0.3148,  p_SS(2) = 0.6852
+p_HbarH(2) = exp(-0.10) = 0.9048
+Stationary pi = (0.8000, 0.2000)
+```
+
+#### Python Verification
 
 ```{python}
 import numpy as np
@@ -160,17 +194,7 @@ print(f"p_HbarH(2) = exp(-0.10) = {np.exp(-0.10):.4f}")
 print(f"Stationary pi = ({pi_ctmc[0]:.4f}, {pi_ctmc[1]:.4f})")
 ```
 
-```r
-# CS2B Paper B Essential R Commands — Continuous-Time Markov Processes
-library(expm)
-Q <- matrix(c(-0.05,  0.05,
-               0.20, -0.20), nrow = 2, byrow = TRUE)
-P_t2 <- expm(Q * 2)                # exact P(2) = exp(2Q)
-# Stationary distribution: solve t(Q) %*% pi = 0 with sum(pi) = 1
-A <- rbind(t(Q)[-nrow(Q), ], rep(1, ncol(Q)))
-b <- c(rep(0, nrow(Q) - 1), 1)
-solve(A, b)                        # c(0.8, 0.2)
-```
+:::
 
 ---
 
