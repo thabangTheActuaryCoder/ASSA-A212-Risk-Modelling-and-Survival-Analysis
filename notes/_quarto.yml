@@ -49,6 +49,7 @@ book:
     - part: "Part VI: Past-Paper & Exam Mastery"
       chapters:
         - 10-past-papers-and-r-paper-b.qmd
+        - 11-r-paper-b-worked-solutions.qmd
     - references.qmd
 
 bibliography: references.bib
