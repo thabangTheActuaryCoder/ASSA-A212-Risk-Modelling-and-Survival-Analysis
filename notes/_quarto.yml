@@ -5,6 +5,7 @@ project:
     - "slides-pdf/*.pdf"
 
 book:
+  favicon: images/khalanga-favicon.png
   title: "ASSA Subject A212: Risk Modelling & Survival Analysis"
   subtitle: "Intermediate Technical Study Notes & R/Python Lab · Khalanga — The Actuary Coder"
   author: "Thabang Bongani Junior Baloyi"
