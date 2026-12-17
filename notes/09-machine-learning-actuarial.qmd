@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 5.1 (10%) · **CS2 CMP:** Ch. 20 · **Slides:** [L09 PDF](slides-pdf/L09_Machine_Learning.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"The real question is not whether machines think, but whether humans do."
+
+[— B. F. Skinner]{.epigraph-author}
+:::
+
 Machine Learning carries **10%** of ASSA Subject A212 and is a guaranteed quick-marks question on **almost every Paper A sitting** — including **CS2A Sept 2025 Q8** (Lasso $L_1$ vs. Ridge $L_2$ regularisation), decision-tree impurity splits, confusion-matrix metrics under class imbalance, bias–variance diagnostics, and actuarial governance [@assa2027a212; @acted2020cs2].
 
 ::: {.callout-tip}

@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 2.1 – 2.2 (20%) · **CS2 CMP:** Ch. 18 – 19 · **Slides:** [L03 PDF](slides-pdf/L03_Time_Series_ARIMA.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"Study the past if you would define the future."
+
+[— Confucius]{.epigraph-author}
+:::
+
 Time Series carries **20%** of ASSA Subject A212 and regularly produces **two full questions** on a single Paper A sitting (e.g. **CS2A April 2025 Q5 & Q7** and **CS2A Sept 2025 Q3 & Q6**). Mastering characteristic-equation stationarity/invertibility roots, ACF/PACF signatures, Yule–Walker moment estimation, Box–Jenkins forecasting, and cointegration turns this section into reliable marks [@assa2027a212; @acted2020cs2].
 
 ::: {.callout-tip}

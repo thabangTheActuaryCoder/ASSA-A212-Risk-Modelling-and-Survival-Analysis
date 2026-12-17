@@ -1,4 +1,10 @@
 # References {.unnumbered}
 
+::: {.chapter-epigraph}
+"Knowledge is power. Information is liberating. Education is the premise of progress."
+
+[— Kofi Annan]{.epigraph-author}
+:::
+
 ::: {#refs}
 :::

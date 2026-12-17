@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 1.3 – 1.4 (Part of Risk Modelling Distributions, 20%) · **CS2 CMP:** Ch. 16 (Copulas) & Ch. 17 (EVT) · **Slides:** [L02 PDF](slides-pdf/L02_Copulas_EVT.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"Clouds are not spheres, mountains are not cones, coastlines are not circles, and bark is not smooth."
+
+[— Benoit Mandelbrot]{.epigraph-author}
+:::
+
 Linear Pearson correlation fails catastrophically in financial and catastrophe crises because assets crash *together* in the tails. **Copulas** decouple marginal distributions from tail dependence structures via **Sklar's Theorem**, while **Extreme Value Theory (EVT)** provides the asymptotic laws for rare catastrophic maxima (**GEV**) and threshold exceedances (**GPD**) [@assa2027a212; @acted2020cs2].
 
 ::: {.callout-tip}

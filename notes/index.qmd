@@ -11,6 +11,13 @@
 :::
 :::
 
+
+::: {.chapter-epigraph}
+"A smooth sea never made a skilled sailor."
+
+[— Franklin D. Roosevelt]{.epigraph-author}
+:::
+
 Welcome to the complete study notes, formal proofs, visual intuition diagrams, R Paper B command reference, and executable Python verification lab for **Subject A212 — Risk Modelling and Survival Analysis** (CS2A + CS2B), structured 100% to the **2027 ASSA Syllabus** and aligned to the **ActEd CS2 Combined Materials Pack (Chapters 1–20)**, **CS2B R Refresher**, and **2019–2025 CS2A/CS2B Examiners' Reports** [@assa2027a212; @acted2020cs2; @ifoa_cs2_exams].
 
 ::: {.callout-note}

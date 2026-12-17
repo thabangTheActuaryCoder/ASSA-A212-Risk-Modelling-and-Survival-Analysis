@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 1.1 – 1.2 (Part of Risk Modelling Distributions, 20%) · **CS2 CMP:** Ch. 13 – 15 · **Slides:** [L01 PDF](slides-pdf/L01_Loss_Distributions_Compound.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"Risk comes from not knowing what you are doing."
+
+[— Warren Buffett]{.epigraph-author}
+:::
+
 General insurance claims are positive, heavily right-skewed, and frequently modified by **policy excesses (deductibles)**, **proportional reinsurance**, and **excess-of-loss (XoL) reinsurance**. This chapter masters heavy-tailed loss families (Lognormal, Pareto, Burr, Weibull, Gamma), MLE under truncated/censored reinsurance data, and **Compound Poisson, Binomial, and Negative Binomial** aggregate claim models [@assa2027a212; @acted2020cs2; @klugman2019loss].
 
 ::: {.callout-tip}

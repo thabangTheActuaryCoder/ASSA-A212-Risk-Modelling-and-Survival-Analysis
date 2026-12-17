@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 3.1 – 3.2 (part of 25%) · **CS2 CMP:** Ch. 1 – 2 · **Slides:** [L04 PDF](slides-pdf/L04_Markov_Chains_NCD.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"Do not dwell in the past, do not dream of the future, concentrate the mind on the present moment."
+
+[— Buddha (attributed)]{.epigraph-author}
+:::
+
 Stochastic Processes carry **25%** of ASSA Subject A212, and Discrete-Time Markov Chains (DTMCs) appear on **almost every Paper A and Paper B sitting** — from No-Claims Discount (NCD) ladders (**CS2A Sept 2025 Q1**), multi-step transition matrices (**CS2A April 2025 Q6**), and custom state-space chains like running maxima (**CS2A Sept 2025 Q5**) to R simulation and long-run cost optimisation on Paper B [@assa2027a212; @acted2020cs2].
 
 ::: {.callout-tip}

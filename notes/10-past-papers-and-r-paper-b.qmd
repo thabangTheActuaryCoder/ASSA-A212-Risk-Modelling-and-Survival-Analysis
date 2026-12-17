@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** All Sections (1.1 – 5.1) · **CS2 CMP:** Ch. 1 – 20 + R Refresher · **Slides:** [L10 PDF](slides-pdf/L10_Past_Papers_Paper_B.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"You do not rise to the level of your goals. You fall to the level of your systems."
+
+[— James Clear]{.epigraph-author}
+:::
+
 This capstone chapter synthesises **2019–2025 open-archive IFoA/IAI CS2A & CS2B Examiners' Reports** (specifically highlighting **CS2A April 2025** and **CS2A Sept 2025**), maps every chapter of the **ActEd CS2 CMP** directly to the **2027 ASSA A212 Syllabus**, provides a battle-tested **CS2B Paper B R Reference Sheet**, and closes with **10 interactive MCQ drills** designed to immunise you against the Chief Examiner's favourite traps [@assa2027a212; @acted2020cs2].
 
 ---

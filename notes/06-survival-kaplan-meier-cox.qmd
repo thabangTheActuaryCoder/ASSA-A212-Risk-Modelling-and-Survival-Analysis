@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 4.1 – 4.2 (part of 25%) · **CS2 CMP:** Ch. 4 – 7 · **Slides:** [L06 PDF](slides-pdf/L06_Survival_KM_Cox.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"It is not the strongest of the species that survives, nor the most intelligent, but the one most adaptable to change."
+
+[— Leon C. Megginson (on Darwin)]{.epigraph-author}
+:::
+
 Survival Analysis forms the backbone of Part IV (**25%** of ASSA A212). On Paper A and Paper B, expect **Gompertz/Makeham force-of-mortality calculations** (**CS2A April 2025 Q1**), **censoring taxonomy**, **Kaplan–Meier & Nelson–Aalen tables with Greenwood standard errors**, and **Cox Proportional Hazards partial likelihood & baseline hazard interpretation** (**CS2A April 2025 Q4**) [@assa2027a212; @acted2020cs2].
 
 ::: {.callout-tip}

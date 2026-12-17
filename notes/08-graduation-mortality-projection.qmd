@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 4.5 – 4.6 (part of 25%) · **CS2 CMP:** Ch. 10 – 12 · **Slides:** [L08 PDF](slides-pdf/L08_Graduation_Mortality_Projection.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away."
+
+[— Antoine de Saint-Exupery]{.epigraph-author}
+:::
+
 Raw crude mortality estimates $\hat{\mu}_x = d_x / E_x^c$ contain random sampling noise. Actuaries **graduate** (smooth) these rates and test two competing virtues: **adherence to data** (via six formal statistical tests) and **smoothness** (via third differences). We then project mortality into the future using **Lee–Carter**, **Age–Period–Cohort (APC)**, and **$p$-spline** models [@assa2027a212; @acted2020cs2].
 
 ::: {.callout-tip}

@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 3.3 (part of 25%) · **CS2 CMP:** Ch. 3 · **Slides:** [L05 PDF](slides-pdf/L05_Markov_Processes_Kolmogorov.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"Change is the only constant in life."
+
+[— Heraclitus]{.epigraph-author}
+:::
+
 Continuous-Time Markov Jump Processes (CTMCs) power multi-state life, critical illness, income protection, and long-term care insurance modelling. Expect **generator matrices $Q$**, **Kolmogorov Forward & Backward differential equations**, **exponential holding times**, and **maximum likelihood estimation of transition intensities** (**CS2A April 2025 Q8**) [@assa2027a212; @acted2020cs2].
 
 ::: {.callout-tip}

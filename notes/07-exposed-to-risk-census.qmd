@@ -4,6 +4,13 @@
 **2027 ASSA Syllabus:** 4.3 – 4.4 (part of 25%) · **CS2 CMP:** Ch. 8 – 9 · **Slides:** [L07 PDF](slides-pdf/L07_Exposed_to_Risk_Census.pdf)
 :::
 
+
+::: {.chapter-epigraph}
+"Measure what is measurable, and make measurable what is not so."
+
+[— Galileo Galilei]{.epigraph-author}
+:::
+
 Estimating mortality rates accurately from real insurance portfolios and national census tables hinges on **exact exposed-to-risk accounting** and the **Principle of Correspondence**. This chapter covers Binomial vs. Poisson mortality models, rate intervals, exact $E_x^c$ vs. initial $E_x$, and census trapezium approximations for age last/nearest/next birthday [@assa2027a212; @acted2020cs2].
 
 ::: {.callout-tip}

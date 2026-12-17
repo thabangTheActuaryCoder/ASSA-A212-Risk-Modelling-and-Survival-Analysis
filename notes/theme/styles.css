@@ -172,3 +172,36 @@ body.quarto-dark .exam-box {
   border-color: rgba(230, 169, 74, 0.35);
   border-left-color: #E6A94A;
 }
+
+/* Chapter Epigraph / Profound Motivational Quote */
+.chapter-epigraph {
+  margin: 0.75rem 0 1.35rem 0;
+  padding: 0.75rem 1.15rem;
+  border-left: 3.5px solid #C98A2B;
+  background: linear-gradient(90deg, rgba(201, 138, 43, 0.08) 0%, rgba(195, 19, 48, 0.02) 100%);
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+  color: #2B3448;
+  text-align: left;
+}
+.chapter-epigraph p {
+  margin-bottom: 0.25rem;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+.chapter-epigraph .epigraph-author {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: #8F0D22;
+  margin-bottom: 0;
+  letter-spacing: 0.01em;
+}
+body.quarto-dark .chapter-epigraph {
+  background: linear-gradient(90deg, rgba(230, 169, 74, 0.12) 0%, rgba(234, 76, 102, 0.03) 100%);
+  border-left-color: #E6A94A;
+  color: #E9EEF7;
+}
+body.quarto-dark .chapter-epigraph .epigraph-author {
+  color: #F3B3BE;
+}
