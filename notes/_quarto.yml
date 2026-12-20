@@ -3,6 +3,7 @@ project:
   output-dir: _book
   resources:
     - "slides-pdf/*.pdf"
+    - "r-solutions/*.R"
 
 book:
   favicon: images/khalanga-favicon.png
@@ -49,7 +50,9 @@ book:
     - part: "Part VI: Past-Paper & Exam Mastery"
       chapters:
         - 10-past-papers-and-r-paper-b.qmd
-        - 11-r-paper-b-worked-solutions.qmd
+        - 11-mcq-patterns-and-speed-tricks.qmd
+        - 12-written-question-bank-40.qmd
+        - 13-r-cs2b-question-bank-40.qmd
     - references.qmd
 
 bibliography: references.bib

@@ -41,7 +41,9 @@ Welcome to the complete study notes, formal proofs, visual intuition diagrams, R
 | **Part IV: Survival Models (25%)** | 8. Graduation, Statistical Tests & Mortality Projection (Lee–Carter) | 4.5 – 4.6 | Ch. 10 – 12 | [PDF](slides-pdf/L08_Graduation_Mortality_Projection.pdf) |
 | **Part V: Machine Learning (10%)** | 9. Machine Learning: Bias–Variance, Regularisation, Trees & Clustering | 5.1 | Ch. 20 | [PDF](slides-pdf/L09_Machine_Learning.pdf) |
 | **Part VI: Past-Paper & Exam Mastery** | 10. Past-Paper Patterns, MCQ Traps & Paper B (CS2B R Lab) | All (CS2A + CS2B) | Ch. 1–20 + R Refresher | [PDF](slides-pdf/L10_Past_Papers_Paper_B.pdf) |
-| **Part VI: Past-Paper & Exam Mastery** | 11. R Paper B Executed Lab & Speed-Tricks (CS2B Mastery) | CS2B (R) | 4 Full Executed R Solutions | [PDF](slides-pdf/L10_Past_Papers_Paper_B.pdf) |
+| **Part VI: Past-Paper & Exam Mastery** | 11. MCQ Patterns, Speed-Tricks & Paper B (R CS2B) Mastery | CS2A + CS2B | 12 Blind-Spots · 14 MCQs · R 4.6.0 Lab | [PDF](slides-pdf/L10_Past_Papers_Paper_B.pdf) |
+| **Part VI: Past-Paper & Exam Mastery** | 12. 40-Question Written Exam Bank (CS2A / A212 Paper A) | All (20/20/25/25/10%) | 40 Full Written Solutions (`Q1–Q40`) | [PDF](slides-pdf/L10_Past_Papers_Paper_B.pdf) |
+| **Part VI: Past-Paper & Exam Mastery** | 13. 40-Question R Practical Exam Bank (CS2B / A212 Paper B) | CS2B (R) | 40 R Solutions + 8 Live `.R` Scripts | [PDF](slides-pdf/L10_Past_Papers_Paper_B.pdf) |
 
 > *"All models are wrong, but some are useful."* — George E. P. Box
 
